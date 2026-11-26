@@ -1,0 +1,1199 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%23151c28'/%3E%3Cpath d='M8 13h24' stroke='%23d6a23a' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='20' cy='20' r='3' fill='%23f3cf7e'/%3E%3C/svg%3E">
+<title>Алтын Сапа — натяжные потолки в Шымкенте (демо)</title>
+<meta name="description" content="Демо-версия сайта для центра натяжных потолков «Алтын Сапа»: калькулятор с живым видом потолка и отправкой расчёта в WhatsApp.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Алтын Сапа">
+<meta property="og:title" content="Алтын Сапа — демо-сайт с 3D-калькулятором потолка">
+<meta property="og:description" content="Клиент собирает потолок в 3D, сразу видит цену и отправляет расчёт вам в WhatsApp. Демо-версия для «Алтын Сапа».">
+<meta property="og:url" content="https://koveroz.github.io/altyn-sapa/">
+<meta property="og:image" content="https://koveroz.github.io/altyn-sapa/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="ru_RU">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap">
+<style>
+/*
+  Design plan
+  Color: plaster #f2f4f6 (page), paper #ffffff, ink #151c28, muted #5b6676,
+         gold #d6a23a (light, CTA), deep blue #1d3768 (brand, links), night #0f1624.
+  Type: Manrope only. Ultralight 200 at huge sizes for the display (thin like a ceiling line),
+        500–700 for UI. Tabular numbers for prices.
+  Layout: the hero IS the configurator: a one-point-perspective room whose ceiling changes live,
+          controls and price beside it. Everything after it is quiet, left-aligned, hairline-separated.
+  Principle: one bold thing (the room). Light, air, precision elsewhere.
+*/
+:root {
+  --plaster: #f2f4f6;
+  --paper: #ffffff;
+  --ink: #151c28;
+  --muted: #5b6676;
+  --line: #dde2e9;
+  --gold: #d6a23a;
+  --gold-deep: #9a6d12;
+  --gold-ink: #1d1404;
+  --blue: #1d3768;
+  --night: #0f1624;
+  --ok: #1d7a4c;
+  --radius-l: 22px;
+  --radius-m: 14px;
+  --radius-s: 10px;
+  --font: "Manrope", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--plaster); color: var(--ink);
+  font: 400 16px/1.55 var(--font);
+  padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 84px);
+}
+@media (min-width: 980px) { body { padding-bottom: 0; } }
+a { color: var(--blue); }
+img, svg { max-width: 100%; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 6px; }
+.gutter { padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1200px; margin: 0 auto; }
+
+/* Demo strip */
+.demo { background: var(--ink); color: #e9edf3; font-size: 13px; padding-block: 8px; padding-top: calc(env(safe-area-inset-top, 0px) + 8px); }
+.demo .wrap { display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.demo a { color: #f3cf7e; }
+
+/* Header */
+.top { padding-block: 18px; }
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--ink); }
+.brand svg { width: 40px; height: 40px; }
+.brand b { display: block; font-weight: 700; font-size: 18px; letter-spacing: -.01em; line-height: 1.1; }
+.brand span { display: block; font-size: 13px; color: var(--gold-deep); font-weight: 600; }
+.top-actions { display: flex; align-items: center; gap: 14px; }
+.top-phone { font-weight: 600; text-decoration: none; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.top-phone small { display: block; font-size: 12px; color: var(--muted); font-weight: 500; }
+@media (max-width: 640px) { .top-phone { display: none; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 700; font-size: 15px; text-decoration: none; cursor: pointer; line-height: 1.1; transition: background-color .2s, box-shadow .2s, transform .12s; }
+.btn:active { transform: scale(.98); }
+.skip { position: absolute; left: 12px; top: -64px; z-index: 100; background: var(--ink); color: #fff; padding: 10px 16px; border-radius: 10px; font-weight: 700; text-decoration: none; }
+.skip:focus { top: calc(env(safe-area-inset-top, 0px) + 12px); }
+@media (max-width: 979px) { html { scroll-padding-bottom: 110px; } }
+.btn svg { width: 20px; height: 20px; flex: none; }
+.btn-gold { background: var(--gold); color: var(--gold-ink); }
+.btn-gold:hover { background: #e0ae47; }
+.btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+.btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+.btn-sm { padding: 10px 16px; font-size: 14px; }
+
+/* Hero */
+.hero { padding-block: 10px 56px; }
+.hero h1 { font-weight: 200; font-size: clamp(44px, 9.2vw, 118px); line-height: .95; letter-spacing: -.045em; margin: 18px 0 22px; text-wrap: balance; }
+.hero-lead { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: end; margin-bottom: 30px; }
+@media (min-width: 980px) { .hero-lead { grid-template-columns: 1fr auto; } .trust { justify-content: flex-end; max-width: 470px; } }
+.hero-lead p { margin: 0; font-size: 18px; color: var(--muted); max-width: 58ch; }
+.trust { display: flex; gap: 8px; flex-wrap: wrap; }
+.trust a, .trust span { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); border-radius: 999px; padding: 8px 14px; font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); }
+.trust .star { color: var(--gold); }
+
+.studio { display: grid; gap: 18px; grid-template-columns: 1fr; align-items: start; }
+@media (min-width: 980px) { .studio { grid-template-columns: minmax(0, 1.35fr) minmax(360px, 1fr); } }
+
+.view { position: relative; background: var(--paper); border-radius: var(--radius-l); overflow: hidden; }
+@media (min-width: 980px) { .view { position: sticky; top: 20px; } }
+.view svg.room { display: block; width: 100%; height: auto; }
+.view-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
+.view-bar .caption { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view-bar .night-toggle { flex: none; }
+.view-bar > * { pointer-events: auto; }
+.caption { background: rgba(255,255,255,.88); backdrop-filter: blur(6px); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; }
+.view canvas.three { display: block; width: 100%; height: auto; aspect-ratio: 640 / 420; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; }
+.view canvas.three.ready { opacity: 1; }
+.view:not(.is3d) canvas.three { position: absolute; inset: 0; height: 100%; }
+.view canvas.three:active { cursor: grabbing; }
+/* Phones: reserve the 3D box from the first paint so swapping the drawing for 3D never shifts the page */
+@media (max-width: 700px) {
+  .view canvas.three { aspect-ratio: 1 / 1.05; }
+  .view svg.room { aspect-ratio: 1 / 1.05; height: auto; }
+}
+.view.is3d svg.room { display: none; }
+.view-nav { position: absolute; top: 12px; right: 12px; display: flex; gap: 6px; }
+.view-nav[hidden] { display: none; }
+.view-nav button { width: 38px; height: 38px; border-radius: 50%; border: 0; background: rgba(255,255,255,.92); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 1px 3px rgba(21,28,40,.18); transition: background-color .2s, transform .12s; }
+.view-nav button:hover { background: #fff; }
+.view-nav button:active { transform: scale(.92); }
+.view-nav svg { width: 18px; height: 18px; }
+.hint3d { position: absolute; top: 14px; left: 14px; background: rgba(15,22,36,.78); color: #fff; border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 600; pointer-events: none; transition: opacity .4s; }
+.hint3d.gone { opacity: 0; }
+.night-toggle { display: inline-flex; align-items: center; gap: 9px; background: rgba(15,22,36,.86); color: #fff; border: 0; border-radius: 999px; padding: 8px 14px 8px 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+.night-toggle i { width: 34px; height: 20px; border-radius: 99px; background: #3a4558; position: relative; transition: background .25s; }
+.night-toggle i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 14px; height: 14px; border-radius: 50%; background: #fff; transition: transform .25s; }
+.night-toggle[aria-pressed="true"] i { background: var(--gold); }
+.night-toggle[aria-pressed="true"] i::after { transform: translateX(14px); }
+
+/* Panel */
+.panel { background: var(--paper); border-radius: var(--radius-l); padding: 22px; display: grid; gap: 22px; }
+.group { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
+.group > legend, .group > .lbl { font-weight: 700; font-size: 14px; padding: 0; margin-bottom: 10px; display: flex; justify-content: space-between; width: 100%; }
+.group > .lbl output { font-variant-numeric: tabular-nums; color: var(--blue); }
+.seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--plaster); border-radius: 999px; padding: 4px; gap: 4px; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg label { text-align: center; padding: 9px 6px; border-radius: 999px; font-size: 14px; font-weight: 600; cursor: pointer; color: var(--muted); transition: background .2s, color .2s; }
+.seg input:checked + label { background: var(--paper); color: var(--ink); box-shadow: 0 1px 3px rgba(21,28,40,.12); }
+.seg input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 2px; }
+.swatches { display: flex; gap: 10px; flex-wrap: wrap; }
+.swatches input { position: absolute; opacity: 0; pointer-events: none; }
+.swatches label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px 6px 6px; border-radius: 999px; background: var(--plaster); font-size: 14px; font-weight: 600; cursor: pointer; }
+.swatches label i { width: 24px; height: 24px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(21,28,40,.15); }
+.swatches input:checked + label { box-shadow: inset 0 0 0 2px var(--ink); background: var(--paper); }
+.swatches input:focus-visible + label { outline: 2px solid var(--blue); outline-offset: 2px; }
+input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 28px; }
+.scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: -4px; }
+
+.opts { display: grid; gap: 2px; }
+.opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 0; border-top: 1px solid var(--line); }
+.opt:first-child { border-top: 0; }
+.opt .t { font-size: 15px; font-weight: 600; }
+.opt .t small { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
+.stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--plaster); border-radius: 999px; padding: 3px; flex: none; }
+.stepper button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper); font-size: 18px; font-weight: 600; cursor: pointer; line-height: 1; transition: background-color .2s, transform .12s; }
+.stepper button:active:not(:disabled) { transform: scale(.92); }
+.stepper button:disabled { opacity: .35; cursor: default; }
+.stepper output { min-width: 42px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; font-size: 15px; }
+.switch { position: relative; width: 48px; height: 28px; flex: none; }
+.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch i { position: absolute; inset: 0; border-radius: 99px; background: #cfd5de; transition: background .2s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s; }
+.switch input:checked + i { background: var(--gold); }
+.switch input:checked + i::after { transform: translateX(20px); }
+.switch input:focus-visible + i { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.total { background: var(--night); color: #fff; border-radius: var(--radius-m); padding: 20px; display: grid; gap: 12px; }
+.total .k { font-size: 13px; color: #b7c0cf; font-weight: 500; }
+.total .sum { font-weight: 200; font-size: clamp(40px, 6vw, 52px); letter-spacing: -.03em; line-height: 1; font-variant-numeric: tabular-nums; }
+.total .kaspi { font-size: 14px; color: #f3cf7e; font-weight: 600; }
+.total details { font-size: 14px; color: #cdd5e1; }
+.total summary { cursor: pointer; font-weight: 600; color: #fff; }
+.total ul { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; }
+.total li { display: flex; justify-content: space-between; gap: 10px; font-variant-numeric: tabular-nums; }
+.total li span:first-child { color: #aeb8c8; }
+.total .note { font-size: 12.5px; color: #8e9aad; margin: 0; }
+.total .btn { width: 100%; padding-block: 15px; }
+
+/* Sticky bar (phones) */
+.sticky { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: rgba(15,22,36,.96); backdrop-filter: blur(8px); color: #fff;
+  padding: 10px max(14px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 10px) max(14px, env(safe-area-inset-left, 0px));
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sticky .s b { display: block; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.sticky .s span { font-size: 12px; color: #aeb8c8; }
+.sticky .btn { padding: 12px 16px; font-size: 14px; }
+@media (min-width: 980px) { .sticky { display: none; } }
+
+/* Sections */
+.section { padding-block: 72px; }
+.section + .section { border-top: 1px solid var(--line); }
+.sec-head { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 34px; }
+@media (min-width: 900px) { .sec-head { grid-template-columns: 1fr 1fr; align-items: end; } }
+.sec-head h2 { font-weight: 300; font-size: clamp(32px, 5vw, 56px); line-height: 1.02; letter-spacing: -.035em; margin: 0; text-wrap: balance; }
+.sec-head p { margin: 0; color: var(--muted); font-size: 17px; max-width: 52ch; }
+
+.facts { display: grid; grid-template-columns: 1fr; gap: 0; }
+@media (min-width: 760px) { .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; } }
+.fact { display: grid; grid-template-columns: 52px 1fr; gap: 16px; padding-block: 22px; border-top: 1px solid var(--line); }
+.fact svg { width: 40px; height: 40px; color: var(--gold-deep); }
+.fact h3 { margin: 0 0 4px; font-size: 19px; font-weight: 700; letter-spacing: -.01em; }
+.fact p { margin: 0; color: var(--muted); }
+
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
+@media (min-width: 900px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; } }
+.steps li { counter-increment: s; padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr; gap: 10px; }
+@media (min-width: 900px) { .steps li { grid-template-columns: 1fr; border-top: 2px solid var(--ink); padding-top: 16px; } }
+.steps li::before { content: counter(s); font-weight: 200; font-size: 44px; line-height: .9; color: var(--gold-deep); }
+.steps h3 { margin: 0 0 4px; font-size: 17px; font-weight: 700; }
+.steps p { margin: 0; color: var(--muted); font-size: 15px; }
+
+.proof { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .proof { grid-template-columns: 1.2fr 1fr 1fr; } }
+.proof > div { background: var(--paper); border-radius: var(--radius-l); padding: 26px; display: grid; gap: 10px; align-content: start; }
+.proof .big { white-space: nowrap; font-weight: 200; font-size: clamp(56px, 6vw, 76px); line-height: .9; letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.proof .stars { color: var(--gold); font-size: 22px; letter-spacing: 3px; }
+.proof p { margin: 0; color: var(--muted); }
+
+.contact { display: grid; gap: 18px; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .contact { grid-template-columns: 1fr 1fr; } }
+.card { background: var(--paper); border-radius: var(--radius-l); padding: 26px; display: grid; gap: 18px; align-content: start; }
+.kv { display: grid; grid-template-columns: 120px 1fr; gap: 10px 16px; margin: 0; }
+.kv dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
+.kv dd { margin: 0; font-weight: 600; }
+.kv dd a { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+.kv dd small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; }
+.row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.map { display: block; width: 100%; aspect-ratio: 16 / 10; border: 0; border-radius: var(--radius-m); background: var(--plaster); }
+.cta-card { background: var(--night); color: #fff; }
+.cta-card h3 { margin: 0; font-weight: 300; font-size: 34px; line-height: 1.05; letter-spacing: -.03em; }
+.cta-card p { margin: 0; color: #b7c0cf; }
+.cta-card .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px #3a4660; }
+
+.foot { padding-block: 34px 40px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+/* Room drawing */
+.room .wall, .room .floor, .room .back, .room .ceil-base { transition: fill .5s; }
+.room .glowfx { transition: opacity .5s; }
+@keyframes spotIn { from { opacity: 0; } to { opacity: 1; } }
+.room .spot.intro { animation: spotIn .5s ease-out both; }
+@media (prefers-reduced-motion: reduce) {
+  .room .wall, .room .floor, .room .back, .room .ceil-base, .room .glowfx, .night-toggle i, .night-toggle i::after, .switch i, .switch i::after { transition: none; }
+  .room .spot.intro { animation: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#calc">Перейти к калькулятору</a>
+
+<div class="demo gutter" role="note">
+  <div class="wrap">
+    <span>Это демо-сайт от Koveroz для «Алтын Сапа». Цены в калькуляторе примерные, в рабочей версии будут ваши.</span>
+    <a href="https://koveroz.github.io/" target="_blank" rel="noopener">koveroz.github.io</a>
+  </div>
+</div>
+
+<header class="top gutter">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Алтын Сапа, на главную">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" rx="11" fill="#151c28"/>
+        <path d="M8 13h24" stroke="#d6a23a" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M11 13l3 15M29 13l-3 15M14 28h12" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+        <circle cx="20" cy="19" r="2.2" fill="#f3cf7e"/>
+      </svg>
+      <div><b>Алтын Сапа</b><span>Шымкентте ең сапалы</span></div>
+    </a>
+    <div class="top-actions">
+      <a class="top-phone" href="tel:+77719648877">+7 771 964 88 77<small>офис, ежедневно 9:00–20:00</small></a>
+      <a class="btn btn-gold btn-sm" id="topWa" href="https://wa.me/77053383857" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero gutter" aria-labelledby="h1">
+    <div class="wrap">
+      <h1 id="h1">Натяжные потолки в Шымкенте</h1>
+      <div class="hero-lead">
+        <p>Соберите свой потолок прямо здесь: фактура, свет, карниз. Цена считается сразу, а расчёт одной кнопкой уходит нам в WhatsApp. Мастер перезвонит и приедет на замер.</p>
+        <div class="trust">
+          <a href="https://2gis.kz/shymkent/firm/70000001095216736/tab/reviews" target="_blank" rel="noopener"><span class="star">★</span> 5,0 в 2ГИС, 123 отзыва</a>
+          <span>Kaspi 0-0-24</span>
+          <span>6 своих бригад</span>
+        </div>
+      </div>
+
+      <div class="studio">
+        <div class="view">
+          <svg class="room" id="room" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="roomTitle">
+            <title id="roomTitle">Комната с выбранным потолком</title>
+            <defs>
+              <filter id="blur8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+              <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+              <radialGradient id="satin" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+              <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="1"><stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset=".62" stop-color="#fff" stop-opacity="0"/></linearGradient>
+              <linearGradient id="curtain" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" stop-opacity=".10"/><stop offset=".25" stop-color="#000" stop-opacity="0"/><stop offset=".5" stop-color="#000" stop-opacity=".08"/><stop offset=".75" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".10"/>
+              </linearGradient>
+              <clipPath id="ceilClip"><polygon points="0,0 640,0 500,190 140,190"/></clipPath>
+              <linearGradient id="ceilShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".06"/></linearGradient>
+            </defs>
+            <polygon class="wall" id="wL" points="0,0 140,190 140,330 0,420"/>
+            <polygon class="wall" id="wR" points="640,0 640,420 500,330 500,190"/>
+            <polygon class="back" id="wB" points="140,190 500,190 500,330 140,330"/>
+            <polygon class="floor" id="fl" points="140,330 500,330 640,420 0,420"/>
+            <g id="floorLines" opacity=".16" stroke="#000" stroke-width="1"></g>
+            <polygon id="rug" points="200,346 440,346 500,392 140,392" opacity=".55"/>
+            <rect id="win" x="268" y="212" width="104" height="86" rx="2"/>
+            <path id="winFrame" d="M320 212v86M268 255h104" stroke-width="3" fill="none"/>
+            <g id="curtains"></g>
+            <g id="sofa">
+              <rect x="196" y="306" width="248" height="34" rx="9"/>
+              <rect x="204" y="292" width="232" height="22" rx="8"/>
+            </g>
+            <polygon class="ceil-base" id="ceil" points="0,0 640,0 500,190 140,190"/>
+            <polygon points="0,0 640,0 500,190 140,190" fill="url(#ceilShade)" pointer-events="none"/>
+            <g clip-path="url(#ceilClip)" id="ceilFx"></g>
+            <path id="edges" d="M140 190L0 0M500 190L640 0M140 190H500M140 190V330M500 190V330M140 330L0 420M500 330L640 420" fill="none" stroke-width="1.2"/>
+            <g id="lightFx"></g>
+          </svg>
+          <span class="hint3d" id="hint3d" hidden>Потяните, чтобы осмотреться</span>
+          <div class="view-nav" id="viewNav" role="group" aria-label="Осмотреть комнату" hidden>
+            <button type="button" data-rot="left" aria-label="Повернуть влево"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button type="button" data-rot="up" aria-label="Посмотреть выше, на потолок"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
+            <button type="button" data-rot="down" aria-label="Посмотреть ниже, на комнату"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button>
+            <button type="button" data-rot="right" aria-label="Повернуть вправо"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+          </div>
+          <div class="view-bar">
+            <span class="caption" id="caption">Матовый, белый</span>
+            <button class="night-toggle" id="night" type="button" aria-pressed="false"><i></i>Вечером</button>
+          </div>
+        </div>
+
+        <form class="panel" id="calc" aria-label="Калькулятор потолка">
+          <div class="group">
+            <div class="lbl"><label for="area">Площадь комнаты</label><output id="areaOut" for="area">18 м²</output></div>
+            <input type="range" id="area" min="5" max="120" step="1" value="18">
+            <div class="scale"><span>5 м²</span><span>120 м²</span></div>
+          </div>
+
+          <fieldset class="group">
+            <legend>Фактура полотна</legend>
+            <div class="seg">
+              <input type="radio" name="tex" id="tex-mat" value="mat" checked><label for="tex-mat">Матовый</label>
+              <input type="radio" name="tex" id="tex-sat" value="sat"><label for="tex-sat">Сатин</label>
+              <input type="radio" name="tex" id="tex-gl" value="gl"><label for="tex-gl">Глянец</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Цвет</legend>
+            <div class="swatches">
+              <input type="radio" name="col" id="col-w" value="w" checked><label for="col-w"><i style="background:#f9fafb"></i>Белый</label>
+              <input type="radio" name="col" id="col-i" value="i"><label for="col-i"><i style="background:#f3ead8"></i>Молочный</label>
+              <input type="radio" name="col" id="col-g" value="g"><label for="col-g"><i style="background:#3b4049"></i>Графит</label>
+            </div>
+          </fieldset>
+
+          <fieldset class="group">
+            <legend>Свет и детали</legend>
+            <div class="opts">
+              <div class="opt"><div class="t">Точечные светильники<small>светильник и установка</small></div>
+                <div class="stepper" data-key="spots" data-min="0" data-max="30" data-step="1"><button type="button" aria-label="Меньше светильников">−</button><output aria-live="polite">6</output><button type="button" aria-label="Больше светильников">+</button></div></div>
+              <div class="opt"><div class="t">Световые линии<small>встроенный LED-профиль, метры</small></div>
+                <div class="stepper" data-key="lines" data-min="0" data-max="30" data-step="1" data-unit=" м"><button type="button" aria-label="Меньше метров световых линий">−</button><output aria-live="polite">0 м</output><button type="button" aria-label="Больше метров световых линий">+</button></div></div>
+              <div class="opt"><label class="t" for="float">Парящий контур<small>подсветка по периметру</small></label>
+                <span class="switch"><input type="checkbox" id="float" checked><i></i></span></div>
+              <div class="opt"><label class="t" for="chand">Люстра<small>закладная и подключение</small></label>
+                <span class="switch"><input type="checkbox" id="chand"><i></i></span></div>
+              <div class="opt"><div class="t">Скрытый карниз<small>ниша для штор, метры</small></div>
+                <div class="stepper" data-key="cornice" data-min="0" data-max="15" data-step="1" data-unit=" м"><button type="button" aria-label="Меньше метров карниза">−</button><output aria-live="polite">0 м</output><button type="button" aria-label="Больше метров карниза">+</button></div></div>
+            </div>
+          </fieldset>
+
+          <div class="total" id="totalBox">
+            <div class="k">Примерная стоимость под ключ</div>
+            <div class="sum" id="sum" aria-live="polite">0 ₸</div>
+            <div class="kaspi" id="kaspi">Kaspi 0-0-24</div>
+            <details>
+              <summary>Из чего складывается</summary>
+              <ul id="breakdown"></ul>
+            </details>
+            <a class="btn btn-gold" id="sendWa" href="https://wa.me/77053383857" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
+              Отправить расчёт в WhatsApp
+            </a>
+            <p class="note">Точную сумму мастер назовёт после замера.</p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gutter" aria-labelledby="whyH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="whyH">Делаем сами, от полотна до монтажа</h2>
+        <p>Без посредников: своё производство, свой склад и свои мастера. Поэтому отвечаем за результат целиком.</p>
+      </div>
+      <div class="facts">
+        <div class="fact">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 34V17l9 5v-5l9 5v-5l12 7v10z"/><path d="M5 34h30M12 28h3M20 28h3M28 28h3"/></svg>
+          <div><h3>Свой цех и склад</h3><p>Полотно изготавливаем в своём цехе под размеры вашей комнаты. Материалы и комплектующие на своём складе.</p></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="14" cy="13" r="5"/><circle cx="28" cy="15" r="4"/><path d="M4 33c0-6 4.5-10 10-10s10 4 10 10M24 25c1.2-.6 2.6-1 4-1 4.4 0 8 3.4 8 9"/></svg>
+          <div><h3>6 собственных бригад</h3><p>Монтаж делают наши мастера, а не случайные подрядчики. За качество отвечает одна команда.</p></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4h14l8 8v24H10z"/><path d="M24 4v8h8M15 20h12M15 25h12M15 30h7"/></svg>
+          <div><h3>Работаем по договору</h3><p>Цена, материалы и сроки фиксируются в договоре до начала работ.</p></div>
+        </div>
+        <div class="fact">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="4"/><path d="M4 16h32M10 25h6"/></svg>
+          <div><h3>Рассрочка Kaspi 0-0-24</h3><p>Без переплаты и первого взноса, до 24 месяцев. Калькулятор выше сразу показывает платёж в месяц.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gutter" aria-labelledby="stepsH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="stepsH">Как проходит работа</h2>
+        <p>От расчёта до готового потолка. Вы видите цену заранее и знаете, что будет на каждом шаге.</p>
+      </div>
+      <ol class="steps">
+        <li><div><h3>Расчёт</h3><p>Соберите потолок в калькуляторе или позвоните нам.</p></div></li>
+        <li><div><h3>Замер</h3><p>Мастер приезжает, уточняет размеры, свет и пожелания.</p></div></li>
+        <li><div><h3>Договор</h3><p>Фиксируем цену и сроки. Можно оформить рассрочку Kaspi.</p></div></li>
+        <li><div><h3>Изготовление</h3><p>Полотно делаем в своём цехе точно под вашу комнату.</p></div></li>
+        <li><div><h3>Монтаж</h3><p>Наша бригада устанавливает потолок, свет и карниз.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section gutter" aria-labelledby="proofH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="proofH">Нас рекомендуют</h2>
+        <p>Оценки и отзывы клиентов в 2ГИС, примеры работ в Instagram.</p>
+      </div>
+      <div class="proof">
+        <div>
+          <div class="big">5,0</div>
+          <div class="stars" aria-label="5 из 5">★★★★★</div>
+          <p>174 оценки и 123 отзыва в 2ГИС</p>
+          <div class="row-btns"><a class="btn btn-line btn-sm" href="https://2gis.kz/shymkent/firm/70000001095216736/tab/reviews" target="_blank" rel="noopener">Читать отзывы в 2ГИС</a></div>
+        </div>
+        <div>
+          <div class="big">10,7<span style="font-size:.45em;letter-spacing:-.01em"> тыс.</span></div>
+          <p>подписчиков в Instagram, более 600 публикаций с работами</p>
+          <div class="row-btns"><a class="btn btn-line btn-sm" href="https://instagram.com/potolki_altyn_sapa" target="_blank" rel="noopener">Смотреть работы</a></div>
+        </div>
+        <div>
+          <div class="big">6</div>
+          <p>собственных бригад монтажников, свой цех и свой склад</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gutter" aria-labelledby="contactH">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="contactH">Приезжайте в офис</h2>
+        <p>Посчитаем ваш проект и ответим на вопросы. Работаем без выходных.</p>
+      </div>
+      <div class="contact">
+        <div class="card">
+          <dl class="kv">
+            <dt>Адрес</dt><dd>мкр. Туран, 2596/1, 1 этаж<small>Каратауский район, рядом с улицей Жалаири. Есть парковка и пандус.</small></dd>
+            <dt>Режим</dt><dd>Ежедневно с 9:00 до 20:00</dd>
+            <dt>Офис</dt><dd><a href="tel:+77719648877">+7 771 964 88 77</a></dd>
+            <dt>WhatsApp</dt><dd><a href="https://wa.me/77053383857" target="_blank" rel="noopener">+7 705 338 38 57</a></dd>
+            <dt>Оплата</dt><dd>Карта, наличные, перевод, Kaspi QR<small>Рассрочка Kaspi 0-0-24</small></dd>
+          </dl>
+          <iframe class="map" title="Карта: Алтын Сапа, мкр. Туран, 2596/1, Шымкент" loading="lazy" referrerpolicy="no-referrer"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=69.6521%2C42.3961%2C69.6721%2C42.4081&amp;layer=mapnik&amp;marker=42.402086%2C69.662148"></iframe>
+          <div class="row-btns">
+            <a class="btn btn-line btn-sm" href="https://2gis.kz/shymkent/firm/70000001095216736" target="_blank" rel="noopener">Маршрут в 2ГИС</a>
+            <a class="btn btn-line btn-sm" href="https://instagram.com/potolki_altyn_sapa" target="_blank" rel="noopener">Instagram</a>
+          </div>
+        </div>
+        <div class="card cta-card">
+          <h3>Посчитаем ваш потолок сегодня</h3>
+          <p>Отправьте расчёт из калькулятора или просто напишите площадь комнаты. Ответим ежедневно с 9:00 до 20:00.</p>
+          <div class="row-btns">
+            <a class="btn btn-gold" id="ctaWa" href="https://wa.me/77053383857" target="_blank" rel="noopener">Написать в WhatsApp</a>
+            <a class="btn btn-line" href="#calc">К калькулятору</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot gutter">
+  <div class="wrap">
+    <span>© Алтын Сапа, центр натяжных потолков, Шымкент</span>
+    <span>Демо-сайт подготовлен <a href="https://koveroz.github.io/" target="_blank" rel="noopener">Koveroz</a></span>
+  </div>
+</footer>
+
+<div class="sticky" aria-label="Итог расчёта">
+  <div class="s"><b id="stSum">0 ₸</b><span id="stKaspi">Kaspi 0-0-24</span></div>
+  <a class="btn btn-gold" id="stWa" href="https://wa.me/77053383857" target="_blank" rel="noopener">Отправить расчёт</a>
+</div>
+
+<script>
+(function () {
+  const WA = "77053383857";
+  // Demo prices, tenge. Replace with the company's price list.
+  const PRICE = {
+    tex: { mat: 3500, sat: 4000, gl: 4500 },
+    float: 3500,     // per running metre of perimeter
+    lines: 7000,     // per metre of LED line
+    spot: 2500,      // per spotlight, with installation
+    chand: 4000,     // chandelier mount and wiring
+    cornice: 6000    // per metre of hidden curtain niche
+  };
+  const TEX_NAME = { mat: "матовый", sat: "сатин", gl: "глянец" };
+  const COL_NAME = { w: "белый", i: "молочный", g: "графит" };
+
+  const s = { area: 18, tex: "mat", col: "w", spots: 8, lines: 0, float: true, chand: false, cornice: 0, night: false };
+  const $ = id => document.getElementById(id);
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = n => Math.round(n).toLocaleString("ru-RU").replace(/ /g, " ") + " ₸";
+  const perimeter = a => Math.round(4 * Math.sqrt(a));
+
+  /* ---------- pricing ---------- */
+  function calc() {
+    const items = [];
+    const base = s.area * PRICE.tex[s.tex];
+    items.push(["Полотно, " + TEX_NAME[s.tex] + ", " + s.area + " м²", base]);
+    if (s.float) items.push(["Парящий контур, ~" + perimeter(s.area) + " м", perimeter(s.area) * PRICE.float]);
+    if (s.lines) items.push(["Световые линии, " + s.lines + " м", s.lines * PRICE.lines]);
+    if (s.spots) items.push(["Светильники, " + s.spots + " шт", s.spots * PRICE.spot]);
+    if (s.chand) items.push(["Люстра", PRICE.chand]);
+    if (s.cornice) items.push(["Скрытый карниз, " + s.cornice + " м", s.cornice * PRICE.cornice]);
+    const total = items.reduce((a, i) => a + i[1], 0);
+    return { items, total, month: Math.ceil(total / 24 / 100) * 100 };
+  }
+
+  function message(r) {
+    const lines = [
+      "Здравствуйте! Хочу натяжной потолок. Расчёт с сайта (демо):",
+      "• Площадь: " + s.area + " м²",
+      "• Полотно: " + TEX_NAME[s.tex] + ", " + COL_NAME[s.col],
+      "• Точечные светильники: " + s.spots + " шт"
+    ];
+    if (s.lines) lines.push("• Световые линии: " + s.lines + " м");
+    if (s.float) lines.push("• Парящий контур с подсветкой: да");
+    if (s.chand) lines.push("• Люстра: да");
+    if (s.cornice) lines.push("• Скрытый карниз: " + s.cornice + " м");
+    lines.push("Примерная сумма: " + fmt(r.total) + " (Kaspi 0-0-24: ~" + fmt(r.month) + " в месяц)");
+    lines.push("Когда можно приехать на замер?");
+    return lines.join("\n");
+  }
+
+  function renderPrice() {
+    const r = calc();
+    $("sum").textContent = fmt(r.total);
+    $("stSum").textContent = fmt(r.total);
+    const k = "Kaspi 0-0-24: ~" + fmt(r.month) + " в месяц";
+    $("kaspi").textContent = k; $("stKaspi").textContent = k;
+    const ul = $("breakdown"); ul.textContent = "";
+    r.items.forEach(([name, v]) => {
+      const li = document.createElement("li");
+      const a = document.createElement("span"); a.textContent = name;
+      const b = document.createElement("span"); b.textContent = fmt(v);
+      li.append(a, b); ul.appendChild(li);
+    });
+    const href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(message(r));
+    $("sendWa").href = href; $("stWa").href = href;
+    $("areaOut").textContent = s.area + " м²";
+    $("caption").textContent = (TEX_NAME[s.tex][0].toUpperCase() + TEX_NAME[s.tex].slice(1)) + ", " + COL_NAME[s.col] + (s.float ? ", парящий" : "");
+  }
+
+  /* ---------- drawing ---------- */
+  function pt(u, v) {
+    const vp = Math.pow(v, 1.25);
+    const L = 140 * vp, R = 640 - 140 * vp;
+    return [L + (R - L) * u, 190 * vp, vp];
+  }
+  function node(tag, attrs, parent) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(e);
+    return e;
+  }
+  const PAL = {
+    day:   { wL: "#e2e6ec", wR: "#d6dce4", wB: "#eaedf1", fl: "#d4c4a9", rug: "#b9a487", win: "#cfe3f2", frame: "#ffffff", sofa: "#a9b4c4", sofaTop: "#bcc6d3", curtain: "#e7e0d4", gap: "#9aa3b1", edge: "#cbd2dc" },
+    night: { wL: "#252c3a", wR: "#1e2431", wB: "#2b3241", fl: "#2a261f", rug: "#3a3328", win: "#15223a", frame: "#3a4356", sofa: "#323a49", sofaTop: "#3b4455", curtain: "#3a3d48", gap: "#07090d", edge: "#161b26" }
+  };
+  const CEIL = {
+    day:   { w: "#f9fafb", i: "#f4ecdc", g: "#3b4049" },
+    night: { w: "#454c5d", i: "#4f483c", g: "#1f2228" }
+  };
+  let firstDraw = true;
+
+  function draw() {
+    const m = s.night ? "night" : "day";
+    const p = PAL[m];
+    $("wL").setAttribute("fill", p.wL); $("wR").setAttribute("fill", p.wR);
+    $("wB").setAttribute("fill", p.wB); $("fl").setAttribute("fill", p.fl);
+    $("win").setAttribute("fill", p.win); $("winFrame").setAttribute("stroke", p.frame);
+    $("rug").setAttribute("fill", p.rug); $("edges").setAttribute("stroke", p.edge);
+    const sofa = $("sofa").children; sofa[0].setAttribute("fill", p.sofa); sofa[1].setAttribute("fill", p.sofaTop);
+    $("ceil").setAttribute("fill", CEIL[m][s.col]);
+
+    // floor boards in perspective
+    const fLines = $("floorLines"); fLines.textContent = "";
+    for (let i = 1; i < 9; i++) {
+      const u = i / 9;
+      node("line", { x1: 140 + 360 * u, y1: 330, x2: 640 * u, y2: 420 }, fLines);
+    }
+
+    // curtains for hidden cornice
+    const cur = $("curtains"); cur.textContent = "";
+    if (s.cornice > 0) {
+      [[228, 270], [370, 412]].forEach(([x1, x2]) => {
+        node("rect", { x: x1, y: 191, width: x2 - x1, height: 138, fill: p.curtain }, cur);
+        node("rect", { x: x1, y: 191, width: x2 - x1, height: 138, fill: "url(#curtain)" }, cur);
+      });
+    }
+
+    // ceiling finish
+    const fx = $("ceilFx"); fx.textContent = "";
+    if (s.tex === "sat") node("ellipse", { cx: 320, cy: 90, rx: 300, ry: 110, fill: "url(#satin)", opacity: s.night ? .35 : .9 }, fx);
+    if (s.tex === "gl") {
+      // reflection of the window and sofa in the gloss
+      node("polygon", { points: "270,172 370,172 402,92 238,92", fill: p.win, opacity: s.night ? .45 : .6 }, fx);
+      node("path", { d: "M320 172 L320 92 M254 132 L386 132", stroke: p.frame, "stroke-width": 2.5, opacity: .5 }, fx);
+      node("polygon", { points: "190,70 450,70 476,40 164,40", fill: p.sofa, opacity: .2 }, fx);
+      node("polygon", { points: "0,0 640,0 500,190 140,190", fill: "url(#gloss)", opacity: s.night ? .25 : .8 }, fx);
+    }
+
+    // lights
+    const L = $("lightFx"); L.textContent = "";
+    const glowOp = s.night ? 1 : .45;
+
+    if (s.float) {
+      const d = "M0 0 L140 190 L500 190 L640 0";
+      node("path", { d, stroke: "#ffd27a", "stroke-width": 16, fill: "none", filter: "url(#blur8)", opacity: glowOp * .8, class: "glowfx" }, L);
+      node("path", { d, stroke: "#fff3d6", "stroke-width": 2.5, fill: "none", opacity: s.night ? 1 : .8 }, L);
+    }
+
+    if (s.lines > 0) {
+      const k = Math.min(3, Math.ceil(s.lines / 4));
+      for (let i = 1; i <= k; i++) {
+        const u = i / (k + 1);
+        const a = pt(u, 0.04), b = pt(u, 0.96);
+        node("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#fff0c8", "stroke-width": 14, filter: "url(#blur8)", opacity: glowOp, class: "glowfx" }, L);
+        node("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: s.night ? "#fffaf0" : "#ffffff", "stroke-width": 4, "stroke-linecap": "round" }, L);
+        node("line", { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: "#c9cfd8", "stroke-width": 6, "stroke-linecap": "round", opacity: s.night ? 0 : .45 }, L);
+      }
+    }
+
+    if (s.chand) {
+      const c = pt(0.5, 0.55);
+      node("line", { x1: c[0], y1: c[1], x2: c[0], y2: c[1] + 58, stroke: s.night ? "#7d8698" : "#6b7383", "stroke-width": 1.5 }, L);
+      node("ellipse", { cx: c[0], cy: c[1] + 76, rx: 46, ry: 30, fill: "#ffe2a3", filter: "url(#blur8)", opacity: s.night ? .9 : .25, class: "glowfx" }, L);
+      node("path", { d: `M${c[0] - 26} ${c[1] + 78} Q ${c[0]} ${c[1] + 50} ${c[0] + 26} ${c[1] + 78} Z`, fill: s.night ? "#f6e3b4" : "#e9ecf1", stroke: "#8a93a3", "stroke-width": 1 }, L);
+      node("circle", { cx: c[0], cy: c[1], r: 4, fill: "#8a93a3" }, L);
+    }
+
+    if (s.spots > 0) {
+      const n = s.spots;
+      const cols = Math.max(1, Math.round(Math.sqrt(n * 2.2)));
+      const rows = Math.ceil(n / cols);
+      let idx = 0;
+      for (let r = 0; r < rows; r++) {
+        const inRow = Math.min(cols, n - r * cols);
+        for (let c = 0; c < inRow; c++) {
+          const u = (c + 0.5) / inRow;
+          const v = rows === 1 ? 0.55 : 0.3 + (r / (rows - 1)) * 0.58;
+          const [x, y, vp] = pt(u, v);
+          const sc = 1 - 0.55 * vp;
+          const g = node("g", { class: "spot" + (firstDraw ? " intro" : "") }, L);
+          if (firstDraw) g.style.animationDelay = (idx * 70) + "ms";
+          node("ellipse", { cx: x, cy: y + 2, rx: 18 * sc, ry: 10 * sc, fill: "#ffe7b0", filter: "url(#blur3)", opacity: s.night ? .95 : .4 }, g);
+          node("ellipse", { cx: x, cy: y, rx: 6.5 * sc, ry: 3.6 * sc, fill: s.night ? "#fffaf0" : "#ffffff", stroke: s.col === "g" ? "#6b7280" : "#bfc6d0", "stroke-width": 1.2 }, g);
+          idx++;
+        }
+      }
+    }
+
+    // hidden cornice gap along the back edge
+    if (s.cornice > 0) node("line", { x1: 142, y1: 191, x2: 498, y2: 191, stroke: p.gap, "stroke-width": 3.5 }, L);
+
+    firstDraw = false;
+  }
+
+  // Shared with the 3D scene (module script below)
+  window.__ceil = { s: s, onChange: null };
+  function notify() { if (window.__ceil.onChange) window.__ceil.onChange(); }
+  function update() { renderPrice(); draw(); notify(); }
+
+  /* ---------- controls ---------- */
+  $("area").addEventListener("input", e => { s.area = +e.target.value; update(); });
+  document.querySelectorAll('input[name="tex"]').forEach(r => r.addEventListener("change", e => { s.tex = e.target.value; update(); }));
+  document.querySelectorAll('input[name="col"]').forEach(r => r.addEventListener("change", e => { s.col = e.target.value; update(); }));
+  $("float").addEventListener("change", e => { s.float = e.target.checked; update(); });
+  $("chand").addEventListener("change", e => { s.chand = e.target.checked; update(); });
+  document.querySelectorAll(".stepper").forEach(st => {
+    const key = st.dataset.key, min = +st.dataset.min, max = +st.dataset.max, step = +st.dataset.step, unit = st.dataset.unit || "";
+    const [minus, out, plus] = [st.children[0], st.children[1], st.children[2]];
+    const sync = () => { out.textContent = s[key] + unit; minus.disabled = s[key] <= min; plus.disabled = s[key] >= max; };
+    minus.addEventListener("click", () => { s[key] = Math.max(min, s[key] - step); sync(); update(); });
+    plus.addEventListener("click", () => { s[key] = Math.min(max, s[key] + step); sync(); update(); });
+    sync();
+  });
+  $("night").addEventListener("click", e => {
+    s.night = !s.night; e.currentTarget.setAttribute("aria-pressed", String(s.night)); draw(); notify();
+  });
+  $("calc").addEventListener("submit", e => e.preventDefault());
+
+  // Simple contact links get a short greeting
+  const hello = "https://wa.me/" + WA + "?text=" + encodeURIComponent("Здравствуйте! Хочу узнать цену на натяжной потолок.");
+  $("topWa").href = hello; $("ctaWa").href = hello;
+
+  update();
+})();
+</script>
+
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+import { Reflector } from "three/addons/objects/Reflector.js";
+import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
+import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
+
+const view = document.querySelector(".view");
+const S = window.__ceil && window.__ceil.s;
+if (S) start();
+
+function start() {
+  /* ---------- renderer ---------- */
+  let renderer;
+  try {
+    renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
+  } catch (e) { return; }
+  if (!renderer.getContext()) return;
+  const mobile = matchMedia("(max-width: 700px)").matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  const canvas = renderer.domElement;
+  canvas.className = "three";
+  canvas.setAttribute("role", "img");
+  canvas.setAttribute("aria-label", "3D-вид комнаты с выбранным потолком. Потяните, чтобы осмотреться.");
+  RectAreaLightUniformsLib.init();
+
+  /* ---------- room constants (metres) ---------- */
+  const W = 5.2, D = 4.6, H = 2.75;
+  const WIN = { w: 1.5, h: 1.45, y: 1.6 };
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color("#0b0f17");
+  const camera = new THREE.PerspectiveCamera(66, 640 / 420, 0.05, 40);
+  camera.position.set(0.1, 1.2, 2.1);
+
+  /* ---------- procedural textures ---------- */
+  function canvasTex(w, h, paint, repeat) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    paint(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+    if (repeat) { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(repeat[0], repeat[1]); }
+    return t;
+  }
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const woodTex = canvasTex(1024, 1024, (g, w, h) => {
+    const cols = 6, pw = w / cols;
+    for (let c = 0; c < cols; c++) {
+      let y = -rnd() * 400;
+      while (y < h) {
+        const len = 380 + rnd() * 420;
+        const l = 60 + rnd() * 9, sat = 22 + rnd() * 9, hue = 30 + rnd() * 6;
+        g.fillStyle = `hsl(${hue} ${sat}% ${l}%)`;
+        g.fillRect(c * pw, y, pw, len);
+        for (let k = 0; k < 26; k++) {
+          g.strokeStyle = `rgba(90,55,25,${0.04 + rnd() * 0.07})`;
+          g.lineWidth = 1 + rnd() * 2;
+          const x = c * pw + rnd() * pw;
+          g.beginPath(); g.moveTo(x, y); g.bezierCurveTo(x + rnd() * 10 - 5, y + len * .3, x + rnd() * 10 - 5, y + len * .7, x + rnd() * 8 - 4, y + len); g.stroke();
+        }
+        g.fillStyle = "rgba(50,30,15,.45)"; g.fillRect(c * pw, y + len - 2, pw, 2);
+        y += len;
+      }
+      g.fillStyle = "rgba(50,30,15,.5)"; g.fillRect(c * pw, 0, 2, h);
+    }
+  }, [W / 1.4, D / 1.4]);
+  const rugTex = canvasTex(512, 512, (g, w, h) => {
+    g.fillStyle = "#d9d0c3"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${120 + rnd() * 60},${100 + rnd() * 50},${80 + rnd() * 40},.08)`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
+    g.strokeStyle = "#a88a56"; g.lineWidth = 10; g.strokeRect(26, 26, w - 52, h - 52);
+    g.strokeStyle = "#2b3a5c"; g.lineWidth = 4; g.strokeRect(46, 46, w - 92, h - 92);
+  });
+  const artTex = canvasTex(512, 384, (g, w, h) => {
+    g.fillStyle = "#ece6db"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#1d3768"; g.beginPath(); g.arc(w * .34, h * .62, 120, 0, Math.PI * 2); g.fill();
+    g.fillStyle = "#d6a23a"; g.beginPath(); g.arc(w * .62, h * .42, 86, 0, Math.PI * 2); g.fill();
+    g.strokeStyle = "#151c28"; g.lineWidth = 3; g.beginPath(); g.moveTo(40, h * .78); g.lineTo(w - 40, h * .78); g.stroke();
+  });
+
+  /* ---------- materials ---------- */
+  const M = {
+    wall: new THREE.MeshStandardMaterial({ color: "#e9e5df", roughness: .95, shadowSide: THREE.DoubleSide }),
+    trim: new THREE.MeshStandardMaterial({ color: "#f6f5f2", roughness: .6 }),
+    floor: new THREE.MeshStandardMaterial({ map: woodTex, roughness: .55, metalness: 0 }),
+    rug: new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1 }),
+    fabric: new THREE.MeshStandardMaterial({ color: "#8f9aab", roughness: .95 }),
+    pillow: new THREE.MeshStandardMaterial({ color: "#c9a25b", roughness: .9 }),
+    walnut: new THREE.MeshStandardMaterial({ color: "#5d3c25", roughness: .45 }),
+    black: new THREE.MeshStandardMaterial({ color: "#20242c", roughness: .5, metalness: .4 }),
+    art: new THREE.MeshStandardMaterial({ map: artTex, roughness: .8 }),
+    pot: new THREE.MeshStandardMaterial({ color: "#d8d2c8", roughness: .7 }),
+    leaf: new THREE.MeshStandardMaterial({ color: "#5a8a4e", roughness: .65 }),
+    glass: new THREE.MeshBasicMaterial({ color: "#dff0ff" }),
+    curtain: new THREE.MeshStandardMaterial({ color: "#e6ded0", roughness: 1, side: THREE.DoubleSide }),
+    slot: new THREE.MeshStandardMaterial({ color: "#0d0f13", roughness: 1 }),
+    rim: new THREE.MeshStandardMaterial({ color: "#f2f2f2", roughness: .3, metalness: .6 }),
+    spot: new THREE.MeshStandardMaterial({ color: "#fff4e2", emissive: "#fff1d6", emissiveIntensity: 2 }),
+    led: new THREE.MeshStandardMaterial({ color: "#ffe2b0", emissive: "#ffd79a", emissiveIntensity: 2 }),
+    line: new THREE.MeshStandardMaterial({ color: "#fff7ea", emissive: "#fff3df", emissiveIntensity: 2.5 }),
+    shade: new THREE.MeshStandardMaterial({ color: "#ece5d6", roughness: .5, side: THREE.DoubleSide, emissive: "#ffe2a8", emissiveIntensity: 0 }),
+    bulb: new THREE.MeshStandardMaterial({ color: "#fff6e0", emissive: "#fff0c8", emissiveIntensity: 4 }),
+    ceiling: new THREE.MeshPhysicalMaterial({ color: "#f4f4f2", roughness: .95 })
+  };
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  M.ceiling.envMap = pmrem.fromScene(new RoomEnvironment(renderer), 0.04).texture;
+
+  const add = (geo, mat, pos, rot, parent) => {
+    const m = new THREE.Mesh(geo, mat);
+    if (pos) m.position.set(pos[0], pos[1], pos[2]);
+    if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+    m.castShadow = true; m.receiveShadow = true;
+    (parent || scene).add(m); return m;
+  };
+  const plane = (w, h) => new THREE.PlaneGeometry(w, h);
+
+  /* ---------- shell ---------- */
+  add(plane(W, D), M.floor, [0, 0, 0], [-Math.PI / 2, 0, 0]).castShadow = false;
+  const HW = H + .06; // walls run slightly above the ceiling so the floating gap never shows the void
+  add(plane(D, HW), M.wall, [-W / 2, HW / 2, 0], [0, Math.PI / 2, 0]);
+  add(plane(D, HW), M.wall, [W / 2, HW / 2, 0], [0, -Math.PI / 2, 0]);
+  add(plane(W, HW), M.wall, [0, HW / 2, D / 2], [0, Math.PI, 0]);
+  const zb = -D / 2, wx = WIN.w / 2, wy0 = WIN.y - WIN.h / 2, wy1 = WIN.y + WIN.h / 2;
+  const sideW = W / 2 - wx;
+  add(plane(sideW, HW), M.wall, [-wx - sideW / 2, HW / 2, zb]);
+  add(plane(sideW, HW), M.wall, [wx + sideW / 2, HW / 2, zb]);
+  add(plane(WIN.w, wy0), M.wall, [0, wy0 / 2, zb]);
+  add(plane(WIN.w, HW - wy1), M.wall, [0, (HW + wy1) / 2, zb]);
+  // window reveals, sill, glass, frame
+  add(plane(WIN.w, .2), M.wall, [0, wy1, zb - .1], [Math.PI / 2, 0, 0]);
+  add(new THREE.BoxGeometry(WIN.w + .1, .04, .3), M.trim, [0, wy0, zb - .07]);
+  add(plane(.2, WIN.h), M.wall, [-wx, WIN.y, zb - .1], [0, Math.PI / 2, 0]);
+  add(plane(.2, WIN.h), M.wall, [wx, WIN.y, zb - .1], [0, -Math.PI / 2, 0]);
+  const glass = add(plane(WIN.w, WIN.h), M.glass, [0, WIN.y, zb - .19]); glass.castShadow = false;
+  [[0, wy1 - .03, WIN.w, .06], [0, wy0 + .03, WIN.w, .06], [-wx + .03, WIN.y, .06, WIN.h], [wx - .03, WIN.y, .06, WIN.h], [0, WIN.y, .05, WIN.h], [0, WIN.y + .18, WIN.w, .05]]
+    .forEach(([x, y, w, h]) => add(new THREE.BoxGeometry(w, h, .06), M.trim, [x, y, zb - .17]));
+  // skirting
+  add(new THREE.BoxGeometry(W, .08, .015), M.trim, [0, .04, zb + .008]);
+  add(new THREE.BoxGeometry(.015, .08, D), M.trim, [-W / 2 + .008, .04, 0]);
+  add(new THREE.BoxGeometry(.015, .08, D), M.trim, [W / 2 - .008, .04, 0]);
+
+  /* ---------- furniture ---------- */
+  const sofa = new THREE.Group(); sofa.position.set(0, 0, zb + .56); scene.add(sofa);
+  add(new RoundedBoxGeometry(2.3, .34, .92, 4, .05), M.fabric, [0, .27, 0], null, sofa);
+  add(new RoundedBoxGeometry(2.3, .5, .22, 4, .06), M.fabric, [0, .66, -.35], null, sofa);
+  add(new RoundedBoxGeometry(.2, .52, .92, 4, .06), M.fabric, [-1.05, .36, 0], null, sofa);
+  add(new RoundedBoxGeometry(.2, .52, .92, 4, .06), M.fabric, [1.05, .36, 0], null, sofa);
+  add(new RoundedBoxGeometry(.94, .15, .7, 4, .05), M.fabric, [-.47, .51, .06], null, sofa);
+  add(new RoundedBoxGeometry(.94, .15, .7, 4, .05), M.fabric, [.47, .51, .06], null, sofa);
+  add(new RoundedBoxGeometry(.42, .38, .12, 4, .05), M.pillow, [-.7, .72, -.18], [-.2, .25, 0], sofa);
+  add(new RoundedBoxGeometry(.42, .38, .12, 4, .05), M.pillow, [.72, .72, -.18], [-.2, -.2, 0], sofa);
+  [[-1.05, -.38], [1.05, -.38], [-1.05, .38], [1.05, .38]].forEach(([x, z]) => add(new THREE.CylinderGeometry(.025, .02, .1), M.black, [x, .05, z], null, sofa));
+  const table = new THREE.Group(); table.position.set(0, 0, zb + 1.7); scene.add(table);
+  add(new RoundedBoxGeometry(1.1, .05, .6, 3, .02), M.walnut, [0, .4, 0], null, table);
+  [[-.48, -.24], [.48, -.24], [-.48, .24], [.48, .24]].forEach(([x, z]) => add(new THREE.CylinderGeometry(.018, .018, .38), M.black, [x, .19, z], null, table));
+  const rug = add(plane(2.8, 1.9), M.rug, [0, .004, zb + 1.55], [-Math.PI / 2, 0, 0]); rug.castShadow = false;
+  const art = add(new THREE.BoxGeometry(.03, .7, .95), M.black, [W / 2 - .02, 1.55, -.3]);
+  add(plane(.9, .65), M.art, [W / 2 - .037, 1.55, -.3], [0, -Math.PI / 2, 0]);
+  const plant = new THREE.Group(); plant.position.set(-W / 2 + .45, 0, zb + .45); scene.add(plant);
+  add(new THREE.CylinderGeometry(.2, .16, .42, 24), M.pot, [0, .21, 0], null, plant);
+  for (let i = 0; i < 9; i++) {
+    const a = i / 9 * Math.PI * 2, leaf = add(new THREE.SphereGeometry(.11, 12, 8), M.leaf, [Math.cos(a) * .14, .62 + (i % 3) * .14, Math.sin(a) * .14], [rnd(), a, .6], plant);
+    leaf.scale.set(.5, 2.2, .9);
+  }
+
+  /* ---------- ceiling ---------- */
+  const GAP = .07;
+  const ceiling = add(plane(W, D), M.ceiling, [0, H, 0], [Math.PI / 2, 0, 0]);
+  const shadowLip = add(plane(W, D), M.slot, [0, H + .03, 0], [Math.PI / 2, 0, 0]); // seen through the floating gap; also blocks the sun
+
+  const GlossShader = {
+    name: "GlossShader",
+    uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, opacity: { value: .35 } },
+    vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv;
+      #include <common>
+      #include <logdepthbuf_pars_vertex>
+      void main() { vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      #include <logdepthbuf_vertex>
+      }`,
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float opacity; varying vec4 vUv;
+      #include <logdepthbuf_pars_fragment>
+      void main() {
+      #include <logdepthbuf_fragment>
+      vec4 r = texture2DProj(tDiffuse, vUv);
+      gl_FragColor = vec4(r.rgb, opacity);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      }`
+  };
+  const mirror = new Reflector(plane(W, D), { clipBias: .003, textureWidth: mobile ? 512 : 1024, textureHeight: mobile ? 512 : 1024, shader: GlossShader });
+  mirror.material.transparent = true; mirror.material.depthWrite = false;
+  mirror.position.set(0, H - .002, 0); mirror.rotation.x = Math.PI / 2;
+  scene.add(mirror);
+
+  // floating contour: LED strip in the gap + wall wash
+  const floatGroup = new THREE.Group(); scene.add(floatGroup);
+  [[0, zb + GAP / 2, W, .025, "x"], [0, D / 2 - GAP / 2, W, .025, "x"], [-W / 2 + GAP / 2, 0, .025, D, "z"], [W / 2 - GAP / 2, 0, .025, D, "z"]]
+    .forEach(([x, z, w, d]) => add(new THREE.BoxGeometry(w, .012, d), M.led, [x, H + .012, z], null, floatGroup).castShadow = false);
+  const washes = [
+    { p: [-W / 2 + .3, H - .03, 0], t: [-W / 2, H - 1, 0], w: D },
+    { p: [W / 2 - .3, H - .03, 0], t: [W / 2, H - 1, 0], w: D },
+    { p: [0, H - .03, zb + .3], t: [0, H - 1, zb], w: W },
+    { p: [0, H - .03, D / 2 - .3], t: [0, H - 1, D / 2], w: W }
+  ].map(o => {
+    const l = new THREE.RectAreaLight("#ffd49a", 0, o.w, .06);
+    l.position.set(...o.p); l.lookAt(...o.t); scene.add(l); return l;
+  });
+
+  // light lines (up to 3)
+  const lineMeshes = [], lineLights = [];
+  for (let i = 0; i < 3; i++) {
+    const m = add(new THREE.BoxGeometry(.035, .01, D - .9), M.line, [0, H - .004, 0]); m.castShadow = false; m.visible = false; lineMeshes.push(m);
+    const l = new THREE.RectAreaLight("#fff3df", 0, .04, D - .9); l.rotation.x = -Math.PI / 2; l.position.set(0, H - .012, 0); scene.add(l); lineLights.push(l);
+  }
+
+  // spotlights: fixtures are meshes, light comes from 4 cluster lights
+  const spotGroup = new THREE.Group(); scene.add(spotGroup);
+  const rimGeo = new THREE.TorusGeometry(.05, .009, 8, 28), discGeo = new THREE.CircleGeometry(.04, 24);
+  const spotLights = [0, 1, 2, 3].map(() => {
+    const l = new THREE.SpotLight("#ffe9c7", 0, 0, .95, .85, 2);
+    l.position.set(0, H - .05, 0); scene.add(l); scene.add(l.target); return l;
+  });
+
+  // chandelier
+  const chand = new THREE.Group(); chand.position.set(0, H, -.2); scene.add(chand);
+  add(new THREE.CylinderGeometry(.004, .004, .62), M.black, [0, -.31, 0], null, chand).castShadow = false;
+  add(new THREE.SphereGeometry(.24, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.shade, [0, -.86, 0], null, chand);
+  add(new THREE.SphereGeometry(.055, 16, 12), M.bulb, [0, -.84, 0], null, chand).castShadow = false;
+  add(new THREE.CylinderGeometry(.05, .05, .02, 20), M.black, [0, -.01, 0], null, chand);
+  const chandLight = new THREE.PointLight("#ffe0a8", 0, 0, 2); chandLight.position.set(0, H - .9, -.2); scene.add(chandLight);
+
+  // hidden cornice + curtains
+  const corn = new THREE.Group(); scene.add(corn);
+  add(new THREE.BoxGeometry(W - .02, .02, .14), M.slot, [0, H + .005, zb + .09], null, corn).castShadow = false;
+  const curtainGeo = new THREE.PlaneGeometry(1.05, H - .06, 60, 1);
+  const pos = curtainGeo.attributes.position;
+  for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * Math.PI * 9) * .035);
+  curtainGeo.computeVertexNormals();
+  [-1, 1].forEach(sg => add(curtainGeo, M.curtain, [sg * (wx + .62), (H - .06) / 2 + .03, zb + .1], null, corn));
+
+  /* ---------- light rig ---------- */
+  const hemi = new THREE.HemisphereLight("#f2f5fb", "#efe6d9", 1.2); scene.add(hemi);
+  // soft bounce from the floor onto the ceiling (what makes real ceilings read as white)
+  const bounce = new THREE.RectAreaLight("#fff4e6", 0, W - .4, D - .4);
+  bounce.position.set(0, .05, 0); bounce.rotation.x = Math.PI / 2; scene.add(bounce);
+  const sun = new THREE.DirectionalLight("#fff3dd", 3.2);
+  sun.position.set(1.8, 5.2, -7.5); sun.target.position.set(-.4, 0, .8); scene.add(sun); scene.add(sun.target);
+  sun.castShadow = true; sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
+  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
+  sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
+  const skyLight = new THREE.RectAreaLight("#dbe8ff", 0, WIN.w, WIN.h);
+  skyLight.position.set(0, WIN.y, zb + .01); skyLight.lookAt(0, WIN.y - .4, 1); scene.add(skyLight);
+
+  /* ---------- post ---------- */
+  const rt = new THREE.WebGLRenderTarget(640, 420, { type: THREE.HalfFloatType, samples: 4 });
+  const composer = new EffectComposer(renderer, rt);
+  composer.addPass(new RenderPass(scene, camera));
+  const bloom = new UnrealBloomPass(new THREE.Vector2(640, 420), .35, .55, .9);
+  composer.addPass(bloom);
+  composer.addPass(new OutputPass());
+
+  /* ---------- controls ---------- */
+  const controls = new OrbitControls(camera, canvas);
+  controls.target.set(0, 2.1, -1.2);
+  controls.enableZoom = false; controls.enablePan = false;
+  controls.minAzimuthAngle = -.55; controls.maxAzimuthAngle = .55;
+  controls.minPolarAngle = 1.45; controls.maxPolarAngle = 2.05;
+  controls.rotateSpeed = .55;
+  canvas.style.touchAction = "pan-y";
+
+  /* ---------- state -> scene ---------- */
+  const CEIL_COL = { w: "#f4f4f2", i: "#efe6d1", g: "#3a3d44" };
+  let lastSpots = -1, lastLines = -1;
+
+  function layoutSpots(n) {
+    spotGroup.clear();
+    if (!n) return [];
+    const uw = W - 1.1, ud = D - 1.1;
+    const cols = Math.max(1, Math.round(Math.sqrt(n * uw / ud)));
+    const rows = Math.ceil(n / cols), pts = [];
+    for (let r = 0; r < rows; r++) {
+      const inRow = Math.min(cols, n - r * cols);
+      for (let c = 0; c < inRow; c++) {
+        const x = -uw / 2 + (c + .5) * uw / inRow;
+        const z = rows === 1 ? -.1 : -ud / 2 + (r + .5) * ud / rows;
+        const rim = new THREE.Mesh(rimGeo, M.rim); rim.position.set(x, H - .006, z); rim.rotation.x = Math.PI / 2; spotGroup.add(rim);
+        const disc = new THREE.Mesh(discGeo, M.spot); disc.position.set(x, H - .008, z); disc.rotation.x = Math.PI / 2; spotGroup.add(disc);
+        pts.push([x, z]);
+      }
+    }
+    return pts;
+  }
+  let spotPts = [];
+
+  function apply() {
+    const night = S.night;
+    // ceiling surface
+    M.ceiling.color.set(CEIL_COL[S.col]);
+    M.ceiling.roughness = S.tex === "mat" ? .95 : S.tex === "sat" ? .38 : .12;
+    M.ceiling.envMapIntensity = (S.tex === "mat" ? .15 : S.tex === "sat" ? .55 : .8) * (night ? .08 : 1);
+    mirror.visible = S.tex === "gl";
+    mirror.material.uniforms.opacity.value = S.col === "g" ? .55 : .34;
+    const inset = S.float ? GAP : 0;
+    ceiling.scale.set((W - 2 * inset) / W, (D - 2 * inset) / D, 1);
+    mirror.scale.copy(ceiling.scale);
+    floatGroup.visible = S.float;
+
+    // spots
+    if (S.spots !== lastSpots) { spotPts = layoutSpots(S.spots); lastSpots = S.spots; }
+    const quads = [[], [], [], []];
+    spotPts.forEach(([x, z]) => quads[(x < 0 ? 0 : 1) + (z < 0 ? 0 : 2)].push([x, z]));
+    spotLights.forEach((l, i) => {
+      const q = quads[i];
+      if (!q.length) { l.intensity = 0; return; }
+      const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cz = q.reduce((a, p) => a + p[1], 0) / q.length;
+      l.position.set(cx, H - .05, cz); l.target.position.set(cx, 0, cz); l.target.updateMatrixWorld();
+      l.intensity = q.length * (night ? 2.2 : .8);
+    });
+    M.spot.emissiveIntensity = night ? 4 : 2;
+
+    // lines
+    const k = S.lines ? Math.min(3, Math.ceil(S.lines / 4)) : 0;
+    lineMeshes.forEach((m, i) => {
+      const on = i < k; m.visible = on;
+      const x = -W / 2 + (i + 1) * W / (k + 1);
+      m.position.x = x; lineLights[i].position.x = x;
+      lineLights[i].intensity = on ? (night ? 6 : 2) : 0;
+    });
+    M.line.emissiveIntensity = night ? 5 : 2.5;
+
+    // floating wash
+    washes.forEach(l => l.intensity = S.float ? (night ? 2.5 : .8) : 0);
+    M.led.emissiveIntensity = night ? 4 : 2.2;
+
+    // chandelier
+    chand.visible = S.chand;
+    chandLight.intensity = S.chand ? (night ? 3 : .8) : 0;
+    M.shade.emissiveIntensity = S.chand && night ? .35 : 0;
+    M.bulb.emissiveIntensity = night ? 5 : 2.5;
+
+    // cornice
+    corn.visible = S.cornice > 0;
+
+    // day / night
+    hemi.intensity = night ? .04 : 1.5;
+    hemi.color.set(night ? "#7d8fb8" : "#f2f5fb");
+    hemi.groundColor.set(night ? "#2a2622" : "#efe6d9");
+    const lightsOn = S.spots * 2 + (S.float ? 6 : 0) + Math.min(3, Math.ceil(S.lines / 4)) * 4 + (S.chand ? 5 : 0);
+    bounce.intensity = night ? Math.min(.45, lightsOn * .012) : 1.1;
+    sun.intensity = night ? 0 : 3.2;
+    skyLight.intensity = night ? 0 : 4;
+    M.glass.color.set(night ? "#0a1530" : "#e3f2ff");
+    renderer.toneMappingExposure = night ? .82 : 1.05;
+    bloom.strength = night ? .5 : .25;
+    bloom.threshold = night ? .85 : .95;
+    requestRender();
+  }
+
+  /* ---------- render loop (on demand) ---------- */
+  let pending = false, shown = false;
+  function requestRender() {
+    if (pending || !alive) return; pending = true;
+    requestAnimationFrame(() => {
+      pending = false; if (!alive) return;
+      controls.update(); composer.render();
+      if (!shown) { // first real frame: fade the 3D in over the drawing, then drop the drawing
+        shown = true; canvas.classList.add("ready");
+        setTimeout(() => { if (alive) view.classList.add("is3d"); }, 520);
+      }
+    });
+  }
+  let alive = true;
+  controls.addEventListener("change", requestRender);
+
+  function resize() {
+    const narrow = matchMedia("(max-width: 700px)").matches;
+    const w = view.clientWidth, h = Math.round(w * (narrow ? 1.05 : 420 / 640));
+    renderer.setSize(w, h, false);
+    composer.setSize(w, h);
+    camera.aspect = w / h; camera.fov = narrow ? 78 : 66; camera.updateProjectionMatrix();
+    requestRender();
+  }
+  new ResizeObserver(resize).observe(view);
+
+  /* ---------- mount ---------- */
+  view.insertBefore(canvas, view.firstChild);
+  resize();
+  window.__ceil.onChange = apply;
+  apply();
+
+  const hint = document.getElementById("hint3d");
+  const nav = document.getElementById("viewNav");
+  hint.textContent = matchMedia("(max-width: 700px)").matches ? "Потяните пальцем" : "Потяните, чтобы осмотреться";
+  hint.hidden = false; nav.hidden = false;
+  let hintGone = false;
+  const hideHint = () => { if (hintGone) return; hintGone = true; hint.classList.add("gone"); setTimeout(() => hint.hidden = true, 500); };
+  canvas.addEventListener("pointerdown", hideHint, { once: true });
+  setTimeout(hideHint, 7000);
+
+  // Buttons do what dragging does (WCAG 2.2: dragging needs a single-pointer alternative)
+  const sph = new THREE.Spherical(), off = new THREE.Vector3();
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function nudge(dTheta, dPhi) {
+    off.copy(camera.position).sub(controls.target); sph.setFromVector3(off);
+    const th0 = sph.theta, ph0 = sph.phi;
+    const th1 = THREE.MathUtils.clamp(th0 + dTheta, controls.minAzimuthAngle, controls.maxAzimuthAngle);
+    const ph1 = THREE.MathUtils.clamp(ph0 + dPhi, controls.minPolarAngle, controls.maxPolarAngle);
+    const t0 = performance.now(), dur = still ? 0 : 280;
+    (function step(now) {
+      const t = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - t, 3);
+      sph.theta = th0 + (th1 - th0) * e; sph.phi = ph0 + (ph1 - ph0) * e;
+      off.setFromSpherical(sph); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target);
+      requestRender();
+      if (t < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  const STEP = { left: [.22, 0], right: [-.22, 0], up: [0, .12], down: [0, -.12] };
+  nav.addEventListener("click", e => {
+    const b = e.target.closest("button[data-rot]"); if (!b) return;
+    hideHint(); nudge(...STEP[b.dataset.rot]);
+  });
+
+  // If the GPU drops the context (weak phones, background tabs), fall back to the drawing
+  canvas.addEventListener("webglcontextlost", e => {
+    e.preventDefault(); alive = false;
+    window.__ceil.onChange = null;
+    view.classList.remove("is3d"); canvas.remove();
+    nav.hidden = true; hint.hidden = true;
+  });
+
+  // one opening move: the camera tilts up from the wall to the ceiling
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const from = 1.35, to = 2.1, t0 = performance.now(), dur = 2400;
+    controls.target.y = from;
+    (function tilt(now) {
+      const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      controls.target.y = from + (to - from) * e;
+      requestRender();
+      if (t < 1) requestAnimationFrame(tilt);
+    })(t0);
+  }
+}
+</script>
+</body>
+</html>
