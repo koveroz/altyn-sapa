@@ -8,6 +8,10 @@
 <title>Натяжные потолки в Шымкенте — Алтын Сапа</title>
 <meta name="description" content="Центр натяжных потолков «Алтын Сапа» в Шымкенте: свой цех и склад, 6 бригад, гарантия 10 лет, рассрочка Kaspi 0-0-24. Посчитайте потолок онлайн и отправьте расчёт в WhatsApp.">
 <meta name="theme-color" content="#f3f0ea">
+<link rel="canonical" href="https://koveroz.github.io/altyn-sapa/">
+<link rel="alternate" hreflang="ru" href="https://koveroz.github.io/altyn-sapa/">
+<link rel="alternate" hreflang="kk" href="https://koveroz.github.io/altyn-sapa/?lang=kk">
+<link rel="alternate" hreflang="x-default" href="https://koveroz.github.io/altyn-sapa/">
 <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -18,6 +22,7 @@
 <meta property="og:image" content="https://koveroz.github.io/altyn-sapa/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Алтын Сапа, натяжные потолки в Шымкенте: спальня со световой линией и люстрой">
 <meta property="og:locale" content="ru_RU">
 <meta property="og:locale:alternate" content="kk_KZ">
 <meta name="twitter:card" content="summary_large_image">
@@ -134,11 +139,13 @@ button { touch-action: manipulation; }
 .nav { display: none; gap: 4px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 400; font-size: 15px; padding: 8px 12px; border-radius: 999px; transition: background-color .2s; }
 .nav a:hover { background: var(--paper); }
-@media (min-width: 1160px) { .nav { display: flex; } }
+.nav a[aria-current] { background: var(--paper); box-shadow: var(--edge); }
+@media (min-width: 1000px) { .nav { display: flex; } }
 .top-actions { display: flex; align-items: center; gap: 12px; }
 .top-phone { font-weight: 400; text-decoration: none; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-.top-phone small { display: block; font-size: 12px; color: var(--muted); font-weight: 400; }
-@media (max-width: 760px) { .top-phone { display: none; } }
+.top-phone small { display: block; font-size: 13px; color: var(--muted); font-weight: 400; }
+@media (max-width: 1159px) { .top-phone { display: none; } }
+@media (min-width: 1000px) and (max-width: 1159px) { #topWa .t { display: none; } #topWa { padding: 10px 12px; } }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; border: 0; border-radius: 999px; padding: 13px 22px; min-height: 46px; font-weight: 500; font-size: 15px; text-decoration: none; cursor: pointer; line-height: 1.1; transition: background-color .2s, box-shadow .2s, transform .12s; }
 .btn:active { transform: scale(.98); }
@@ -163,6 +170,18 @@ button { touch-action: manipulation; }
   .brand .mark img { width: 40px; }
 }
 @media (max-width: 400px) { .brand span { display: none; } }
+/* Narrow phones (320–379 px): a tighter header, so logo, language and WhatsApp stay on one line inside the page */
+@media (max-width: 379px) {
+  .top .wrap { gap: 10px; }
+  .top-actions { gap: 6px; }
+  .brand { gap: 8px; }
+  .brand .mark { width: 44px; height: 38px; border-radius: 10px; }
+  .brand .mark img { width: 36px; }
+  .brand b { font-size: 16px; }
+  .lang button { min-width: 40px; padding: 0 8px; }
+}
+/* the narrowest phones: the switch shows only the other language (one tap changes it) */
+@media (max-width: 339px) { .lang button[aria-pressed="true"] { display: none; } }
 
 /* Hero */
 .hero { padding-block: 6px 64px; }
@@ -175,7 +194,10 @@ button { touch-action: manipulation; }
 @media (min-width: 1160px) { .trust { flex-wrap: nowrap; max-width: none; } .trust > a, .trust > span { white-space: nowrap; } }
 .trust > a, .trust > span { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); box-shadow: var(--edge); border-radius: 999px; padding: 8px 14px; min-height: 38px; font-size: 14px; font-weight: 400; text-decoration: none; color: var(--ink); }
 .trust > a:hover { box-shadow: 0 0 0 1px var(--ink); }
-.trust .star { color: var(--gold); }
+.trust .star { color: #ad7f22; } /* gold deep enough for 3:1 on the light chips */
+.trust svg { width: 17px; height: 17px; color: var(--gold-deep); flex: none; }
+.trust .call { font-variant-numeric: tabular-nums; }
+@media (min-width: 1160px) { .trust .call { display: none; } }
 @media (min-width: 900px) {
   .hero h1 { font-size: clamp(36px, 3.5vw, 54px); margin-top: 2px; }
   .hero-lead { font-size: 16px; max-width: 64ch; }
@@ -195,7 +217,7 @@ button { touch-action: manipulation; }
 
 .view { position: relative; background: var(--paper); border-radius: var(--radius-l); overflow: hidden; box-shadow: var(--edge); }
 .view svg.room { display: block; width: 100%; height: auto; aspect-ratio: 640 / 380; }
-.view canvas.three { display: block; width: 100%; height: auto; aspect-ratio: 640 / 380; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; }
+.view canvas.three { display: block; width: 100%; height: auto; aspect-ratio: 640 / 380; touch-action: pan-y pinch-zoom; cursor: grab; opacity: 0; transition: opacity .5s; }
 .view canvas.three.ready { opacity: 1; }
 .view:not(.is3d) canvas.three { position: absolute; inset: 0; height: 100%; }
 .view canvas.three:active { cursor: grabbing; }
@@ -212,7 +234,9 @@ button { touch-action: manipulation; }
 }
 .view-bar { position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; pointer-events: none; }
 .view-bar > * { pointer-events: auto; }
-.view-bar .caption { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.view-bar .caption { min-width: 0; max-width: min(64%, 470px); line-height: 1.3; border-radius: 16px; text-wrap: pretty; }
+/* phones: the settings sit right under the room, so the caption keeps to area, finish and colour */
+@media (max-width: 559px) { .view-bar .caption { max-width: none; } .caption .cap-x { display: none; } }
 .view-bar .dn { flex: none; }
 .caption { background: rgba(255,255,255,.9); backdrop-filter: blur(6px); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 400; }
 .view-nav { position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(36,38,43,.18); }
@@ -228,6 +252,13 @@ button { touch-action: manipulation; }
 .hint3d { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; background: rgba(34,36,40,.82); color: #fff; border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 13px; font-weight: 400; pointer-events: none; transition: opacity .4s; }
 .hint3d svg { width: 20px; height: 20px; flex: none; color: var(--gold-light); }
 .hint3d.gone { opacity: 0; }
+@media (prefers-reduced-motion: no-preference) { .hint3d svg { animation: sway 1.5s ease-in-out infinite; } }
+@keyframes sway { 0%, 100% { transform: translateX(-3px); } 50% { transform: translateX(3px); } }
+.load3d { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; background: rgba(255,255,255,.94); color: var(--ink); border-radius: 999px; padding: 7px 14px 7px 10px; font-size: 13px; box-shadow: 0 1px 3px rgba(36,38,43,.18); pointer-events: none; }
+.note3d { position: absolute; bottom: 60px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 24px); display: flex; align-items: flex-start; gap: 8px; background: rgba(255,255,255,.95); color: var(--ink); border-radius: 12px; padding: 8px 12px; font-size: 13px; line-height: 1.4; box-shadow: 0 1px 3px rgba(36,38,43,.18); margin: 0; }
+.note3d svg { width: 16px; height: 16px; flex: none; margin-top: 1px; color: var(--gold-deep); }
+.load3d i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--line); border-top-color: var(--gold-deep); animation: spin .9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
 .dn { display: inline-flex; gap: 2px; background: rgba(34,36,40,.84); backdrop-filter: blur(6px); border-radius: 999px; padding: 3px; flex: none; }
 .dn button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #e9e5de; min-height: 34px; padding: 0 12px 0 9px; border-radius: 999px; font-size: 13px; font-weight: 400; cursor: pointer; transition: background-color .2s, color .2s; }
 .dn button svg { width: 16px; height: 16px; flex: none; }
@@ -239,7 +270,13 @@ button { touch-action: manipulation; }
 .ba button:hover { color: var(--ink); }
 .ba button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (max-width: 899px) { .ba { top: 10px; left: 10px; } .ba button { padding: 0 10px; min-width: 0; min-height: 34px; } }
-@media (max-width: 419px) { .view-nav .sep, .view-nav [data-rot="reset"] { display: none; } .dn button { padding: 0 10px 0 8px; } }
+@media (max-width: 419px) {
+  .view-nav .sep { display: none; } .view-nav button { width: 32px; }
+  /* the smallest phones: sun and moon only (the words stay for screen readers), so the caption keeps one line */
+  .dn button { width: 38px; padding: 0; justify-content: center; }
+  .dn button span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .dn button svg { width: 17px; height: 17px; }
+}
 
 /* Total (desktop: under the room; phones: after the settings) */
 .total { background: var(--night); color: #fff; border-radius: var(--radius-l); padding: 18px var(--pad); display: grid; gap: 10px; }
@@ -261,19 +298,26 @@ button { touch-action: manipulation; }
 .panel { background: var(--paper); border-radius: var(--radius-l); padding: var(--pad); display: grid; gap: 22px; box-shadow: var(--edge); }
 .group { display: grid; gap: 10px; border: 0; margin: 0; padding: 0; min-width: 0; }
 .group > legend, .group > .lbl { font-weight: 500; font-size: 14px; padding: 0; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; width: 100%; }
+.group > legend small { font-size: 13px; font-weight: 300; color: var(--muted); }
+/* title and hint stay whole: if both do not fit, the hint moves to its own line */
+.group > legend, .group > .lbl { flex-wrap: wrap; row-gap: 2px; } .group > legend > *, .group > .lbl > * { white-space: nowrap; }
 .group > .lbl output { font-variant-numeric: tabular-nums; color: var(--gold-deep); font-weight: 500; }
 .lbl small { color: var(--muted); font-weight: 400; font-size: 13px; }
+.restart { align-self: center; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: -9px -10px -9px 0; padding: 0 10px; border-radius: 999px; cursor: pointer; transition: background-color .2s; }
+.restart:hover { background: var(--plaster); }
+.restart svg { width: 15px; height: 15px; color: var(--gold-deep); }
 
 /* Rooms */
 .rooms-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .calc-body { display: grid; gap: 20px; }
 .sr { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.view > .sr { top: 0; left: 0; margin: 0; } /* the 3D status sits inside the full-width view on phones: keep it within the screen */
 .rooms { display: flex; flex-wrap: wrap; gap: 8px; }
 .room-tab { display: inline-flex; align-items: stretch; border-radius: 999px; background: var(--plaster); box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, background-color .2s; }
 .room-tab.on { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
 .room-tab .pick { border: 0; background: transparent; border-radius: 999px; padding: 8px 6px 8px 14px; min-height: 44px; cursor: pointer; text-align: left; display: grid; line-height: 1.15; }
 .room-tab .pick b { font-size: 14px; font-weight: 500; }
-.room-tab .pick small { font-size: 12px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.room-tab .pick small { font-size: 13px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .room-tab .del { border: 0; background: transparent; width: 36px; min-height: 44px; border-radius: 999px; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
 .room-tab .del:hover { color: var(--ink); background: rgba(36,38,43,.06); }
 .room-tab .del svg { width: 14px; height: 14px; }
@@ -285,13 +329,17 @@ button { touch-action: manipulation; }
 .add-room:disabled { opacity: .45; cursor: default; }
 
 /* Ready-made rooms */
-.presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.presets { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.presets .preset { grid-column: span 2; }
+.presets .preset:nth-child(n+4) { grid-column: span 3; }
 .preset { text-align: left; border: 0; background: var(--plaster); border-radius: var(--radius-m); padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; align-content: start; min-height: 58px; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, transform .12s; }
 .preset:hover { box-shadow: inset 0 0 0 1.5px var(--line); }
 .preset:active { transform: scale(.98); }
 .preset[aria-pressed="true"] { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
 .preset b { font-size: 14px; font-weight: 500; }
-.preset em { font-style: normal; font-weight: 500; font-size: 13px; color: var(--gold-deep); font-variant-numeric: tabular-nums; }
+.preset em { font-style: normal; font-weight: 500; font-size: 13px; color: var(--gold-deep); font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* narrow phones: two presets per row (the bathroom takes the last row), so prices never break */
+@media (max-width: 419px) { .presets { grid-template-columns: repeat(2, minmax(0, 1fr)); } .presets .preset, .presets .preset:nth-child(n+4) { grid-column: span 1; } .presets .preset:last-child { grid-column: 1 / -1; } }
 
 .seg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--plaster); border-radius: 999px; padding: 4px; gap: 4px; }
 .seg input { position: absolute; opacity: 0; pointer-events: none; }
@@ -305,7 +353,12 @@ button { touch-action: manipulation; }
 .swatches input:checked + label { box-shadow: inset 0 0 0 2px var(--ink); background: var(--paper); }
 .swatches input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 2px; }
 input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
-.scale { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: -4px; }
+.area-num { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--gold-deep); }
+.area-num input { width: 68px; min-height: 38px; padding: 4px 10px; text-align: right; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); border: 1px solid #8f877b; border-radius: var(--radius-s); -moz-appearance: textfield; appearance: textfield; }
+.area-num input::-webkit-inner-spin-button, .area-num input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.area-num input:hover { border-color: var(--muted); }
+.area-num input[aria-invalid="true"] { border-color: #b4412e; }
+.scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: -4px; }
 
 .opts { display: grid; gap: 2px; }
 .opt { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid var(--line); }
@@ -332,12 +385,14 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
   display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .sticky .s { min-width: 0; }
 .sticky .s b { display: block; font-size: 19px; font-weight: 500; font-variant-numeric: tabular-nums; line-height: 1.1; }
-.sticky .s span { display: block; font-size: 12px; color: var(--on-night); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sticky .s span { display: block; font-size: 13px; line-height: 1.3; color: var(--on-night); text-wrap: balance; }
 .sticky .btn { padding: 12px 16px; font-size: 14px; flex: none; }
+@media (max-width: 379px) { .sticky { gap: 10px; } .sticky .s b { font-size: 17px; } .sticky .btn { padding: 11px 12px; font-size: 13px; } }
 @media (min-width: 900px) { .sticky { display: none; } }
 
 /* Sections */
 .section { padding-block: 72px; }
+@media (max-width: 599px) { .section { padding-block: 56px; } }
 .section + .section { border-top: 1px solid var(--line); }
 .sec-head { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 32px; }
 @media (min-width: 900px) { .sec-head { grid-template-columns: 1fr 1fr; align-items: end; } }
@@ -367,8 +422,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .lb::backdrop { background: rgba(22,23,26,.96); }
 .lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
 .lb-top { display: flex; justify-content: space-between; align-items: center; padding: calc(env(safe-area-inset-top, 0px) + 12px) 14px 8px; font-size: 14px; color: var(--on-night); font-variant-numeric: tabular-nums; }
-.lb-fig { margin: 0; min-height: 0; display: grid; place-items: center; padding: 0 64px; touch-action: pan-y; }
-.lb-fig img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
+/* flex, not grid: the photo's max-height then resolves against the row the figure gets, so it always fits the screen */
+.lb-fig { margin: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0 64px; touch-action: pan-y; }
+.lb-fig img { width: auto; height: auto; max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; user-select: none; -webkit-user-drag: none; }
 .lb-cap { padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 18px); text-align: center; font-size: 15px; color: #e6e1d8; min-height: 56px; }
 .lb-cap b { color: #fff; font-weight: 500; }
 .lb button { border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.1); border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; transition: background-color .2s; }
@@ -398,7 +454,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 /* Steps */
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: s; }
 @media (min-width: 900px) { .steps { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; } }
-.steps li { counter-increment: s; padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr; gap: 10px; }
+.steps li { counter-increment: s; padding: 20px 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: 56px 1fr; gap: 10px; align-content: start; }
 @media (min-width: 900px) { .steps li { grid-template-columns: 1fr; border-top: 2px solid var(--ink); padding-top: 16px; } }
 .steps li::before { content: counter(s); font-weight: 150; font-size: 44px; line-height: .9; color: var(--gold-deep); }
 .steps h3 { margin: 0 0 4px; font-size: 17px; font-weight: 500; }
@@ -409,7 +465,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 @media (min-width: 900px) { .proof { grid-template-columns: 1fr 1.25fr 1fr; } }
 .proof > div { background: var(--paper); border-radius: var(--radius-l); padding: var(--pad); display: grid; gap: 10px; align-content: start; box-shadow: var(--edge); }
 .proof .big { white-space: nowrap; font-weight: 130; font-size: clamp(52px, 5.6vw, 72px); line-height: .9; letter-spacing: -.03em; }
-.proof .stars { color: var(--gold); font-size: 22px; letter-spacing: 3px; }
+.proof .stars { color: #ad7f22; font-size: 22px; letter-spacing: 3px; }
 .proof p { margin: 0; color: var(--muted); }
 .proof h3 { margin: 0 0 4px; font-size: 19px; font-weight: 500; }
 .themes { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
@@ -445,7 +501,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 @media (max-width: 420px) { .kv { grid-template-columns: 96px 1fr; } }
 .kv dt { color: var(--muted); font-size: 14px; padding-top: 2px; }
 .kv dd { margin: 0; font-weight: 400; }
-.kv dd a { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; }
+.kv dd a { color: var(--ink); text-decoration: none; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nw { white-space: nowrap; }
+@media (max-width: 379px) { .kv { grid-template-columns: 1fr; gap: 2px; } .kv dt:not(:first-child) { margin-top: 12px; } }
 .kv dd small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
 .row-btns { display: flex; gap: 10px; flex-wrap: wrap; }
 .map { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: var(--radius-m); overflow: hidden; background: #ece7de; text-decoration: none; color: var(--ink); }
@@ -454,7 +512,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .map .pin { position: absolute; left: 50%; top: 50%; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 5px rgba(214,162,58,.28), 0 0 0 2px #fff inset; }
 .map .tag { position: absolute; left: 50%; top: calc(50% - 22px); transform: translate(-50%, -100%); background: var(--ink); color: #fff; font-size: 13px; font-weight: 500; padding: 7px 12px; border-radius: 999px; white-space: nowrap; }
 .map .tag::after { content: ""; position: absolute; left: 50%; bottom: -5px; margin-left: -5px; border: 5px solid transparent; border-bottom: 0; border-top-color: var(--ink); }
-.map .osm { position: absolute; right: 8px; bottom: 6px; font-size: 11px; color: var(--muted); background: rgba(255,255,255,.75); padding: 1px 6px; border-radius: 6px; }
+.map .osm { position: absolute; right: 8px; bottom: 6px; font-size: 12px; color: var(--muted); background: rgba(255,255,255,.75); padding: 1px 6px; border-radius: 6px; }
 .map .go { position: absolute; left: 12px; bottom: 12px; }
 .cta-card { background: var(--night); color: #fff; display: flex; flex-direction: column; gap: 16px; }
 .cta-card h3 { margin: 0; font-weight: 150; font-size: 32px; line-height: 1.08; letter-spacing: -.025em; }
@@ -463,24 +521,51 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .cta-card .btn-line:hover { box-shadow: inset 0 0 0 1.5px #fff; }
 .cta-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--night-line); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--on-night); font-size: 14px; }
 .cta-foot a { color: #fff; font-weight: 500; text-decoration: none; font-variant-numeric: tabular-nums; }
+/* phone numbers are tapped with a finger: a larger invisible tap area, the layout does not move (the two numbers in the list stay apart) */
+.kv dd a, .cta-foot a { position: relative; }
+.kv dd a::after, .cta-foot a::after { content: ""; position: absolute; inset: -7px -8px; }
+.cta-foot a::after { inset: -11px -8px; }
 .form { display: grid; gap: 12px; }
 .form .two { display: grid; gap: 12px; grid-template-columns: 1fr; }
 @media (min-width: 560px) { .form .two { grid-template-columns: 1fr 1fr; } }
 .field { display: grid; gap: 6px; min-width: 0; align-content: start; }
 .field label { font-size: 13px; color: var(--on-night); font-weight: 400; }
-.field label small { font-weight: 400; color: var(--on-night-2); font-size: 12px; }
-.field input, .field select { width: 100%; min-height: 48px; background: var(--night-2); color: #fff; border: 1px solid #45484f; border-radius: var(--radius-s); padding: 11px 14px; font-size: 16px; color-scheme: dark; }
+.field label small { font-weight: 400; color: var(--on-night); font-size: 13px; }
+.field input, .field select { width: 100%; min-height: 48px; background: var(--night-2); color: #fff; border: 1px solid #7a7e86; border-radius: var(--radius-s); padding: 11px 14px; font-size: 16px; color-scheme: dark; }
 .field input::placeholder { color: #8a857c; }
 .field input:focus-visible, .field select:focus-visible { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
 .field input[aria-invalid="true"] { border-color: #ff9c8a; }
 .field .err { margin: 0; color: #ffb4a6; font-size: 13px; font-weight: 400; }
 .check { display: flex; gap: 10px; align-items: center; font-size: 14px; color: #d9d4cb; cursor: pointer; min-height: 32px; }
+.form-status { margin: 0; font-size: 14px; color: #d9d4cb; }
+.form-status a { color: var(--gold-light); font-weight: 500; }
 .check input { width: 18px; height: 18px; margin: 0; accent-color: var(--gold); flex: none; }
 
 .foot { padding-block: 30px 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .foot .by { font-size: 13px; }
 .foot .by a { color: var(--muted); }
+
+/* Wide screens: the header stays with you (sections, phone, WhatsApp, language) */
+@media (min-width: 1000px) {
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(243,240,234,.92); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: box-shadow .2s; }
+  .top.scrolled { box-shadow: 0 1px 0 var(--line), 0 8px 20px -16px rgba(36,38,43,.3); }
+  html { scroll-padding-top: 88px; }
+  .stage { top: 86px; }
+}
+/* Phones: the room sticks only inside the calculator, so section links must not leave a room-sized gap */
+@media (max-width: 899px) {
+  main > section[id] { scroll-margin-top: calc(12px - clamp(210px, 38svh, 340px) - 16px); }
+}
+/* Focus stays visible on graphite and over the 3D picture */
+.total :focus-visible, .cta-card :focus-visible, .sticky :focus-visible, .lb :focus-visible, .dn :focus-visible { outline-color: var(--gold-light); }
+@media (prefers-contrast: more) {
+  :root { --muted: #4b4740; --line: #b3aa9c; --edge: 0 0 0 1px rgba(36,38,43,.5); --on-night: #e4dfd6; --on-night-2: #d2ccc2; }
+  .seg label, .filters button, .lang button, .ba button { color: var(--ink); }
+}
+@media (forced-colors: active) {
+  .btn, .preset, .room-tab, .seg label, .swatches label, .filters button, .lang button, .dn button, .ba button, .view-nav button, .add-room, .stepper button { border: 1px solid ButtonText; }
+}
 
 /* Room drawing */
 .room .wall, .room .floor, .room .back, .room .ceil-base { transition: fill .5s; }
@@ -510,6 +595,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
       <div><b>Алтын Сапа</b><span data-i18n="brandSub">Натяжные потолки</span></div>
     </a>
     <nav class="nav" aria-label="Разделы" data-i18n-aria="navAriaMain">
+      <a href="#calc" data-i18n="navCalc">Расчёт</a>
       <a href="#works" data-i18n="navWorks">Работы</a>
       <a href="#prices" data-i18n="navPrices">Цены</a>
       <a href="#reviews" data-i18n="navReviews">Отзывы</a>
@@ -541,6 +627,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
           <a href="https://2gis.kz/shymkent/firm/70000001095216736/tab/reviews" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span><span data-i18n="trustRating">5,0 в 2ГИС, 179 оценок</span></a>
           <span data-i18n="trustWarranty">Гарантия 10 лет</span>
           <span>Kaspi 0-0-24</span>
+          <a class="call" href="tel:+77719648877" aria-label="Позвонить в офис: +7 771 964 88 77" data-i18n-aria="callAria"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h3l1.6 4.4-2.2 1.4a11.5 11.5 0 0 0 6.8 6.8l1.4-2.2 4.4 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></svg>+7 771 964 88 77</a>
         </div>
       </div>
 
@@ -583,6 +670,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
               <button type="button" id="baBefore" aria-pressed="false" data-i18n="before">Было</button>
               <button type="button" id="baAfter" aria-pressed="true" data-i18n="after">Стало</button>
             </div>
+            <span class="load3d" id="load3d" aria-hidden="true" hidden><i></i><span data-i18n="load3d" id="load3dT">Загружаем 3D-комнату</span></span>
+            <p class="note3d" id="note3d" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg><span data-i18n="fail3d" id="fail3d">3D не загрузилось, поэтому здесь схема. Расчёт работает как обычно.</span><span data-i18n="noGl3d" id="noGl3d" hidden>Браузер не показывает 3D, поэтому здесь схема. Расчёт работает как обычно.</span></p>
+            <span class="sr" id="st3d" role="status"></span>
             <span class="hint3d" id="hint3d" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9L2 12l3 3M19 9l3 3-3 3M2 12h7M15 12h7"/><path d="M12 7v10"/></svg><span id="hint3dT"></span></span>
             <div class="view-nav" id="viewNav" role="group" aria-label="Осмотреть комнату" data-i18n-aria="navAria" hidden>
               <button type="button" data-rot="left" aria-label="Повернуть влево" data-i18n-aria="navLeft" title="Повернуть влево" data-i18n-title="navLeft"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -621,9 +711,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
           </div>
         </div>
 
-        <form class="panel" id="calc" aria-label="Калькулятор потолка" data-i18n-aria="calcAria">
+        <form class="panel" id="calc" aria-label="Калькулятор потолка" data-i18n-aria="calcAria" autocomplete="off">
           <div class="group">
-            <div class="lbl"><span data-i18n="roomsL">Комнаты</span><small data-i18n="roomsHint">у каждой свои настройки</small></div>
+            <div class="lbl"><span data-i18n="roomsL">Комнаты</span><small id="roomsHint" data-i18n="roomsHint">у каждой свои настройки</small><button type="button" class="restart" id="restart" hidden title="Вернуть начальный пример: одна комната" data-i18n-title="restartTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg><span data-i18n="restart">Начать заново</span></button></div>
             <div class="rooms-row">
               <div class="rooms" id="rooms" role="tablist" aria-label="Комнаты" data-i18n-aria="roomsL"></div>
               <button type="button" class="add-room" id="addRoom">
@@ -647,9 +737,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
             </fieldset>
 
             <div class="group">
-              <div class="lbl"><label for="area" data-i18n="area">Площадь комнаты</label><output id="areaOut" for="area">18 м²</output></div>
+              <div class="lbl"><label for="area" data-i18n="area">Площадь комнаты</label><span class="area-num"><input id="areaNum" type="number" inputmode="numeric" min="2" max="120" step="1" value="18" aria-label="Площадь комнаты, м²" data-i18n-aria="areaNumAria" aria-describedby="areaScale"><span aria-hidden="true">м²</span></span></div>
               <input type="range" id="area" min="2" max="120" step="1" value="18">
-              <div class="scale"><span>2 м²</span><span>120 м²</span></div>
+              <div class="scale" id="areaScale"><span>2 м²</span><span>120 м²</span></div>
             </div>
 
             <fieldset class="group">
@@ -707,7 +797,6 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         <button type="button" data-f="details" aria-pressed="false" data-i18n="fDetails">Детали крупно</button>
       </div>
       <ul class="works" id="worksList">
-        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w01-1600.webp"><span class="ph"><img src="img/works/w01-800.webp" srcset="img/works/w01-480.webp 480w, img/works/w01-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Гостиная: парящий контур, трековый свет и люстра" data-i18n-alt="w01"></span><span class="cap" data-i18n="w01">Гостиная: парящий контур, трековый свет и люстра</span></button></li>
         <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w02-1600.webp"><span class="ph"><img src="img/works/w02-800.webp" srcset="img/works/w02-480.webp 480w, img/works/w02-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Спальня: световая линия, подсветка над шторами и люстра" data-i18n-alt="w02"></span><span class="cap" data-i18n="w02">Спальня: световая линия, подсветка над шторами и люстра</span></button></li>
         <li data-cat="wet"><button type="button" class="work" data-full="img/works/w03-1600.webp"><span class="ph"><img src="img/works/w03-800.webp" srcset="img/works/w03-480.webp 480w, img/works/w03-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Кухня-столовая: точечные светильники и трековый свет" data-i18n-alt="w03"></span><span class="cap" data-i18n="w03">Кухня-столовая: точечные светильники и трековый свет</span></button></li>
         <li data-cat="wet"><button type="button" class="work" data-full="img/works/w04-1600.webp"><span class="ph"><img src="img/works/w04-800.webp" srcset="img/works/w04-480.webp 480w, img/works/w04-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Санузел: серое полотно, световой контур по периметру и точечные светильники" data-i18n-alt="w04"></span><span class="cap" data-i18n="w04">Санузел: серое полотно, световой контур по периметру и точечные светильники</span></button></li>
@@ -756,7 +845,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         </div>
         <div class="fact">
           <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="9" width="32" height="22" rx="4"/><path d="M4 16h32M10 25h6"/></svg>
-          <div><h3 data-i18n="f4h">Рассрочка Kaspi 0-0-24</h3><p data-i18n="f4p">Без переплаты и первого взноса, до 24 месяцев. Калькулятор сразу показывает платёж в месяц.</p></div>
+          <div><h3 data-i18n="f4h">Рассрочка <span class="nw">Kaspi 0-0-24</span></h3><p data-i18n="f4p">Без переплаты и первого взноса, до 24 месяцев. Калькулятор сразу показывает платёж в месяц.</p></div>
         </div>
       </div>
     </div>
@@ -849,7 +938,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         </div>
         <div>
           <details class="qa"><summary data-i18n="q4">Что, если затопят соседи сверху?</summary><p data-i18n="a4">ПВХ-полотно удерживает воду. Мастер аккуратно сливает её, и потолок возвращается в прежний вид.</p></details>
-          <details class="qa"><summary data-i18n="q5">Можно ли в рассрочку?</summary><p data-i18n="a5">Да, через Kaspi 0-0-24: без переплаты, до 24 месяцев.</p></details>
+          <details class="qa"><summary data-i18n="q5">Можно ли в рассрочку?</summary><p data-i18n="a5">Да, через <span class="nw">Kaspi 0-0-24</span>: без переплаты, до 24 месяцев.</p></details>
           <details class="qa"><summary data-i18n="q7">Можно купить комплектующие отдельно?</summary><p data-i18n="a7">Да, в офисе на Туране есть магазин комплектующих для натяжных потолков.</p></details>
           <details class="qa"><summary data-i18n="q6">Сколько будет стоить моя квартира?</summary><p data-i18n="a6">Соберите потолок в калькуляторе выше, можно сразу для нескольких комнат. Точную сумму мастер назовёт после замера.</p></details>
         </div>
@@ -870,7 +959,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
             <dt data-i18n="kvHours">Режим</dt><dd data-i18n="kvHoursV">Ежедневно с 9:00 до 20:00</dd>
             <dt data-i18n="kvOffice">Офис</dt><dd><a href="tel:+77719648877">+7 771 964 88 77</a></dd>
             <dt>WhatsApp</dt><dd><a href="https://wa.me/77053383857" target="_blank" rel="noopener">+7 705 338 38 57</a></dd>
-            <dt data-i18n="kvPay">Оплата</dt><dd><span data-i18n="kvPayV">Карта, наличные, перевод, Kaspi QR</span><small data-i18n="kvPayS">Рассрочка Kaspi 0-0-24</small></dd>
+            <dt data-i18n="kvPay">Оплата</dt><dd><span data-i18n="kvPayV">Карта, наличные, перевод, Kaspi QR</span><small data-i18n="kvPayS">Рассрочка <span class="nw">Kaspi 0-0-24</span></small></dd>
           </dl>
           <a class="map" href="https://2gis.kz/shymkent/firm/70000001095216736" target="_blank" rel="noopener" aria-label="Открыть «Алтын Сапа» на карте 2ГИС" data-i18n-aria="mapAria">
             <img src="img/map.svg" width="800" height="500" loading="lazy" decoding="async" alt="">
@@ -885,7 +974,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         </div>
         <div class="card cta-card">
           <h3 data-i18n="formH">Запишитесь на замер</h3>
-          <p data-i18n="formP">Оставьте имя и телефон, заявка придёт нам в WhatsApp. Отвечаем ежедневно с 9:00 до 20:00.</p>
+          <p data-i18n="formP">Оставьте имя и телефон: откроется WhatsApp с готовой заявкой, останется только отправить её. Отвечаем ежедневно с 9:00 до 20:00.</p>
           <form class="form" id="measure" novalidate>
             <div class="two">
               <div class="field"><label for="fName" data-i18n="fNameL">Имя</label><input id="fName" name="name" autocomplete="name" required aria-describedby="fNameErr"><p class="err" id="fNameErr" hidden data-i18n="errName">Напишите, как к вам обращаться</p></div>
@@ -902,9 +991,10 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
             </div>
             <label class="check"><input type="checkbox" id="fAttach" checked><span data-i18n="fAttach">Приложить мой расчёт из калькулятора</span></label>
             <div class="row-btns">
-              <button class="btn btn-gold" type="submit" data-i18n="fSend">Отправить заявку в WhatsApp</button>
+              <button class="btn btn-gold" type="submit" data-i18n="fSend">Открыть заявку в WhatsApp</button>
               <a class="btn btn-line" href="#calc" data-i18n="toCalc">К калькулятору</a>
             </div>
+            <p class="form-status" id="fStatus" role="status" hidden></p>
           </form>
           <div class="cta-foot"><span data-i18n="orCall">Или позвоните:</span><a href="tel:+77719648877">+7 771 964 88 77</a></div>
         </div>
@@ -973,17 +1063,21 @@ const REVIEWS = [];
       desc: "Центр натяжных потолков «Алтын Сапа» в Шымкенте: свой цех и склад, 6 бригад, гарантия 10 лет, рассрочка Kaspi 0-0-24. Посчитайте потолок онлайн и отправьте расчёт в WhatsApp.",
       ogTitle: "Алтын Сапа — натяжные потолки в Шымкенте",
       ogDesc: "Свой цех и склад, 6 бригад, гарантия 10 лет, Kaspi 0-0-24. Соберите потолок онлайн и отправьте расчёт в WhatsApp.",
+      ogImgAlt: "Алтын Сапа, натяжные потолки в Шымкенте: спальня со световой линией и люстрой",
       tex: { mat: "матовый", sat: "сатин", gl: "глянец" },
       col: { w: "белый", i: "молочный", g: "графит" },
       unit: { m2: "м²", m: "м", pcs: "шт" },
       kind: { bed: "Спальня", live: "Гостиная", kitchen: "Кухня", kids: "Детская", bath: "Ванная" },
       room: n => "Комната " + n,
+      perim: "периметр", fOpened: "Открыли WhatsApp с вашей заявкой: проверьте текст и отправьте.", fOpenLink: "Не открылся? Открыть заявку",
       canvas: "Полотно", float: "Парящий контур", lines: "Световые линии", spots: "Светильники",
       chand: "Люстра", cornice: "Скрытый карниз", stars: "Звёздное небо",
       kaspi: m => "Kaspi 0-0-" + KASPI_MONTHS + ": ~" + m + " в месяц",
+      kaspiS: m => "Kaspi 0-0-" + KASPI_MONTHS + ": ~" + m + "/мес",
       totalOne: "Предварительная стоимость под ключ",
       totalMany: n => "Предварительно за " + n + " " + plural(n, "комнату", "комнаты", "комнат") + ", под ключ",
       capFloat: "парящий", capStars: "звёздное небо", capBefore: "Было: побелка, трещины, пятна",
+      capSpots: n => n + " " + plural(n, "светильник", "светильника", "светильников"), capLines: m => "линии " + m + " м", capChand: "люстра", capCornice: m => "карниз " + m + " м",
       msgHead: "Здравствуйте! Хочу натяжной потолок. Предварительный расчёт с сайта:",
       msgHeadMany: "Здравствуйте! Хочу натяжные потолки в нескольких комнатах. Предварительный расчёт с сайта:",
       mArea: "Площадь", mCanvas: "Полотно", mSpots: "Точечные светильники", mLines: "Световые линии",
@@ -998,8 +1092,10 @@ const REVIEWS = [];
       del: name => "Удалить: " + name,
       added: name => "Добавлена комната: " + name,
       removed: name => "Удалена комната: " + name,
+      restarted: "Расчёт начат заново: одна комната, как в примере",
       hint: "Потяните, чтобы осмотреться", hintTouch: "Потяните пальцем",
       canvasAria: "3D-вид комнаты с выбранным потолком. Потяните, чтобы осмотреться.",
+      ready3d: "3D-комната готова",
       months: ["января", "февраля", "марта", "апреля", "мая", "июня", "июля", "августа", "сентября", "октября", "ноября", "декабря"],
       until: d => "до " + d,
       starsAria: n => n + " из 5"
@@ -1009,17 +1105,21 @@ const REVIEWS = [];
       desc: "Шымкенттегі «Алтын Сапа» керме төбе орталығы: өз цехіміз бен қоймамыз, 6 бригада, 10 жыл кепілдік, Kaspi 0-0-24 бөліп төлеу. Төбені онлайн есептеп, есепті WhatsApp-қа жіберіңіз.",
       ogTitle: "Алтын Сапа — Шымкенттегі керме төбелер",
       ogDesc: "Өз цехіміз бен қоймамыз, 6 бригада, 10 жыл кепілдік, Kaspi 0-0-24. Төбені онлайн жинап, есепті WhatsApp-қа жіберіңіз.",
+      ogImgAlt: "Алтын Сапа, Шымкенттегі керме төбелер: жарық сызығы және аспашамы бар жатын бөлме",
       tex: { mat: "матты", sat: "сатин", gl: "жылтыр" },
       col: { w: "ақ", i: "сүт түсті", g: "графит" },
       unit: { m2: "м²", m: "м", pcs: "дана" },
       kind: { bed: "Жатын бөлме", live: "Қонақ бөлме", kitchen: "Ас үй", kids: "Балалар бөлмесі", bath: "Жуынатын бөлме" },
       room: n => "Бөлме " + n,
+      perim: "периметрі", fOpened: "Өтініміңізбен WhatsApp ашылды: мәтінді тексеріп, жіберіңіз.", fOpenLink: "Ашылмады ма? Өтінімді ашу",
       canvas: "Кенеп", float: "Қалқымалы контур", lines: "Жарық сызықтары", spots: "Шамдар",
       chand: "Аспашам", cornice: "Жасырын карниз", stars: "Жұлдызды аспан",
       kaspi: m => "Kaspi 0-0-" + KASPI_MONTHS + ": айына ~" + m,
+      kaspiS: m => "Kaspi 0-0-" + KASPI_MONTHS + ": ~" + m + "/ай",
       totalOne: "Алдын ала құны, орнатуымен қоса",
       totalMany: n => n + " бөлменің алдын ала құны, орнатуымен",
       capFloat: "қалқымалы", capStars: "жұлдызды аспан", capBefore: "Бұрын: ақтау, жарықтар, дақтар",
+      capSpots: n => n + " шам", capLines: m => "жарық сызығы " + m + " м", capChand: "аспашам", capCornice: m => "карниз " + m + " м",
       msgHead: "Сәлеметсіз бе! Керме төбе орнатқым келеді. Сайттағы алдын ала есеп:",
       msgHeadMany: "Сәлеметсіз бе! Бірнеше бөлмеге керме төбе орнатқым келеді. Сайттағы алдын ала есеп:",
       mArea: "Ауданы", mCanvas: "Кенеп", mSpots: "Нүктелі шамдар", mLines: "Жарық сызықтары",
@@ -1034,8 +1134,10 @@ const REVIEWS = [];
       del: name => "Өшіру: " + name,
       added: name => "Бөлме қосылды: " + name,
       removed: name => "Бөлме өшірілді: " + name,
+      restarted: "Есеп басынан басталды: мысалдағыдай бір бөлме",
       hint: "Айналаны көру үшін тартыңыз", hintTouch: "Саусақпен тартыңыз",
       canvasAria: "Таңдалған төбесі бар бөлменің 3D көрінісі. Айналаны көру үшін тартыңыз.",
+      ready3d: "3D бөлме дайын",
       months: ["қаңтар", "ақпан", "наурыз", "сәуір", "мамыр", "маусым", "шілде", "тамыз", "қыркүйек", "қазан", "қараша", "желтоқсан"],
       until: d => d + " дейін",
       starsAria: n => "5-тен " + n
@@ -1049,13 +1151,17 @@ const REVIEWS = [];
     brandAria: "Алтын Сапа, басты бетке",
     brandSub: "Керме төбелер",
     navAriaMain: "Бөлімдер",
-    navWorks: "Жұмыстар", navPrices: "Бағалар", navReviews: "Пікірлер", navContacts: "Байланыс",
+    navCalc: "Есептеу", navWorks: "Жұмыстар", navPrices: "Бағалар", navReviews: "Пікірлер", navContacts: "Байланыс",
     officeHours: "кеңсе, күн сайын 9:00–20:00",
     langAria: "Сайт тілі",
     h1: "Шымкенттегі керме төбелер",
     lead: "Өз цехіміз, өз бригадаларымыз, келісімшарт бойынша жұмыс. Төбені төмендегі 3D-де жинаңыз, баға бірден есептеледі.",
     trustRating: "2ГИС-те 5,0, 179 баға",
     trustWarranty: "10 жыл кепілдік",
+    callAria: "Кеңсеге қоңырау шалу: +7 771 964 88 77",
+    load3d: "3D бөлме жүктелуде",
+    fail3d: "3D жүктелмеді, сондықтан мұнда сызба. Есеп әдеттегідей жұмыс істейді.",
+    noGl3d: "Браузер 3D көрсетпейді, сондықтан мұнда сызба. Есеп әдеттегідей жұмыс істейді.",
     roomTitle: "Таңдалған төбесі бар бөлме",
     baAria: "Салыстыру: бұрын және кейін",
     before: "Бұрын", after: "Кейін",
@@ -1067,10 +1173,11 @@ const REVIEWS = [];
     totalNote: "Бұл сайттағы бағалар бойынша алдын ала есеп. Нақты құнын өлшеу анықтайды: шебер бөлмені өлшейді, ал бағаны келісімшартта бекітеміз.",
     calcAria: "Төбе калькуляторы",
     roomsL: "Бөлмелер", roomsHint: "әрқайсысының өз баптауы бар",
+    restart: "Басынан бастау", restartTitle: "Бастапқы мысалды қайтару: бір бөлме",
     addRoom: "Бөлме қосу",
     presetsH: "Дайын нұсқалар", presetsHint: "көру үшін басыңыз",
     pBed: "Жатын бөлме", pLive: "Қонақ бөлме", pKitchen: "Ас үй", pKids: "Балалар бөлмесі", pBath: "Жуынатын бөлме",
-    area: "Бөлме ауданы",
+    area: "Бөлме ауданы", areaNumAria: "Бөлме ауданы, м²",
     texL: "Кенеп фактурасы", texMat: "Матты", texSat: "Сатин", texGl: "Жылтыр",
     colL: "Түсі", colW: "Ақ", colI: "Сүт түсті", colG: "Графит",
     optsL: "Жарық және бөлшектер",
@@ -1084,7 +1191,6 @@ const REVIEWS = [];
     worksP: "«Алтын Сапа» Instagram-ындағы дайын нысандар. Жазуда: бөлме және қандай жарық жасалғаны. Үлкейтіп көру үшін фотоны басыңыз.",
     filtersAria: "Жұмыстарды көрсету",
     fAll: "Барлығы", fRooms: "Бөлмелер", fWet: "Ас үй және жуынатын бөлме", fHalls: "Дәліздер", fDetails: "Жақыннан",
-    w01: "Қонақ бөлме: қалқымалы контур, трек жарығы және аспашам",
     w02: "Жатын бөлме: жарық сызығы, перде үстіндегі жарық және аспашам",
     w03: "Ас үй: нүктелі шамдар және трек жарығы",
     w04: "Жуынатын бөлме: сұр кенеп, периметр бойынша жарық контуры және нүктелі шамдар",
@@ -1105,7 +1211,7 @@ const REVIEWS = [];
     f1h: "Өз цехіміз бен қоймамыз", f1p: "Кенепті бөлмеңіздің өлшеміне қарай өз цехімізде дайындаймыз. Тұрандағы кеңседе керек-жарақтар дүкені бар.",
     f2h: "6 өз бригадамыз", f2p: "Орнатуды кездейсоқ мердігерлер емес, өз шеберлеріміз жасайды. Сапаға бір команда жауап береді.",
     f3h: "Ресми, келісімшарт бойынша", f3p: "Баға, материалдар мен мерзім жұмыс басталғанға дейін келісімшартта бекітіледі.",
-    f4h: "Kaspi 0-0-24 бөліп төлеу", f4p: "Үстеме ақысыз және бастапқы жарнасыз, 24 айға дейін. Калькулятор ай сайынғы төлемді бірден көрсетеді.",
+    f4h: "<span class=\"nw\">Kaspi 0-0-24</span> бөліп төлеу", f4p: "Үстеме ақысыз және бастапқы жарнасыз, 24 айға дейін. Калькулятор ай сайынғы төлемді бірден көрсетеді.",
     pricesH: "Бағалар",
     pricesP: "Кенеп, жарық және карнизді орнатуымен қоса қанша тұрады. Нақты соманы шебер өлшегеннен кейін айтады.",
     prMat: "Матты кенеп", prSat: "Сатин кенеп", prGl: "Жылтыр кенеп",
@@ -1139,7 +1245,7 @@ const REVIEWS = [];
     q2: "Жиһазды шығару керек пе?", a2: "Жоқ. Оны қабырғадан сәл жылжытсаңыз болғаны, қалғанын шеберлер үлдірмен жабады.",
     q3: "Иіс бола ма?", a3: "Сапалы кенептің иісі жоқтың қасы, ал жеңіл иіс желдеткеннен кейін тез кетеді.",
     q4: "Жоғарыдағы көршілер су жіберсе ше?", a4: "ПВХ кенеп суды ұстап тұрады. Шебер оны абайлап ағызады, төбе бұрынғы қалпына келеді.",
-    q5: "Бөліп төлеуге бола ма?", a5: "Иә, Kaspi 0-0-24 арқылы: үстеме ақысыз, 24 айға дейін.",
+    q5: "Бөліп төлеуге бола ма?", a5: "Иә, <span class=\"nw\">Kaspi 0-0-24</span> арқылы: үстеме ақысыз, 24 айға дейін.",
     q7: "Керек-жарақтарды бөлек сатып алуға бола ма?", a7: "Иә, Тұрандағы кеңседе керме төбеге арналған керек-жарақтар дүкені бар.",
     q6: "Менің пәтерім қанша тұрады?", a6: "Жоғарыдағы калькуляторда төбені жинаңыз, бірден бірнеше бөлмеге болады. Нақты соманы шебер өлшегеннен кейін айтады.",
     contactH: "Кеңсеге келіңіз",
@@ -1147,17 +1253,17 @@ const REVIEWS = [];
     kvAddr: "Мекенжай", kvAddrV: "Тұран ш/а, 2596/1, 1-қабат", kvAddrS: "Қаратау ауданы, Шымкент",
     kvHours: "Жұмыс уақыты", kvHoursV: "Күн сайын 9:00-ден 20:00-ге дейін",
     kvOffice: "Кеңсе",
-    kvPay: "Төлем", kvPayV: "Карта, қолма-қол, аударым, Kaspi QR", kvPayS: "Kaspi 0-0-24 бөліп төлеу",
+    kvPay: "Төлем", kvPayV: "Карта, қолма-қол, аударым, Kaspi QR", kvPayS: "<span class=\"nw\">Kaspi 0-0-24</span> бөліп төлеу",
     mapAria: "«Алтын Сапа» 2ГИС картасында ашу",
     route: "2ГИС-те бағыт",
     formH: "Өлшеуге жазылыңыз",
-    formP: "Атыңыз бен телефоныңызды қалдырыңыз, өтінім бізге WhatsApp-қа келеді. Күн сайын 9:00–20:00 аралығында жауап береміз.",
+    formP: "Атыңыз бен телефоныңызды қалдырыңыз: WhatsApp дайын өтініммен ашылады, тек жіберу ғана қалады. Күн сайын 9:00–20:00 аралығында жауап береміз.",
     fNameL: "Атыңыз", fPhoneL: "Телефон", fAddrL: "Аудан немесе мекенжай <small>(міндетті емес)</small>",
     errName: "Сізге қалай жүгінуге болатынын жазыңыз",
     errPhone: "11 саннан тұратын нөмір керек, мысалы +7 701 123 45 67",
     fWhenL: "Қашан ыңғайлы", wToday: "Бүгін", wTomorrow: "Ертең", wWeekend: "Демалыс күндері", wCall: "Қоңырау шалыңыз, келісеміз",
     fAttach: "Калькулятордағы есебімді қосу",
-    fSend: "Өтінімді WhatsApp-қа жіберу",
+    fSend: "Өтінімді WhatsApp-та ашу",
     toCalc: "Калькуляторға",
     orCall: "Немесе қоңырау шалыңыз:",
     footL: "© Алтын Сапа, керме төбе орталығы, Шымкент",
@@ -1179,7 +1285,9 @@ const REVIEWS = [];
   const MAX_ROOMS = 8;
 
   // rooms: what the visitor configured; s: the room on screen (shared with the 3D scene, never replaced)
-  const rooms = [{ kind: null, preset: null, area: 18, tex: "mat", col: "w", spots: 6, lines: 0, float: true, chand: false, cornice: 0, stars: false }];
+  // the example every new visitor starts from; its price is counted from PRICES like any other room
+  const START_ROOM = { area: 18, tex: "mat", col: "w", spots: 6, lines: 0, float: true, chand: false, cornice: 0, stars: false };
+  const rooms = [Object.assign({ kind: null, preset: null }, START_ROOM)];
   let active = 0;
   const s = { night: false, before: false, kind: null };
   KEYS.forEach(k => s[k] = rooms[0][k]);
@@ -1201,12 +1309,13 @@ const REVIEWS = [];
   /* ---------- pricing ---------- */
   function calc(st) {
     const L = T[lang], items = [];
-    items.push([L.canvas + ", " + L.tex[st.tex] + ", " + st.area + " м²", st.area * PRICES.tex[st.tex]]);
-    if (st.float) items.push([L.float + ", ~" + perimeter(st.area) + " м", perimeter(st.area) * PRICES.float]);
-    if (st.lines) items.push([L.lines + ", " + st.lines + " м", st.lines * PRICES.lines]);
-    if (st.spots) items.push([L.spots + ", " + st.spots + " " + L.unit.pcs, st.spots * PRICES.spot]);
+    const x = (q, u, p) => q + " " + u + " × " + fmt(p);
+    items.push([L.canvas + ", " + L.tex[st.tex] + ": " + x(st.area, "м²", PRICES.tex[st.tex]), st.area * PRICES.tex[st.tex]]);
+    if (st.float) items.push([L.float + ", " + L.perim + " ~" + x(perimeter(st.area), L.unit.m, PRICES.float), perimeter(st.area) * PRICES.float]);
+    if (st.lines) items.push([L.lines + ": " + x(st.lines, L.unit.m, PRICES.lines), st.lines * PRICES.lines]);
+    if (st.spots) items.push([L.spots + ": " + x(st.spots, L.unit.pcs, PRICES.spot), st.spots * PRICES.spot]);
     if (st.chand) items.push([L.chand, PRICES.chand]);
-    if (st.cornice) items.push([L.cornice + ", " + st.cornice + " м", st.cornice * PRICES.cornice]);
+    if (st.cornice) items.push([L.cornice + ": " + x(st.cornice, L.unit.m, PRICES.cornice), st.cornice * PRICES.cornice]);
     if (st.stars) items.push([L.stars, PRICES.stars]);
     const total = items.reduce((a, i) => a + i[1], 0);
     return { items, total, month: monthly(total) };
@@ -1263,7 +1372,7 @@ const REVIEWS = [];
     $("sum").textContent = fmt(total);
     $("stSum").textContent = "≈ " + fmt(total);
     const k = L.kaspi(fmt(monthly(total)));
-    $("kaspi").textContent = k; $("stKaspi").textContent = k;
+    $("kaspi").textContent = k; $("stKaspi").textContent = L.kaspiS(fmt(monthly(total)));
     $("totalK").textContent = rooms.length > 1 ? L.totalMany(rooms.length) : L.totalOne;
 
     const box = $("breakdown"); box.textContent = "";
@@ -1288,9 +1397,22 @@ const REVIEWS = [];
 
     const href = waLink(calcMessage());
     $("sendWa").href = href; $("stWa").href = href;
-    $("areaOut").textContent = s.area + " м²";
-    $("caption").textContent = s.before ? L.capBefore
-      : s.area + " м², " + L.tex[s.tex] + ", " + L.col[s.col] + (s.float ? ", " + L.capFloat : "") + (s.stars ? ", " + L.capStars : "");
+    if (document.activeElement !== $("areaNum")) $("areaNum").value = s.area;
+    // caption = what the 3D shows right now: area, finish, colour, then every light and extra that is on
+    const capEl = $("caption"); capEl.textContent = "";
+    if (s.before) capEl.textContent = L.capBefore;
+    else {
+      const main = document.createElement("span"); main.textContent = s.area + " м², " + L.tex[s.tex] + ", " + L.col[s.col];
+      const x = [];
+      if (s.float) x.push(L.capFloat);
+      if (s.spots) x.push(L.capSpots(s.spots));
+      if (s.lines) x.push(L.capLines(s.lines));
+      if (s.chand) x.push(L.capChand);
+      if (s.cornice) x.push(L.capCornice(s.cornice));
+      if (s.stars) x.push(L.capStars);
+      capEl.append(main);
+      if (x.length) { const e = document.createElement("span"); e.className = "cap-x"; e.textContent = ", " + x.join(", "); capEl.append(e); }
+    }
     renderTabs();
   }
 
@@ -1370,6 +1492,14 @@ const REVIEWS = [];
     say(T[lang].removed(gone));
     $("rt-" + active).focus();
   }
+  // back to the start example: one room, daylight, nothing from earlier choices
+  const isStart = () => rooms.length === 1 && KEYS.every(k => rooms[0][k] === START_ROOM[k]);
+  $("restart").addEventListener("click", () => {
+    rooms.splice(0, rooms.length, Object.assign({ kind: null, preset: null }, START_ROOM));
+    setNight(false); loadRoom(0); update();
+    say(T[lang].restarted);
+    $("rt-0").focus();
+  });
 
   function renderStatic() {
     const L = T[lang];
@@ -1557,9 +1687,41 @@ const REVIEWS = [];
   }
 
   /* ---------- shared with the 3D scene (module script below) ---------- */
-  window.__ceil = { s: s, onChange: null, onLang: null, t: k => T[lang][k] };
+  // 3D only where it can run well (no data saver, enough memory, WebGL present); otherwise the drawing
+  // stays: it follows every setting, day / evening and before / after as well
+  const lite = (() => {
+    try {
+      const c = navigator.connection;
+      if (c && c.saveData) return true;
+      if (navigator.deviceMemory && navigator.deviceMemory < 2) return true;
+      return !("WebGLRenderingContext" in window); // a real WebGL context is tried later, when the page is idle (it can take half a second on a cold GPU)
+    } catch (e) { return true; }
+  })();
+  window.__ceil = { s: s, onChange: null, onLang: null, t: k => T[lang][k], lite: lite,
+    // the 3D could not start: the drawing stays (it follows the calculator) and a short note explains why
+    fail3d: noGl => { $("load3d").hidden = true; $("noGl3d").hidden = !noGl; $("fail3d").hidden = !!noGl; $("note3d").hidden = false; say3d(noGl ? "noGl3d" : "fail3d"); },
+    say3d: k => say3d(k) };
+  // what screen readers hear about the 3D: loading, ready, or why there is a drawing instead (the pills on the picture are only visual)
+  let st3dKey = "";
+  function say3d(k) {
+    st3dKey = k; $("st3d").textContent = !k ? "" : k === "ready3d" ? T[lang].ready3d : $(k === "load3d" ? "load3dT" : k).textContent;
+    if (k === "ready3d") setTimeout(() => { if (st3dKey === "ready3d") say3d(""); }, 5000);
+  }
+  if (!lite) {
+    $("load3d").hidden = false;
+    setTimeout(() => { if (!$("load3d").hidden && !st3dKey) say3d("load3d"); }, 400);
+    // the library may not arrive (offline, blocked): keep the drawing and say so, instead of loading forever.
+    // A download still under way on a slow connection gets 15 s more before the note.
+    const giveUp = late => {
+      if (window.__ceil.lite || document.querySelector(".view canvas.three")) { $("load3d").hidden = true; return; }
+      if (!$("note3d").hidden) return; // already explained
+      if (window.__ceil.fetching && !late) { setTimeout(() => giveUp(true), 15000); return; }
+      window.__ceil.fail3d(false);
+    };
+    setTimeout(() => giveUp(false), 15000);
+  }
   function notify() { if (window.__ceil.onChange) window.__ceil.onChange(); }
-  function update() { renderPrice(); draw(); notify(); }
+  function update() { renderPrice(); draw(); notify(); const st = isStart(); $("restart").hidden = st; $("roomsHint").hidden = !st; }
 
   /* ---------- controls ---------- */
   const steppers = [];
@@ -1584,6 +1746,19 @@ const REVIEWS = [];
   function changed() { if (s.before) setBefore(false); rooms[active].preset = null; markPreset(null); update(); }
 
   $("area").addEventListener("input", e => { set("area", +e.target.value); changed(); });
+  const areaNum = $("areaNum");
+  const readArea = () => { const v = parseFloat(String(areaNum.value).replace(",", ".")); return isFinite(v) ? v : NaN; };
+  const putArea = a => { if (a === s.area) return; set("area", a); $("area").value = a; changed(); };
+  areaNum.addEventListener("input", () => {
+    const v = readArea(), ok = v >= 2 && v <= 120;
+    areaNum.setAttribute("aria-invalid", String(!ok && areaNum.value !== ""));
+    if (ok) putArea(Math.round(v));
+  });
+  // leaving the field (or Enter): an empty or impossible value goes back to a real one
+  areaNum.addEventListener("change", () => {
+    const v = readArea(), a = isNaN(v) ? s.area : Math.min(120, Math.max(2, Math.round(v)));
+    areaNum.value = a; areaNum.setAttribute("aria-invalid", "false"); putArea(a);
+  });
   document.querySelectorAll('input[name="tex"]').forEach(r => r.addEventListener("change", e => { set("tex", e.target.value); changed(); }));
   document.querySelectorAll('input[name="col"]').forEach(r => r.addEventListener("change", e => { set("col", e.target.value); changed(); }));
   $("float").addEventListener("change", e => { set("float", e.target.checked); changed(); });
@@ -1695,13 +1870,11 @@ const REVIEWS = [];
     $(id + "Err").hidden = ok;
     return ok;
   }
-  function validate() {
-    const a = check("fName", !!$("fName").value.trim());
-    const b = check("fPhone", phoneOk($("fPhone").value));
-    return [a, b];
-  }
-  ["fName", "fPhone"].forEach(id => $(id).addEventListener("blur", () => { if (tried || $(id).value.trim()) validate(); }));
-  ["fName", "fPhone"].forEach(id => $(id).addEventListener("input", () => { if ($(id).getAttribute("aria-invalid") === "true") validate(); }));
+  const rule = { fName: () => !!$("fName").value.trim(), fPhone: () => phoneOk($("fPhone").value) };
+  function validate() { return [check("fName", rule.fName()), check("fPhone", rule.fPhone())]; }
+  // leaving a field checks only that field: the next one is not marked wrong before the visitor has typed in it
+  ["fName", "fPhone"].forEach(id => $(id).addEventListener("blur", () => { if (tried || $(id).value.trim()) check(id, rule[id]()); }));
+  ["fName", "fPhone"].forEach(id => $(id).addEventListener("input", () => { if ($(id).getAttribute("aria-invalid") === "true") check(id, rule[id]()); }));
   function formMessage() {
     const L = T[lang], when = $("fWhen");
     const lines = [L.fHead, L.fName + ": " + $("fName").value.trim(), L.fPhone + ": " + $("fPhone").value.trim()];
@@ -1721,7 +1894,11 @@ const REVIEWS = [];
     const [a, b] = validate();
     if (!a) { $("fName").focus(); return; }
     if (!b) { $("fPhone").focus(); return; }
-    window.open(waLink(formMessage()), "_blank", "noopener");
+    const url = waLink(formMessage());
+    window.open(url, "_blank", "noopener");
+    const st = $("fStatus"), L = T[lang], link = document.createElement("a");
+    link.href = url; link.target = "_blank"; link.rel = "noopener"; link.textContent = L.fOpenLink;
+    st.textContent = L.fOpened + " "; st.append(link); st.hidden = false;
   });
 
   /* ---------- language ---------- */
@@ -1746,6 +1923,7 @@ const REVIEWS = [];
     meta('meta[name="description"]').content = L.desc;
     meta('meta[property="og:title"]').content = L.ogTitle;
     meta('meta[property="og:description"]').content = L.ogDesc;
+    meta('meta[property="og:image:alt"]').content = L.ogImgAlt;
     meta('meta[property="og:locale"]').content = lang === "kk" ? "kk_KZ" : "ru_RU";
     meta('meta[property="og:locale:alternate"]').content = lang === "kk" ? "ru_RU" : "kk_KZ";
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
@@ -1755,16 +1933,33 @@ const REVIEWS = [];
       if (lang === "kk") u.searchParams.set("lang", "kk"); else u.searchParams.delete("lang");
       history.replaceState(null, "", u);
     }
+    $("fStatus").hidden = true;
     splitCaps(); renderStatic(); renderPrice();
     if (lb.open) lbShow(lbAt);
     if (window.__ceil.onLang) window.__ceil.onLang();
+    if (st3dKey) say3d(st3dKey);
   }
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang, true)));
 
   let startLang = new URLSearchParams(location.search).get("lang");
   if (!startLang) { try { startLang = localStorage.getItem("altynLang"); } catch (e) {} }
   setLang(startLang || "ru", false);
-  update();
+  syncUI(); update();
+  // a reload or "back" may refill the controls after this script ran: put the visitor's real state back into them
+  addEventListener("pageshow", () => { syncUI(); markPreset(rooms[active].preset); });
+
+  const top = document.querySelector(".top");
+  const onScroll = () => top.classList.toggle("scrolled", scrollY > 4);
+  addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  if ("IntersectionObserver" in window) {
+    const links = Array.from(document.querySelectorAll(".nav a"));
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.classList.contains("hero") ? "calc" : e.target.id;
+      links.forEach(a => { if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+    }), { rootMargin: "-45% 0px -50% 0px" });
+    document.querySelectorAll("main > section").forEach(sec => io.observe(sec));
+  }
 
   // for checks from the console: the exact WhatsApp texts, nothing is sent
   window.__altyn = { calcMessage, formMessage, rooms, PRICES };
@@ -1773,36 +1968,52 @@ const REVIEWS = [];
 
 <script type="importmap">
 { "imports": {
-  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js",
   "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
 } }
 </script>
 <script type="module">
-import * as THREE from "three";
-import { OrbitControls } from "three/addons/controls/OrbitControls.js";
-import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
-import { Reflector } from "three/addons/objects/Reflector.js";
-import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
-import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
-import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
-import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
-import { RectAreaLightUniformsLib } from "three/addons/lights/RectAreaLightUniformsLib.js";
-
+/* three.js is fetched only when the 3D room is going to be shown: data saver, weak devices
+   and browsers without WebGL never download it and keep the drawing */
+let THREE, OrbitControls, RoomEnvironment, Reflector, EffectComposer, RenderPass, UnrealBloomPass, OutputPass, RoundedBoxGeometry, RectAreaLightUniformsLib;
+const ADD = "three/addons/";
 const view = document.querySelector(".view");
 const S = window.__ceil && window.__ceil.s;
-if (S) {
-  const go = () => ("requestIdleCallback" in window ? requestIdleCallback(() => start(), { timeout: 1500 }) : setTimeout(start, 300));
+// can this device make a WebGL context at all? Tried once the page is idle, not while it loads
+const webglWorks = () => {
+  try {
+    const cv = document.createElement("canvas"), gl = cv.getContext("webgl2") || cv.getContext("webgl");
+    if (!gl) return false;
+    const ext = gl.getExtension("WEBGL_lose_context"); if (ext) ext.loseContext();
+    return true;
+  } catch (e) { return false; }
+};
+if (S && !window.__ceil.lite) {
+  const load = () => !webglWorks() ? (window.__ceil.lite = true, window.__ceil.fail3d(true)) : (window.__ceil.fetching = true) && Promise.all([
+    import("three"),
+    import(ADD + "controls/OrbitControls.js"), import(ADD + "environments/RoomEnvironment.js"), import(ADD + "objects/Reflector.js"),
+    import(ADD + "postprocessing/EffectComposer.js"), import(ADD + "postprocessing/RenderPass.js"), import(ADD + "postprocessing/UnrealBloomPass.js"),
+    import(ADD + "postprocessing/OutputPass.js"), import(ADD + "geometries/RoundedBoxGeometry.js"), import(ADD + "lights/RectAreaLightUniformsLib.js")
+  ]).then(m => {
+    THREE = m[0]; ({ OrbitControls } = m[1]); ({ RoomEnvironment } = m[2]); ({ Reflector } = m[3]); ({ EffectComposer } = m[4]); ({ RenderPass } = m[5]);
+    ({ UnrealBloomPass } = m[6]); ({ OutputPass } = m[7]); ({ RoundedBoxGeometry } = m[8]); ({ RectAreaLightUniformsLib } = m[9]);
+    start();
+  }).catch(() => { window.__ceil.fetching = false; window.__ceil.fail3d(false); });
+  const go = () => ("requestIdleCallback" in window ? requestIdleCallback(load, { timeout: 1500 }) : setTimeout(load, 300));
   if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true });
 }
 
 function start() {
   /* ---------- renderer ---------- */
   let renderer;
+  const done3d = () => {
+    ["load3d", "note3d"].forEach(id => { const b = document.getElementById(id); if (b) b.hidden = true; });
+    renderer.domElement.removeAttribute("aria-hidden"); window.__ceil.say3d("ready3d");
+  };
   try {
     renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: "high-performance" });
-  } catch (e) { return; }
-  if (!renderer.getContext()) return;
+  } catch (e) { window.__ceil.fail3d(true); return; }
+  if (!renderer.getContext()) { window.__ceil.fail3d(true); return; }
   const mobile = matchMedia("(max-width: 700px)").matches;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.5 : 2));
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1810,18 +2021,22 @@ function start() {
   renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const canvas = renderer.domElement;
   canvas.className = "three";
-  canvas.setAttribute("role", "img");
+  canvas.setAttribute("role", "img"); canvas.setAttribute("aria-hidden", "true"); // until its first frame replaces the drawing
   const tr = k => (window.__ceil && window.__ceil.t ? window.__ceil.t(k) : "");
   canvas.setAttribute("aria-label", tr("canvasAria"));
   RectAreaLightUniformsLib.init();
 
   /* ---------- room constants (metres) ---------- */
-  const W = 5.2, D = 4.6, H = 2.75;
+  // the room is built at 5.2 × 4.6 m, then fitRoom() gives it the size of the chosen area
+  const W0 = 5.2, D0 = 4.6, H = 2.75;
+  let W = W0, D = D0;
   const WIN = { w: 1.5, h: 1.45, y: 1.6 };
   const scene = new THREE.Scene();
   scene.background = new THREE.Color("#0b0f17");
   const camera = new THREE.PerspectiveCamera(62, 640 / 380, 0.05, 40);
   camera.position.set(0.1, 1.2, 2.1);
+  // the first view: by the front wall, looking at the far wall and up to the ceiling (fitRoom moves both)
+  const HOME_POS = camera.position.clone(), HOME_TARGET = new THREE.Vector3(0, 2.1, -1.2);
 
   /* ---------- procedural textures ---------- */
   function canvasTex(w, h, paint, repeat) {
@@ -1858,8 +2073,8 @@ function start() {
   const rugTex = canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = "#d9d0c3"; g.fillRect(0, 0, w, h);
     for (let i = 0; i < 9000; i++) { g.fillStyle = `rgba(${120 + rnd() * 60},${100 + rnd() * 50},${80 + rnd() * 40},.08)`; g.fillRect(rnd() * w, rnd() * h, 2, 2); }
-    g.strokeStyle = "#a88a56"; g.lineWidth = 10; g.strokeRect(26, 26, w - 52, h - 52);
-    g.strokeStyle = "#2b3a5c"; g.lineWidth = 4; g.strokeRect(46, 46, w - 92, h - 92);
+    g.strokeStyle = "#b9a684"; g.lineWidth = 10; g.strokeRect(26, 26, w - 52, h - 52);
+    g.strokeStyle = "#8f877b"; g.lineWidth = 4; g.strokeRect(46, 46, w - 92, h - 92);
   });
   // separate random stream, so the furniture keeps its look
   let seed2 = 23; const rnd2 = () => (seed2 = (seed2 * 16807) % 2147483647) / 2147483647;
@@ -1900,26 +2115,24 @@ function start() {
       g.strokeStyle = "rgba(250,248,242,.95)"; g.lineWidth = 2; g.stroke();
     }
   });
-  // soft round dot for the starry sky
-  const dotTex = (() => {
-    const c = document.createElement("canvas"); c.width = c.height = 64;
-    const g = c.getContext("2d"), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-    gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(.28, "rgba(255,255,255,.95)"); gr.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
-    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
-  })();
-
   let seed3 = 41; const rnd3 = () => (seed3 = (seed3 * 16807) % 2147483647) / 2147483647;
   // bathroom wall tiles 30 × 60 cm; one canvas = 60 × 60 cm of wall (wall UVs are in metres)
   const tileTex = canvasTex(512, 512, (g, w, h) => {
-    g.fillStyle = "#a59d91"; g.fillRect(0, 0, w, h);
+    g.fillStyle = "#bdb5a9"; g.fillRect(0, 0, w, h); // grout
     for (let c = 0; c < 2; c++) {
-      g.fillStyle = `hsl(36 16% ${76 + rnd3() * 3}%)`; g.fillRect(c * w / 2 + 2, 2, w / 2 - 4, h - 4);
-      const gr = g.createLinearGradient(c * w / 2, 0, c * w / 2 + w / 2, h);
-      gr.addColorStop(0, "rgba(255,255,255,.28)"); gr.addColorStop(1, "rgba(0,0,0,.04)");
-      g.fillStyle = gr; g.fillRect(c * w / 2 + 2, 2, w / 2 - 4, h - 4);
+      const x0 = c * w / 2 + 2, tw = w / 2 - 4, th = h - 4;
+      g.fillStyle = `hsl(38 19% ${81 + rnd3() * 2.5}%)`; g.fillRect(x0, 2, tw, th);
+      for (let i = 0; i < 260; i++) { g.fillStyle = rnd3() < .5 ? "rgba(255,255,255,.05)" : "rgba(120,108,92,.035)"; g.fillRect(x0 + rnd3() * tw, 2 + rnd3() * th, 4 + rnd3() * 8, 4 + rnd3() * 8); }
+      g.fillStyle = "rgba(255,255,255,.4)"; g.fillRect(x0, 2, tw, 1.5); g.fillRect(x0, 2, 1.5, th); // bevel catches the light
+      g.fillStyle = "rgba(70,60,48,.1)"; g.fillRect(x0, h - 3.5, tw, 1.5); g.fillRect(x0 + tw - 1.5, 2, 1.5, th);
     }
   }, [1 / .6, 1 / .6]);
+  // inside of the bath: brighter in the middle, a little shade towards the curved sides
+  const tubTex = canvasTex(256, 128, (g, w, h) => {
+    const gr = g.createRadialGradient(w / 2, h / 2, 8, w / 2, h / 2, w * .55);
+    gr.addColorStop(0, "#f4f6f6"); gr.addColorStop(.55, "#e3e7e9"); gr.addColorStop(.85, "#c9cfd3"); gr.addColorStop(1, "#b4bbc0");
+    g.fillStyle = gr; g.fillRect(0, 0, w, h);
+  });
   // bathroom floor tiles 60 × 60 cm
   const floorTileTex = canvasTex(512, 512, (g, w, h) => {
     g.fillStyle = "#9d978e"; g.fillRect(0, 0, w, h);
@@ -1968,12 +2181,15 @@ function start() {
     trim: new THREE.MeshStandardMaterial({ color: "#f6f5f2", roughness: .6 }),
     floor: new THREE.MeshStandardMaterial({ map: woodTex, roughness: .55, metalness: 0 }),
     rug: new THREE.MeshStandardMaterial({ map: rugTex, roughness: 1 }),
-    fabric: new THREE.MeshStandardMaterial({ color: "#8f9aab", roughness: .95 }),
-    pillow: new THREE.MeshStandardMaterial({ color: "#c9a25b", roughness: .9 }),
+    // furniture stays quiet: warm greys and sand, so the eye goes to the ceiling
+    fabric: new THREE.MeshPhysicalMaterial({ color: "#a59d92", roughness: .9, sheen: 1, sheenRoughness: .65, sheenColor: new THREE.Color("#ddd5c9") }),
+    pillow: new THREE.MeshPhysicalMaterial({ color: "#cbb994", roughness: .9, sheen: .8, sheenRoughness: .6, sheenColor: new THREE.Color("#f1e6cf") }),
     walnut: new THREE.MeshStandardMaterial({ color: "#5d3c25", roughness: .45 }),
     black: new THREE.MeshStandardMaterial({ color: "#20242c", roughness: .5, metalness: .4 }),
     pot: new THREE.MeshStandardMaterial({ color: "#d8d2c8", roughness: .7 }),
-    leaf: new THREE.MeshStandardMaterial({ color: "#5a8a4e", roughness: .65 }),
+    leaf: new THREE.MeshStandardMaterial({ color: "#4f7d45", roughness: .55, side: THREE.DoubleSide }),
+    leaf2: new THREE.MeshStandardMaterial({ color: "#628f54", roughness: .55, side: THREE.DoubleSide }),
+    stem: new THREE.MeshStandardMaterial({ color: "#5c4a35", roughness: .8 }),
     glass: new THREE.MeshBasicMaterial({ map: skyDay }),
     curtain: new THREE.MeshStandardMaterial({ color: "#e6ded0", roughness: 1, side: THREE.DoubleSide }),
     slot: new THREE.MeshStandardMaterial({ color: "#0d0f13", roughness: 1 }),
@@ -1981,7 +2197,7 @@ function start() {
     spot: new THREE.MeshStandardMaterial({ color: "#fff4e2", emissive: "#fff1d6", emissiveIntensity: 2 }),
     led: new THREE.MeshStandardMaterial({ color: "#ffe2b0", emissive: "#ffd79a", emissiveIntensity: 2 }),
     line: new THREE.MeshStandardMaterial({ color: "#fff7ea", emissive: "#fff3df", emissiveIntensity: 2.5 }),
-    shade: new THREE.MeshStandardMaterial({ color: "#ece5d6", roughness: .5, side: THREE.DoubleSide, emissive: "#ffe2a8", emissiveIntensity: 0 }),
+    shade: new THREE.MeshStandardMaterial({ color: "#ece5d6", roughness: .5, emissive: "#ffe2a8", emissiveIntensity: 0 }),
     bulb: new THREE.MeshStandardMaterial({ color: "#fff6e0", emissive: "#fff0c8", emissiveIntensity: 4 }),
     ceiling: new THREE.MeshPhysicalMaterial({ color: "#f4f4f2", roughness: .95 })
   };
@@ -1995,11 +2211,11 @@ function start() {
     linen: std({ color: "#f1eee8", roughness: .95 }),
     duvet: std({ color: "#c9b796", roughness: .95 }),
     lampShade: std({ color: "#f3e9d4", roughness: .8, side: THREE.DoubleSide, emissive: "#ffd394", emissiveIntensity: 0 }),
-    kidsDuvet: std({ color: "#6aa39c", roughness: .95 }),
+    kidsDuvet: std({ color: "#97b3a9", roughness: .95 }),
     kidsRug: std({ color: "#e6d6b3", roughness: 1 }),
-    toyA: std({ color: "#e0a63a", roughness: .7 }), toyB: std({ color: "#6aa39c", roughness: .7 }), toyC: std({ color: "#d9776a", roughness: .7 }),
+    toyA: std({ color: "#d8b774", roughness: .7 }), toyB: std({ color: "#97b3a9", roughness: .7 }), toyC: std({ color: "#d3a293", roughness: .7 }),
     // kitchen
-    front: std({ color: "#26344f", roughness: .42 }),
+    front: std({ color: "#57595c", roughness: .42 }),
     frontLight: std({ color: "#eeebe5", roughness: .45 }),
     seam: std({ color: "#bdb7ad", roughness: 1 }),
     oak: std({ color: "#b98d5e", roughness: .5 }),
@@ -2007,16 +2223,16 @@ function start() {
     sinkIn: std({ color: "#8e959d", roughness: .3, metalness: .7 }),
     // bathroom
     ceramic: std({ color: "#f8f8f6", roughness: .18 }),
-    tubIn: std({ color: "#e2e7ea", roughness: .25 }),
+    tubIn: std({ map: tubTex, roughness: .22 }),
     chrome: std({ color: "#e2e6ea", roughness: .12, metalness: 1 }),
     mirrorGlass: std({ color: "#dfe6ec", roughness: .02, metalness: 1 }),
-    towel: std({ color: "#93a4b8", roughness: 1 }),
+    towel: std({ color: "#f6f2ea", roughness: .95 }),
     bathMat: std({ color: "#d8d2c6", roughness: 1 }),
     tile: std({ map: tileTex, roughness: .3, shadowSide: THREE.DoubleSide }),
     floorTile: std({ map: floorTileTex, roughness: .35 })
   });
   // shiny things reflect the studio environment by day; at night the reflections go almost dark
-  const envMats = [[M.chrome, 1], [M.mirrorGlass, 1], [M.ceramic, .5], [M.hob, .8], [M.tile, .35], [M.floorTile, .3], [M.front, .25], [M.sinkIn, .8]];
+  const envMats = [[M.chrome, 1], [M.mirrorGlass, 1], [M.ceramic, .5], [M.tubIn, .45], [M.towel, .6], [M.hob, .8], [M.tile, .35], [M.floorTile, .3], [M.front, .25], [M.sinkIn, .8]];
   envMats.forEach(([m, v]) => { m.envMap = M.ceiling.envMap; m.envMapIntensity = v; });
 
   const add = (geo, mat, pos, rot, parent) => {
@@ -2030,26 +2246,33 @@ function start() {
 
   /* ---------- shell ---------- */
   // wall planes get UVs in metres (counted from a fixed corner), so tiles keep their size and line up
-  const walls = [];
+  const walls = [], wallGroup = new THREE.Group(); scene.add(wallGroup);
   const wallPlane = (w, h, ox = 0, oy = 0) => {
     const g = plane(w, h), uv = g.attributes.uv;
     for (let i = 0; i < uv.count; i++) uv.setXY(i, ox + uv.getX(i) * w, oy + uv.getY(i) * h);
     return g;
   };
-  const wall = (w, h, pos, rot, ox, oy) => { const m = add(wallPlane(w, h, ox, oy), M.wall, pos, rot); walls.push(m); return m; };
+  const wall = (w, h, pos, rot, ox, oy) => { const m = add(wallPlane(w, h, ox, oy), M.wall, pos, rot, wallGroup); walls.push(m); return m; };
   const floor = add(plane(W, D), M.floor, [0, 0, 0], [-Math.PI / 2, 0, 0]); floor.castShadow = false;
   const HW = H + .06; // walls run slightly above the ceiling so the floating gap never shows the void
-  wall(D, HW, [-W / 2, HW / 2, 0], [0, Math.PI / 2, 0]);
-  wall(D, HW, [W / 2, HW / 2, 0], [0, -Math.PI / 2, 0]);
-  wall(W, HW, [0, HW / 2, D / 2], [0, Math.PI, 0]);
-  const zb = -D / 2, wx = WIN.w / 2, wy0 = WIN.y - WIN.h / 2, wy1 = WIN.y + WIN.h / 2;
-  const sideW = W / 2 - wx;
-  wall(sideW, HW, [-wx - sideW / 2, HW / 2, zb], null, -W / 2, 0);
-  wall(sideW, HW, [wx + sideW / 2, HW / 2, zb], null, wx, 0);
-  wall(WIN.w, wy0, [0, wy0 / 2, zb], null, -wx, 0);
-  wall(WIN.w, HW - wy1, [0, (HW + wy1) / 2, zb], null, -wx, wy1);
-  // the bathroom has no window: a tiled wall closes the opening
-  const winCover = wall(WIN.w, WIN.h, [0, WIN.y, zb], null, -wx, wy0); winCover.visible = false;
+  const wx = WIN.w / 2, wy0 = WIN.y - WIN.h / 2, wy1 = WIN.y + WIN.h / 2;
+  let zb = -D / 2, winCover;
+  // parts that depend on the room size are rebuilt when it changes
+  const clearGroup = g => { g.traverse(o => { if (o.geometry) o.geometry.dispose(); }); g.clear(); };
+  function buildWalls() {
+    clearGroup(wallGroup); walls.length = 0;
+    const sideW = W / 2 - wx;
+    wall(D, HW, [-W / 2, HW / 2, 0], [0, Math.PI / 2, 0]);
+    wall(D, HW, [W / 2, HW / 2, 0], [0, -Math.PI / 2, 0]);
+    wall(W, HW, [0, HW / 2, D / 2], [0, Math.PI, 0]);
+    wall(sideW, HW, [-wx - sideW / 2, HW / 2, zb], null, -W / 2, 0);
+    wall(sideW, HW, [wx + sideW / 2, HW / 2, zb], null, wx, 0);
+    wall(WIN.w, wy0, [0, wy0 / 2, zb], null, -wx, 0);
+    wall(WIN.w, HW - wy1, [0, (HW + wy1) / 2, zb], null, -wx, wy1);
+    // the bathroom has no window: a tiled wall closes the opening
+    winCover = wall(WIN.w, WIN.h, [0, WIN.y, zb], null, -wx, wy0); winCover.visible = false;
+  }
+  buildWalls();
   // window reveals, sill, glass, frame
   const winGroup = new THREE.Group(); scene.add(winGroup);
   add(plane(WIN.w, .2), M.wall, [0, wy1, zb - .1], [Math.PI / 2, 0, 0], winGroup);
@@ -2061,9 +2284,13 @@ function start() {
     .forEach(([x, y, w, h]) => add(new THREE.BoxGeometry(w, h, .06), M.trim, [x, y, zb - .17], null, winGroup));
   // skirting
   const skirt = new THREE.Group(); scene.add(skirt);
-  add(new THREE.BoxGeometry(W, .08, .015), M.trim, [0, .04, zb + .008], null, skirt);
-  add(new THREE.BoxGeometry(.015, .08, D), M.trim, [-W / 2 + .008, .04, 0], null, skirt);
-  add(new THREE.BoxGeometry(.015, .08, D), M.trim, [W / 2 - .008, .04, 0], null, skirt);
+  function buildSkirt() {
+    clearGroup(skirt);
+    add(new THREE.BoxGeometry(W, .08, .015), M.trim, [0, .04, zb + .008], null, skirt);
+    add(new THREE.BoxGeometry(.015, .08, D), M.trim, [-W / 2 + .008, .04, 0], null, skirt);
+    add(new THREE.BoxGeometry(.015, .08, D), M.trim, [W / 2 - .008, .04, 0], null, skirt);
+  }
+  buildSkirt();
 
   /* ---------- furniture: one set per room type ---------- */
   const RB = (w, h, d, s, r) => new RoundedBoxGeometry(w, h, d, s, r);
@@ -2087,9 +2314,17 @@ function start() {
   flat(add(plane(2.8, 1.9), M.rug, [0, .004, zb + 1.55], [-Math.PI / 2, 0, 0], live));
   const plant = new THREE.Group(); plant.position.set(-W / 2 + .45, 0, zb + .45); scene.add(plant);
   add(new THREE.CylinderGeometry(.2, .16, .42, 24), M.pot, [0, .21, 0], null, plant);
-  for (let i = 0; i < 9; i++) {
-    const a = i / 9 * Math.PI * 2, leaf = add(new THREE.SphereGeometry(.11, 12, 8), M.leaf, [Math.cos(a) * .14, .62 + (i % 3) * .14, Math.sin(a) * .14], [rnd(), a, .6], plant);
-    leaf.scale.set(.5, 2.2, .9);
+  // a rubber-plant: broad leaves folded along the midrib, spiralling up a stem
+  const leafShape = new THREE.Shape();
+  leafShape.moveTo(0, 0); leafShape.bezierCurveTo(.075, .03, .09, .18, 0, .3); leafShape.bezierCurveTo(-.09, .18, -.075, .03, 0, 0);
+  const leafGeo = new THREE.ShapeGeometry(leafShape, 10);
+  { const lp = leafGeo.attributes.position; for (let i = 0; i < lp.count; i++) { const x = lp.getX(i), y = lp.getY(i); lp.setZ(i, -Math.abs(x) * .45 + y * y * .55); } leafGeo.computeVertexNormals(); }
+  add(new THREE.CylinderGeometry(.011, .015, .78, 8), M.stem, [0, .78, 0], null, plant);
+  for (let i = 0; i < 17; i++) {
+    const a = i * 2.4, y = .5 + i / 16 * .66, pv = new THREE.Group();
+    pv.position.set(Math.cos(a) * .025, y, Math.sin(a) * .025); pv.rotation.y = Math.PI / 2 - a; plant.add(pv);
+    const leaf = add(leafGeo, i % 3 ? M.leaf : M.leaf2, null, [.55 + (1 - i / 16) * .5 + rnd() * .15, 0, (rnd() - .5) * .5], pv);
+    const k = .85 + (1 - i / 16) * .35 + rnd() * .1; leaf.scale.set(k, k, k);
   }
 
   // bedroom: a double bed under the window, bedside tables with lamps
@@ -2121,29 +2356,34 @@ function start() {
   for (let r = 0; r < 2; r++) for (let c = 0; c < 3; c++) add(RB(.34, .32, .3, 3, .03), toys[r * 3 + c], [1.36 + c * .39, .23 + r * .4, zb + .27], null, kidsRoom);
   flat(add(new THREE.CircleGeometry(1, 48), M.kidsRug, [.4, .004, zb + 1.7], [-Math.PI / 2, 0, 0], kidsRoom));
 
-  // kitchen: navy lower cabinets with an oak worktop, sink under the window, light upper cabinets, tall fridge
+  // kitchen: graphite lower cabinets with an oak worktop, sink under the window, light upper cabinets, tall fridge
   const kitchenRoom = new THREE.Group(); scene.add(kitchenRoom);
-  const runL = -W / 2, runR = W / 2 - .62, runW = runR - runL, runX = (runL + runR) / 2;
-  add(new THREE.BoxGeometry(runW, .1, .54), M.slot, [runX, .05, zb + .27], null, kitchenRoom);
-  add(new THREE.BoxGeometry(runW, .72, .58), M.front, [runX, .46, zb + .29], null, kitchenRoom);
-  for (let x = runL + .6; x < runR - .05; x += .6) flat(add(new THREE.BoxGeometry(.006, .7, .004), M.slot, [x, .46, zb + .582], null, kitchenRoom));
-  for (let x = runL + .3; x < runR; x += .6) flat(add(new THREE.BoxGeometry(.28, .014, .02), M.black, [x, .76, zb + .59], null, kitchenRoom));
-  add(new THREE.BoxGeometry(runW + .02, .04, .62), M.oak, [runX, .84, zb + .31], null, kitchenRoom);
-  flat(add(new THREE.BoxGeometry(.58, .006, .42), M.chrome, [0, .862, zb + .32], null, kitchenRoom));
-  flat(add(new THREE.BoxGeometry(.5, .004, .34), M.sinkIn, [0, .866, zb + .32], null, kitchenRoom));
-  add(new THREE.CylinderGeometry(.016, .02, .26, 16), M.chrome, [0, .99, zb + .07], null, kitchenRoom);
-  add(new THREE.TorusGeometry(.09, .012, 10, 24, Math.PI), M.chrome, [0, 1.12, zb + .16], [0, Math.PI / 2, 0], kitchenRoom);
-  flat(add(new THREE.BoxGeometry(.58, .006, .5), M.hob, [-1.55, .863, zb + .31], null, kitchenRoom));
-  [[-W / 2, -wx - .2], [wx + .2, runR]].forEach(([a, b]) => {
-    const w = b - a, x = (a + b) / 2;
-    add(new THREE.BoxGeometry(w, .72, .34), M.frontLight, [x, 1.86, zb + .17], null, kitchenRoom);
-    for (let s = a + .6; s < b - .1; s += .6) flat(add(new THREE.BoxGeometry(.005, .7, .004), M.seam, [s, 1.86, zb + .342], null, kitchenRoom));
-    flat(add(new THREE.BoxGeometry(w - .06, .008, .03), M.led, [x, 1.495, zb + .3], null, kitchenRoom));
-  });
-  add(new THREE.BoxGeometry(.6, 2.05, .62), M.frontLight, [W / 2 - .31, 1.025, zb + .31], null, kitchenRoom);
-  flat(add(new THREE.BoxGeometry(.58, .006, .004), M.seam, [W / 2 - .31, 1.32, zb + .622], null, kitchenRoom));
-  [[.9, .5], [1.75, .6]].forEach(([y, hh]) => add(new THREE.BoxGeometry(.016, hh, .03), M.black, [W / 2 - .56, y, zb + .64], null, kitchenRoom));
-  add(new THREE.CylinderGeometry(.075, .085, .2, 24), M.black, [1.3, .96, zb + .28], null, kitchenRoom);
+  function buildKitchen() {
+    clearGroup(kitchenRoom);
+    const runL = -W / 2, runR = W / 2 - .62, runW = runR - runL, runX = (runL + runR) / 2;
+    add(new THREE.BoxGeometry(runW, .1, .54), M.slot, [runX, .05, zb + .27], null, kitchenRoom);
+    add(new THREE.BoxGeometry(runW, .72, .58), M.front, [runX, .46, zb + .29], null, kitchenRoom);
+    for (let x = runL + .6; x < runR - .05; x += .6) flat(add(new THREE.BoxGeometry(.006, .7, .004), M.slot, [x, .46, zb + .582], null, kitchenRoom));
+    for (let x = runL + .3; x < runR; x += .6) flat(add(new THREE.BoxGeometry(.28, .014, .02), M.black, [x, .76, zb + .59], null, kitchenRoom));
+    add(new THREE.BoxGeometry(runW + .02, .04, .62), M.oak, [runX, .84, zb + .31], null, kitchenRoom);
+    flat(add(new THREE.BoxGeometry(.58, .006, .42), M.chrome, [0, .862, zb + .32], null, kitchenRoom));
+    flat(add(new THREE.BoxGeometry(.5, .004, .34), M.sinkIn, [0, .866, zb + .32], null, kitchenRoom));
+    add(new THREE.CylinderGeometry(.016, .02, .26, 16), M.chrome, [0, .99, zb + .07], null, kitchenRoom);
+    add(new THREE.TorusGeometry(.09, .012, 10, 24, Math.PI), M.chrome, [0, 1.12, zb + .16], [0, Math.PI / 2, 0], kitchenRoom);
+    flat(add(new THREE.BoxGeometry(.58, .006, .5), M.hob, [runL + 1.05, .863, zb + .31], null, kitchenRoom));
+    [[-W / 2, -wx - .2], [wx + .2, runR]].forEach(([a, b]) => {
+      const w = b - a, x = (a + b) / 2;
+      if (w < .45) return; // no room for a wall cabinet on this side
+      add(new THREE.BoxGeometry(w, .72, .34), M.frontLight, [x, 1.86, zb + .17], null, kitchenRoom);
+      for (let s = a + .6; s < b - .1; s += .6) flat(add(new THREE.BoxGeometry(.005, .7, .004), M.seam, [s, 1.86, zb + .342], null, kitchenRoom));
+      flat(add(new THREE.BoxGeometry(w - .06, .008, .03), M.led, [x, 1.495, zb + .3], null, kitchenRoom));
+    });
+    add(new THREE.BoxGeometry(.6, 2.05, .62), M.frontLight, [W / 2 - .31, 1.025, zb + .31], null, kitchenRoom);
+    flat(add(new THREE.BoxGeometry(.58, .006, .004), M.seam, [W / 2 - .31, 1.32, zb + .622], null, kitchenRoom));
+    [[.9, .5], [1.75, .6]].forEach(([y, hh]) => add(new THREE.BoxGeometry(.016, hh, .03), M.black, [W / 2 - .56, y, zb + .64], null, kitchenRoom));
+    add(new THREE.CylinderGeometry(.075, .085, .2, 24), M.black, [runR - .68, .96, zb + .28], null, kitchenRoom);
+    blob(runW + .3, .9, runX, zb + .3, kitchenRoom); blob(.9, .9, W / 2 - .31, zb + .31, kitchenRoom);
+  }
 
   // bathroom: tub along the back wall, wall-hung vanity with a lit mirror, towel; tiles and no window
   const bathRoom = new THREE.Group(); scene.add(bathRoom);
@@ -2159,8 +2399,14 @@ function start() {
   add(new THREE.BoxGeometry(.015, .015, .12), M.chrome, [1.35, 1.05, zb + .12], null, bathRoom);
   flat(add(RB(.84, 1, .02, 3, .008), M.led, [1.35, 1.58, zb + .012], null, bathRoom));
   add(RB(.8, .96, .02, 3, .008), M.mirrorGlass, [1.35, 1.58, zb + .022], null, bathRoom);
+  // the mirror shows the room itself (rendered only while the bathroom is on screen; smaller on phones)
+  const MR = mobile ? 256 : 512;
+  const bathMirror = new Reflector(new THREE.PlaneGeometry(.78, .94), { clipBias: .003, textureWidth: MR, textureHeight: Math.round(MR * .94 / .78), color: 0x8b8d8e, multisample: 0 });
+  bathMirror.position.set(1.35, 1.58, zb + .0335); bathRoom.add(bathMirror);
   add(new THREE.CylinderGeometry(.01, .01, .56, 10), M.chrome, [2.22, 1.3, zb + .06], [0, 0, Math.PI / 2], bathRoom);
-  add(RB(.46, .66, .05, 3, .018), M.towel, [2.22, 1.0, zb + .065], null, bathRoom);
+  add(RB(.46, .62, .03, 3, .012), M.towel, [2.22, 1.0, zb + .05], null, bathRoom);
+  add(RB(.46, .42, .03, 3, .012), M.towel, [2.22, 1.1, zb + .082], null, bathRoom);
+  add(new THREE.CylinderGeometry(.03, .03, .46, 16), M.towel, [2.22, 1.3, zb + .066], [0, 0, Math.PI / 2], bathRoom);
   flat(add(plane(.8, .5), M.bathMat, [-1.6, .004, zb + 1.05], [-Math.PI / 2, 0, 0], bathRoom));
   const KINDS = { bed: bedRoom, kids: kidsRoom, kitchen: kitchenRoom, bath: bathRoom };
   Object.values(KINDS).forEach(g => g.visible = false);
@@ -2181,29 +2427,89 @@ function start() {
   blob(2.7, 1.3, 0, zb + .56, live); blob(1.4, .9, 0, zb + 1.7, live); blob(.75, .75, 0, 0, plant);
   blob(2.35, 2.55, 0, zb + 1.17, bedRoom); [-1.33, 1.33].forEach(x => blob(.75, .66, x, zb + .23, bedRoom));
   blob(2.3, 1.25, -1.6, zb + .5, kidsRoom); blob(1.55, .66, 1.75, zb + .2, kidsRoom);
-  blob(runW + .3, .9, runX, zb + .3, kitchenRoom); blob(.9, .9, W / 2 - .31, zb + .31, kitchenRoom);
+  buildKitchen();
   blob(2.0, 1.05, -1.74, zb + .39, bathRoom); blob(1.15, .7, 1.35, zb + .25, bathRoom);
+
+  // soft occlusion where surfaces meet (wall corners, the foot of the walls, the ceiling edge):
+  // without it a rendered room looks drawn rather than built
+  const aoTex = (() => {
+    const c = document.createElement("canvas"); c.width = 4; c.height = 128;
+    const g = c.getContext("2d");
+    for (let y = 0; y < 128; y++) { g.fillStyle = "rgba(0,0,0," + Math.pow(1 - y / 127, 2.4).toFixed(3) + ")"; g.fillRect(0, y, 4, 1); }
+    return new THREE.CanvasTexture(c);
+  })();
+  const aoMat = o => new THREE.MeshBasicMaterial({ color: "#000", map: aoTex, transparent: true, opacity: o, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 });
+  const aoFloor = aoMat(.2), aoCorner = aoMat(.15), aoTopMat = aoMat(.13);
+  const aoBase = new THREE.Group(), aoTop = new THREE.Group(); scene.add(aoBase, aoTop);
+  // each strip is darkest along its local +Y edge, which faces the corner
+  const strip = (w, h, mat, pos, rot, parent) => { const m = new THREE.Mesh(plane(w, h), mat); m.position.set(...pos); m.rotation.set(...rot); m.renderOrder = 1; parent.add(m); return m; };
+  const P2 = Math.PI / 2, aw = .32, cw = .38, tw = .26;
+  function buildAO() {
+  clearGroup(aoBase); clearGroup(aoTop);
+  strip(W, aw, aoFloor, [0, .005, zb + aw / 2], [-P2, 0, 0], aoBase);
+  strip(W, aw, aoFloor, [0, .005, D / 2 - aw / 2], [-P2, 0, Math.PI], aoBase);
+  strip(D, aw, aoFloor, [-W / 2 + aw / 2, .005, 0], [-P2, 0, P2], aoBase);
+  strip(D, aw, aoFloor, [W / 2 - aw / 2, .005, 0], [-P2, 0, -P2], aoBase);
+  [[-1, zb], [-1, D / 2], [1, zb], [1, D / 2]].forEach(([sx, z]) => {
+    const back = z < 0, side = sx < 0 ? P2 : -P2;
+    // on the side wall, darkening towards the back or front wall
+    strip(HW, cw, aoCorner, [sx * (W / 2 - .004), HW / 2, z + (back ? cw / 2 : -cw / 2)], [0, side, (back ? -1 : 1) * side], aoBase);
+    // on the back or front wall, darkening towards the side wall
+    strip(HW, cw, aoCorner, [sx * (W / 2 - cw / 2), HW / 2, back ? zb + .004 : D / 2 - .004], [0, back ? 0 : Math.PI, (back ? -sx : sx) * P2], aoBase);
+  });
+  // ceiling edge: only where the canvas meets the wall directly (no floating contour)
+  strip(W, tw, aoTopMat, [0, H - .003, zb + tw / 2], [P2, 0, Math.PI], aoTop);
+  strip(W, tw, aoTopMat, [0, H - .003, D / 2 - tw / 2], [P2, 0, 0], aoTop);
+  strip(D, tw, aoTopMat, [-W / 2 + tw / 2, H - .003, 0], [P2, 0, P2], aoTop);
+  strip(D, tw, aoTopMat, [W / 2 - tw / 2, H - .003, 0], [P2, 0, -P2], aoTop);
+  strip(W, tw, aoTopMat, [0, H - tw / 2, zb + .004], [0, 0, 0], aoTop);
+  strip(W, tw, aoTopMat, [0, H - tw / 2, D / 2 - .004], [0, Math.PI, 0], aoTop);
+  strip(D, tw, aoTopMat, [-W / 2 + .004, H - tw / 2, 0], [0, P2, 0], aoTop);
+  strip(D, tw, aoTopMat, [W / 2 - .004, H - tw / 2, 0], [0, -P2, 0], aoTop);
+  }
+  buildAO();
 
   /* ---------- ceiling ---------- */
   const GAP = .07;
   const ceiling = add(plane(W, D), M.ceiling, [0, H, 0], [Math.PI / 2, 0, 0]);
   const shadowLip = add(plane(W, D), M.slot, [0, H + .03, 0], [Math.PI / 2, 0, 0]); // seen through the floating gap; also blocks the sun
+  // without a floating contour the canvas meets the wall through a thin insert in the canvas colour, as on a real stretch ceiling
+  M.insert = new THREE.MeshStandardMaterial({ color: "#f4f4f2", roughness: .6 });
+  const insert = new THREE.Group(); scene.add(insert);
+  function buildInsert() {
+    clearGroup(insert);
+    const s = .012;
+    [[0, zb + s / 2, W, s], [0, D / 2 - s / 2, W, s], [-W / 2 + s / 2, 0, s, D], [W / 2 - s / 2, 0, s, D]]
+      .forEach(([x, z, w, d]) => flat(add(new THREE.BoxGeometry(w, s, d), M.insert, [x, H - s / 2, z], null, insert)));
+  }
+  buildInsert();
 
   const GlossShader = {
     name: "GlossShader",
-    uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, opacity: { value: .35 } },
-    vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv;
+    uniforms: { color: { value: null }, tDiffuse: { value: null }, textureMatrix: { value: null }, opacity: { value: .35 }, blur: { value: 0 }, texel: { value: new THREE.Vector2(1 / 1024, 1 / 1024) } },
+    vertexShader: `uniform mat4 textureMatrix; varying vec4 vUv; varying vec3 vWorld;
       #include <common>
       #include <logdepthbuf_pars_vertex>
-      void main() { vUv = textureMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      void main() { vUv = textureMatrix * vec4(position, 1.0); vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w;
       #include <logdepthbuf_vertex>
       }`,
-    fragmentShader: `uniform sampler2D tDiffuse; uniform float opacity; varying vec4 vUv;
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float opacity; uniform float blur; uniform vec2 texel; varying vec4 vUv; varying vec3 vWorld;
       #include <logdepthbuf_pars_fragment>
       void main() {
       #include <logdepthbuf_fragment>
-      vec4 r = texture2DProj(tDiffuse, vUv);
-      gl_FragColor = vec4(r.rgb, opacity);
+      vec2 uv = vUv.xy / vUv.w;
+      vec3 r = vec3(0.0);
+      if (blur > 0.0) { // satin: a soft, blurred image of the room
+        float ws = 0.0;
+        for (int i = -2; i <= 2; i++) for (int j = -2; j <= 2; j++) {
+          vec2 o = vec2(float(i), float(j)); float w = exp(-dot(o, o) / 4.0);
+          r += texture2D(tDiffuse, uv + o * texel * blur).rgb * w; ws += w;
+        }
+        r /= ws;
+      } else r = texture2D(tDiffuse, uv).rgb;
+      // a film ceiling mirrors more at a glancing angle than straight overhead
+      float f = pow(1.0 - abs(normalize(cameraPosition - vWorld).y), 3.0);
+      gl_FragColor = vec4(r, opacity * (.6 + .4 * f));
       #include <tonemapping_fragment>
       #include <colorspace_fragment>
       }`
@@ -2212,62 +2518,125 @@ function start() {
   mirror.material.transparent = true; mirror.material.depthWrite = false;
   mirror.position.set(0, H - .002, 0); mirror.rotation.x = Math.PI / 2;
   scene.add(mirror);
+  // satin: the same idea at low resolution and blurred, so it reads as a soft sheen, not a mirror
+  const SR = mobile ? 128 : 192;
+  const sheen = new Reflector(plane(W, D), { clipBias: .003, textureWidth: SR, textureHeight: SR, multisample: 0, shader: GlossShader });
+  sheen.material.transparent = true; sheen.material.depthWrite = false;
+  sheen.material.uniforms.blur.value = 1.6; sheen.material.uniforms.texel.value.set(1 / SR, 1 / SR);
+  sheen.position.copy(mirror.position); sheen.rotation.x = Math.PI / 2;
+  scene.add(sheen);
 
-  // floating contour: LED strip in the gap + wall wash
+  // floating contour: the LED hides in the gap; what you see is a soft band of light running down the top of the walls
   const floatGroup = new THREE.Group(); scene.add(floatGroup);
-  [[0, zb + GAP / 2, W, .025, "x"], [0, D / 2 - GAP / 2, W, .025, "x"], [-W / 2 + GAP / 2, 0, .025, D, "z"], [W / 2 - GAP / 2, 0, .025, D, "z"]]
-    .forEach(([x, z, w, d]) => add(new THREE.BoxGeometry(w, .012, d), M.led, [x, H + .012, z], null, floatGroup).castShadow = false);
-  const washes = [
-    { p: [-W / 2 + .3, H - .03, 0], t: [-W / 2, H - 1, 0], w: D },
-    { p: [W / 2 - .3, H - .03, 0], t: [W / 2, H - 1, 0], w: D },
-    { p: [0, H - .03, zb + .3], t: [0, H - 1, zb], w: W },
-    { p: [0, H - .03, D / 2 - .3], t: [0, H - 1, D / 2], w: W }
-  ].map(o => {
-    const l = new THREE.RectAreaLight("#ffd49a", 0, o.w, .06);
-    l.position.set(...o.p); l.lookAt(...o.t); scene.add(l); return l;
-  });
+  const glowTex = (() => { // brightest right under the ceiling, gone about 40 cm down
+    const c = document.createElement("canvas"); c.width = 4; c.height = 128;
+    const g = c.getContext("2d"), img = g.createImageData(4, 128);
+    for (let y = 0; y < 128; y++) {
+      const v = Math.round(255 * Math.pow(1 - y / 127, 2.6));
+      for (let x = 0; x < 4; x++) { const i = (y * 4 + x) * 4; img.data[i] = img.data[i + 1] = img.data[i + 2] = v; img.data[i + 3] = 255; }
+    }
+    g.putImageData(img, 0, 0);
+    return new THREE.CanvasTexture(c);
+  })();
+  M.glow = new THREE.MeshBasicMaterial({ map: glowTex, color: "#ffcf98", transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+  const GLOW_H = .42;
+  function buildFloat() {
+    clearGroup(floatGroup);
+    [[0, zb + GAP / 2, W, .025], [0, D / 2 - GAP / 2, W, .025], [-W / 2 + GAP / 2, 0, .025, D], [W / 2 - GAP / 2, 0, .025, D]]
+      .forEach(([x, z, w, d]) => add(new THREE.BoxGeometry(w, .012, d), M.led, [x, H + .012, z], null, floatGroup).castShadow = false);
+    const gy = H - GLOW_H / 2;
+    [[D, [-W / 2 + .004, gy, 0], Math.PI / 2], [D, [W / 2 - .004, gy, 0], -Math.PI / 2], [W, [0, gy, zb + .004], 0], [W, [0, gy, D / 2 - .004], Math.PI]]
+      .forEach(([len, p, ry]) => { const m = add(plane(len, GLOW_H), M.glow, p, [0, ry, 0], floatGroup); m.castShadow = m.receiveShadow = false; m.renderOrder = 2; });
+  }
+  buildFloat();
+  const washes = [0, 1, 2, 3].map(() => { const l = new THREE.RectAreaLight("#ffdfb4", 0, 1, .06); scene.add(l); return l; });
+  function placeWashes() {
+    [{ p: [-W / 2 + .3, H - .03, 0], t: [-W / 2, H - 1, 0], w: D }, { p: [W / 2 - .3, H - .03, 0], t: [W / 2, H - 1, 0], w: D },
+     { p: [0, H - .03, zb + .3], t: [0, H - 1, zb], w: W }, { p: [0, H - .03, D / 2 - .3], t: [0, H - 1, D / 2], w: W }]
+      .forEach((o, i) => { const l = washes[i]; l.width = o.w; l.position.set(...o.p); l.lookAt(...o.t); });
+  }
+  placeWashes();
 
-  // light lines (up to 3)
-  const lineMeshes = [], lineLights = [];
-  for (let i = 0; i < 3; i++) {
-    const m = add(new THREE.BoxGeometry(.035, .01, D - .9), M.line, [0, H - .004, 0]); m.castShadow = false; m.visible = false; lineMeshes.push(m);
-    const l = new THREE.RectAreaLight("#fff3df", 0, .04, D - .9); l.rotation.x = -Math.PI / 2; l.position.set(0, H - .012, 0); scene.add(l); lineLights.push(l);
+  // light lines: as many metres as chosen. Up to four lines along the room share the metres;
+  // past four full-length lines the rest runs across the room. The middle stays free under a chandelier.
+  const lineGeo = new THREE.BoxGeometry(.035, .01, 1), lineMeshes = [];
+  for (let i = 0; i < 8; i++) { const m = add(lineGeo, M.line, [0, H - .004, 0]); m.castShadow = false; m.visible = false; lineMeshes.push(m); }
+  // two area lights carry the light of all lines: one for the lines along the room, one for those across
+  const lineLights = [0, 1].map(i => {
+    const l = new THREE.RectAreaLight("#fff3df", 0, .04, 1); l.rotation.set(-Math.PI / 2, 0, i ? Math.PI / 2 : 0); l.position.set(0, H - .012, 0); scene.add(l); return l;
+  });
+  function lineLayout(m, withChand) {
+    const out = { d: [], w: [] }; if (!m) return out;
+    const Ld = D - .9, Lw = W - .9;
+    let kd = Math.min(4, Math.ceil(m / Ld - 1e-6));
+    if (withChand && kd % 2) kd++;
+    const ld = Math.min(Ld, m / kd);
+    for (let i = 0; i < kd; i++) out.d.push({ x: -W / 2 + (i + 1) * W / (kd + 1), len: ld });
+    const rest = m - kd * ld;
+    if (rest > .05) {
+      let kw = Math.min(3, Math.ceil(rest / Lw - 1e-6));
+      if (withChand && kw % 2) kw++;
+      const lw = Math.min(Lw, rest / kw);
+      for (let j = 0; j < kw; j++) out.w.push({ z: zb + (j + 1) * D / (kw + 1), len: lw });
+    }
+    return out;
   }
 
   // spotlights: fixtures are meshes, light comes from 4 cluster lights
   const spotGroup = new THREE.Group(); scene.add(spotGroup);
   const rimGeo = new THREE.TorusGeometry(.05, .009, 8, 28), discGeo = new THREE.CircleGeometry(.04, 24);
   const spotLights = [0, 1, 2, 3].map(() => {
-    const l = new THREE.SpotLight("#ffe9c7", 0, 0, .95, .85, 2);
+    const l = new THREE.SpotLight("#ffeed8", 0, 0, .95, .85, 2);
     l.position.set(0, H - .05, 0); scene.add(l); scene.add(l.target); return l;
   });
 
-  // chandelier
+  // chandelier: an opal dome on a cord. Its light leaves through the opening (a spot inside the dome aims down),
+  // the inside of the dome glows softly and a thin dark rim draws its edge, so in the evening it keeps its shape
+  // instead of turning into a white blot; a faint glow above stands for the light the opal lets through
   const chand = new THREE.Group(); chand.position.set(0, H, -.2); scene.add(chand);
+  const shadeGrad = canvasTex(4, 64, (g, w, h) => { // brightest at the top of the dome, nearest the bulb
+    for (let y = 0; y < h; y++) { const v = Math.round(255 * (.5 + .5 * Math.pow(1 - y / (h - 1), 1.4))); g.fillStyle = `rgb(${v},${v},${v})`; g.fillRect(0, y, w, 1); }
+  });
+  M.shadeIn = new THREE.MeshStandardMaterial({ color: "#f4ede0", roughness: .9, side: THREE.BackSide, emissive: "#ffdcaa", emissiveMap: shadeGrad, emissiveIntensity: 0 });
+  M.chBulb = new THREE.MeshStandardMaterial({ color: "#fff6e0", emissive: "#fff0c8", emissiveIntensity: 1.6 });
   add(new THREE.CylinderGeometry(.004, .004, .62), M.black, [0, -.31, 0], null, chand).castShadow = false;
-  add(new THREE.SphereGeometry(.24, 40, 16, 0, Math.PI * 2, 0, Math.PI / 2), M.shade, [0, -.86, 0], null, chand);
-  add(new THREE.SphereGeometry(.055, 16, 12), M.bulb, [0, -.84, 0], null, chand).castShadow = false;
+  add(new THREE.SphereGeometry(.24, 48, 18, 0, Math.PI * 2, 0, Math.PI / 2), M.shade, [0, -.86, 0], null, chand);
+  flat(add(new THREE.SphereGeometry(.234, 48, 18, 0, Math.PI * 2, 0, Math.PI / 2), M.shadeIn, [0, -.86, 0], null, chand));
+  flat(add(new THREE.TorusGeometry(.238, .0042, 8, 96), M.black, [0, -.86, 0], [Math.PI / 2, 0, 0], chand));
+  flat(add(new THREE.CylinderGeometry(.022, .026, .07, 18), M.black, [0, -.655, 0], null, chand)); // lamp holder
+  flat(add(new THREE.SphereGeometry(.042, 20, 14), M.chBulb, [0, -.74, 0], null, chand));
   add(new THREE.CylinderGeometry(.05, .05, .02, 20), M.black, [0, -.01, 0], null, chand);
-  const chandLight = new THREE.PointLight("#ffe0a8", 0, 0, 2); chandLight.position.set(0, H - .9, -.2); scene.add(chandLight);
+  const chandLight = new THREE.SpotLight("#ffe0a8", 0, 0, 1.2, .65, 2);
+  chandLight.position.set(0, H - .76, -.2); chandLight.target.position.set(0, 0, -.2); scene.add(chandLight, chandLight.target);
+  const chandGlow = new THREE.PointLight("#ffd9a0", 0, 0, 2); chandGlow.position.set(0, H - .6, -.2); scene.add(chandGlow);
 
   // hidden cornice + curtains
   const corn = new THREE.Group(); scene.add(corn);
-  add(new THREE.BoxGeometry(W - .02, .02, .14), M.slot, [0, H + .005, zb + .09], null, corn).castShadow = false;
+  const cornSlot = add(new THREE.BoxGeometry(W - .02, .02, .14), M.slot, [0, H + .005, zb + .09], null, corn); cornSlot.castShadow = false;
   const curtainGeo = new THREE.PlaneGeometry(1.05, H - .06, 60, 1);
   const pos = curtainGeo.attributes.position;
   for (let i = 0; i < pos.count; i++) pos.setZ(i, Math.sin(pos.getX(i) * Math.PI * 9) * .035);
   curtainGeo.computeVertexNormals();
   [-1, 1].forEach(sg => add(curtainGeo, M.curtain, [sg * (wx + .62), (H - .06) / 2 + .03, zb + .1], null, corn));
 
-  // starry sky: 150 fibre-optic points, two sizes
+  // starry sky: 150 fibre-optic points lying in the canvas, so they foreshorten with the ceiling
+  // and never swell into balls near the camera; a few larger ones, uneven brightness
   const starGroup = new THREE.Group(); scene.add(starGroup);
-  const starMats = [[112, .028], [38, .048]].map(([n, size]) => {
-    const p = new Float32Array(n * 3);
-    for (let i = 0; i < n; i++) { p[i * 3] = (rnd2() - .5) * (W - .5); p[i * 3 + 1] = H - .006; p[i * 3 + 2] = (rnd2() - .5) * (D - .5); }
-    const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.BufferAttribute(p, 3));
-    const mat = new THREE.PointsMaterial({ size, map: dotTex, color: "#ffffff", transparent: true, depthWrite: false, sizeAttenuation: true });
-    starGroup.add(new THREE.Points(geo, mat)); return mat;
-  });
+  const starMat = new THREE.MeshBasicMaterial({ color: "#9aa1ad" });
+  const stars = new THREE.InstancedMesh(new THREE.CircleGeometry(1, 12), starMat, 150);
+  stars.frustumCulled = false; starGroup.add(stars);
+  const starData = [];
+  for (let i = 0; i < 150; i++) {
+    const big = i < 34;
+    starData.push([rnd2() - .5, rnd2() - .5, big ? .0105 + rnd2() * .004 : .0058 + rnd2() * .0032]);
+    stars.setColorAt(i, new THREE.Color().setScalar(big ? .75 + rnd2() * .25 : .42 + rnd2() * .45));
+  }
+  function placeStars() {
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI / 2, 0, 0)), v = new THREE.Vector3(), sc = new THREE.Vector3();
+    starData.forEach(([u, w, r], i) => { v.set(u * (W - .5), H - .004, w * (D - .5)); sc.set(r, r, r); stars.setMatrixAt(i, m4.compose(v, q, sc)); });
+    stars.instanceMatrix.needsUpdate = true;
+  }
+  placeStars();
 
   // "before": a bare bulb on a wire
   const bare = new THREE.Group(); bare.position.set(0, H, -.2); scene.add(bare);
@@ -2285,10 +2654,63 @@ function start() {
   const sun = new THREE.DirectionalLight("#fff3dd", 3.2);
   sun.position.set(1.8, 5.2, -7.5); sun.target.position.set(-.4, 0, .8); scene.add(sun); scene.add(sun.target);
   sun.castShadow = true; sun.shadow.mapSize.set(mobile ? 1024 : 2048, mobile ? 1024 : 2048);
-  Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4, near: 1, far: 20 });
+  Object.assign(sun.shadow.camera, { left: -5, right: 5, top: 5, bottom: -5, near: 1, far: 22 });
   sun.shadow.bias = -.0004; sun.shadow.normalBias = .02;
   const skyLight = new THREE.RectAreaLight("#dbe8ff", 0, WIN.w, WIN.h);
   skyLight.position.set(0, WIN.y, zb + .01); skyLight.lookAt(0, WIN.y - .4, 1); scene.add(skyLight);
+
+  /* ---------- room size ---------- */
+  // furniture stands against the back wall; pieces near a side wall follow that wall
+  const anchors = [];
+  const anchor = (g, edge) => g.children.forEach(o => anchors.push([o, o.position.x, o.position.z, Math.abs(o.position.x) > edge ? Math.sign(o.position.x) : 0]));
+  anchor(live, Infinity); anchor(bedRoom, Infinity); anchor(kidsRoom, 1); anchor(bathRoom, 1); anchor(winGroup, Infinity); anchor(corn, Infinity);
+
+  // Gloss and satin reflect the room's shell, the window and the lights (layer 1), not the furniture or curtains:
+  // a second sofa or fridge on the ceiling read as a glitch rather than a reflection
+  function markReflected() {
+    const skip = new Set();
+    [live, plant, bedRoom, kidsRoom, kitchenRoom, bathRoom, corn].forEach(g => g.traverse(o => skip.add(o)));
+    scene.traverse(o => { if (skip.has(o)) o.layers.disable(1); else o.layers.enable(1); });
+  }
+  [mirror, sheen].forEach(r => { if (r.camera) r.camera.layers.set(1); });
+  markReflected();
+  anchors.push([plant, plant.position.x, plant.position.z, -1]);
+  lampLights.forEach(l => anchors.push([l, l.position.x, l.position.z, 0]));
+  // a room of the chosen area in the usual 1.13 : 1 proportion; very small and very large areas are
+  // limited so the furniture still fits and the whole ceiling stays in view
+  const roomSize = a => {
+    const w = THREE.MathUtils.clamp(Math.sqrt(a * 1.13), 3.6, 7), d = THREE.MathUtils.clamp(a / w, 3.2, 6);
+    return [+w.toFixed(2), +d.toFixed(2)];
+  };
+  function fitRoom(w, d) {
+    W = w; D = d; zb = -D / 2;
+    buildWalls(); buildSkirt(); buildKitchen(); buildAO(); buildFloat(); buildInsert(); placeWashes();
+    floor.scale.set(W / W0, D / D0, 1); shadowLip.scale.set(W / W0, D / D0, 1);
+    woodTex.repeat.set(W / 1.4, D / 1.4); floorTileTex.repeat.set(W / 1.2, D / 1.2);
+    anchors.forEach(([o, x, z, side]) => { o.position.x = x + side * (W - W0) / 2; o.position.z = z + (D0 - D) / 2; });
+    cornSlot.scale.x = (W - .02) / (W0 - .02);
+    placeStars();
+    bounce.width = W - .4; bounce.height = D - .4;
+    skyLight.position.z = zb + .01; skyLight.lookAt(0, WIN.y - .4, zb + 3.3);
+    lastSpotKey = ""; lastKind = "";
+    // the camera keeps its place by the front wall and its aim at the far wall
+    // and a lower aim in small rooms, so the view tilts up by the same ~16° and the furniture stays in frame
+    const hp = D / 2 - .2, ht = zb + 1.1, hy = 2.1 - THREE.MathUtils.clamp((D0 - D) * .25, 0, .4);
+    camera.position.z += hp - HOME_POS.z; controls.target.z += ht - HOME_TARGET.z; controls.target.y += hy - HOME_TARGET.y;
+    HOME_POS.z = hp; HOME_TARGET.z = ht; HOME_TARGET.y = hy;
+    camera.lookAt(controls.target);
+    setTurnLimits();
+    markReflected(); // rebuilt walls, skirting and contour join the reflections
+  }
+  // How far the room can be turned: the camera stays above knee height, well below the ceiling
+  // and inside the side walls, whatever the room size (in a big room the old fixed angles put it into the ceiling)
+  function setTurnLimits() {
+    const dist = HOME_POS.distanceTo(HOME_TARGET), cy = y => THREE.MathUtils.clamp((y - HOME_TARGET.y) / dist, -1, 1);
+    controls.minPolarAngle = Math.max(1.45, Math.acos(cy(H - .6)));
+    controls.maxPolarAngle = Math.min(2.05, Math.acos(cy(.55)));
+    const side = Math.min(.55, Math.asin(THREE.MathUtils.clamp((W / 2 - .45) / dist, 0, 1)));
+    controls.minAzimuthAngle = -side; controls.maxAzimuthAngle = side;
+  }
 
   /* ---------- post ---------- */
   const rt = new THREE.WebGLRenderTarget(640, 380, { type: THREE.HalfFloatType, samples: 4 });
@@ -2305,31 +2727,52 @@ function start() {
   controls.minAzimuthAngle = -.55; controls.maxAzimuthAngle = .55;
   controls.minPolarAngle = 1.45; controls.maxPolarAngle = 2.05;
   controls.rotateSpeed = .55;
-  canvas.style.touchAction = "pan-y";
+  setTurnLimits();
+  canvas.style.touchAction = "pan-y pinch-zoom"; // OrbitControls sets "none": a vertical swipe must still scroll the page
 
   /* ---------- state -> scene ---------- */
   const CEIL_COL = { w: "#f4f4f2", i: "#efe6d1", g: "#3a3d44" };
-  let lastSpots = -1, lastLines = -1;
+  let lastSpotKey = "";
 
-  function layoutSpots(n) {
+  // Spots in an even grid. With light lines they stand in the strips between the lines, and with a chandelier
+  // the middle of the ceiling stays free: a few row layouts are tried and the first without a clash is used
+  function layoutSpots(n, L, withChand) {
     spotGroup.clear();
     if (!n) return [];
     const uw = W - 1.1, ud = D - 1.1;
-    const cols = Math.max(1, Math.round(Math.sqrt(n * uw / ud)));
-    const rows = Math.ceil(n / cols), pts = [];
-    for (let r = 0; r < rows; r++) {
-      const inRow = Math.min(cols, n - r * cols);
-      for (let c = 0; c < inRow; c++) {
-        const x = -uw / 2 + (c + .5) * uw / inRow;
-        const z = rows === 1 ? -.1 : -ud / 2 + (r + .5) * ud / rows;
-        const rim = new THREE.Mesh(rimGeo, M.rim); rim.position.set(x, H - .006, z); rim.rotation.x = Math.PI / 2; spotGroup.add(rim);
-        const disc = new THREE.Mesh(discGeo, M.spot); disc.position.set(x, H - .008, z); disc.rotation.x = Math.PI / 2; spotGroup.add(disc);
-        pts.push([x, z]);
+    const strips = L.d.length ? L.d.concat([0]).map((_, i) => -W / 2 + (i + .5) * W / (L.d.length + 1)) : null;
+    const cols = strips ? strips.length : Math.max(1, Math.round(Math.sqrt(n * uw / ud)));
+    const clash = ([x, z]) => (withChand && Math.hypot(x, z + .2) < .45)
+      || L.d.some(l => Math.abs(x - l.x) < .2 && Math.abs(z) < l.len / 2 + .12)
+      || L.w.some(l => Math.abs(z - l.z) < .2 && Math.abs(x) < l.len / 2 + .12);
+    const rowX = k => Array.from({ length: k }, (_, c) => {
+      if (!strips) return -uw / 2 + (c + .5) * uw / k;
+      const v = (c + .5) * cols / k - .5; return strips[c < k / 2 ? Math.floor(v) : Math.ceil(v)];
+    });
+    const r0 = Math.ceil(n / cols);
+    let first = null, pts = null;
+    for (let rows = r0; rows <= r0 + 3 && !pts; rows++) {
+      let counts;
+      if (rows === r0) counts = Array.from({ length: rows }, (_, r) => Math.min(cols, n - r * cols));
+      else { // the same number per row where possible, the extra ones in the outer rows
+        const base = Math.floor(n / rows); counts = Array(rows).fill(base);
+        for (let i = 0, rem = n - base * rows; rem > 0; i++, rem--) counts[i % 2 ? rows - 1 - (i >> 1) : i >> 1]++;
       }
+      if (counts.some(c => c > cols)) continue;
+      const zs = rows === 1 ? [-.1] : Array.from({ length: rows }, (_, r) => -ud / 2 + (r + .5) * ud / rows);
+      const p = []; counts.forEach((k, r) => rowX(k).forEach(x => p.push([x, zs[r]])));
+      if (!first) first = p;
+      if (!p.some(clash)) pts = p;
     }
+    // small room, chandelier and lines all at once: move a spot that still sits under the chandelier half a metre away
+    pts = pts || first.map(([x, z]) => withChand && Math.hypot(x, z + .2) < .45 ? [x, -.2 + (z + .2 >= 0 ? .5 : -.5)] : [x, z]);
+    pts.forEach(([x, z]) => {
+      const rim = new THREE.Mesh(rimGeo, M.rim); rim.position.set(x, H - .006, z); rim.rotation.x = Math.PI / 2; spotGroup.add(rim);
+      const disc = new THREE.Mesh(discGeo, M.spot); disc.position.set(x, H - .008, z); disc.rotation.x = Math.PI / 2; spotGroup.add(disc);
+    });
     return pts;
   }
-  let spotPts = [];
+  let spotPts = [], lineL = { d: [], w: [] };
 
   /* ---------- smooth changes: lights and colours fade instead of switching ---------- */
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -2351,17 +2794,20 @@ function start() {
 
   // gloss is a touch darker than the same matte colour: the mirror adds the room on top
   const CEIL_GLOSS = { w: "#e4e4e2", i: "#e3d9c3", g: "#33363c" };
+  const CEIL_SAT = { w: "#ededeb", i: "#eae1cc", g: "#373a41" };
   let lastKind = "";
 
   function apply() {
     const night = S.night, before = !!S.before, now = !before;
     // room type: furniture, and in the bathroom tiles instead of paint and no window
+    const [rw, rd] = roomSize(S.area);
+    if (rw !== W || rd !== D) fitRoom(rw, rd);
     const kind = KINDS[S.kind] ? S.kind : "live";
     if (kind !== lastKind) {
       lastKind = kind;
       live.visible = kind === "live";
       Object.keys(KINDS).forEach(k => KINDS[k].visible = k === kind);
-      plant.visible = kind === "live" || kind === "bed";
+      plant.visible = (kind === "live" && W >= 4) || (kind === "bed" && W >= 4.8); // only where it clears the sofa or the bedside table
       const isBath = kind === "bath";
       winGroup.visible = !isBath; winCover.visible = isBath; skirt.visible = !isBath;
       walls.forEach(m => m.material = isBath ? M.tile : M.wall);
@@ -2371,56 +2817,83 @@ function start() {
 
     // ceiling surface
     ceiling.material = before ? M.old : M.ceiling;
-    toCol(M.ceiling.color, (gl ? CEIL_GLOSS : CEIL_COL)[S.col]);
+    const sat = S.tex === "sat";
+    toCol(M.ceiling.color, (gl ? CEIL_GLOSS : sat ? CEIL_SAT : CEIL_COL)[S.col]);
     to(M.ceiling, "roughness", S.tex === "mat" ? .95 : S.tex === "sat" ? .32 : .12);
     to(M.ceiling, "envMapIntensity", (S.tex === "mat" ? .12 : S.tex === "sat" ? .75 : .8) * (night ? .08 : 1));
     mirror.visible = gl && now;
-    to(mirror.material.uniforms.opacity, "value", S.col === "g" ? .62 : .5);
+    to(mirror.material.uniforms.opacity, "value", S.col === "g" ? .66 : .58);
+    sheen.visible = sat && now;
+    // satin: the soft glow of the window by day; at night the dark window would read as a stain, so only a hint stays
+    to(sheen.material.uniforms.opacity, "value", (S.col === "g" ? .48 : .4) * (night ? .35 : 1));
     const inset = S.float && now ? GAP : 0;
-    ceiling.scale.set((W - 2 * inset) / W, (D - 2 * inset) / D, 1);
-    mirror.scale.copy(ceiling.scale);
+    ceiling.scale.set((W - 2 * inset) / W0, (D - 2 * inset) / D0, 1);
+    mirror.scale.copy(ceiling.scale); sheen.scale.copy(ceiling.scale);
+    aoTop.visible = !(S.float && now);
     floatGroup.visible = S.float && now;
+    insert.visible = now && !S.float;
+    toCol(M.insert.color, CEIL_COL[S.col]);
+
+    // lines first: the spots keep clear of them
+    lineL = lineLayout(S.lines, S.chand);
+    const k = lineL.d.length + lineL.w.length;
 
     // spots
     spotGroup.visible = now;
-    if (S.spots !== lastSpots) { spotPts = layoutSpots(S.spots); lastSpots = S.spots; }
+    const spotKey = [S.spots, W, D, S.chand, JSON.stringify(lineL)].join("|");
+    if (spotKey !== lastSpotKey) { spotPts = layoutSpots(S.spots, lineL, S.chand); lastSpotKey = spotKey; }
     const quads = [[], [], [], []];
     spotPts.forEach(([x, z]) => quads[(x < 0 ? 0 : 1) + (z < 0 ? 0 : 2)].push([x, z]));
     spotLights.forEach((l, i) => {
       const q = quads[i];
       if (q.length) {
-        const cx = q.reduce((a, p) => a + p[0], 0) / q.length, cz = q.reduce((a, p) => a + p[1], 0) / q.length;
+        // one light stands for a group of spots; kept a metre from the walls, or it paints a hot oval on the wall
+        const cl = (v, half) => THREE.MathUtils.clamp(v, -Math.max(0, half - 1.15), Math.max(0, half - 1.15));
+        const cx = cl(q.reduce((a, p) => a + p[0], 0) / q.length, W / 2), cz = cl(q.reduce((a, p) => a + p[1], 0) / q.length, D / 2);
         l.position.set(cx, H - .05, cz); l.target.position.set(cx, 0, cz); l.target.updateMatrixWorld();
       }
-      to(l, "intensity", q.length && now ? q.length * (night ? 2.2 : .8) : 0);
+      to(l, "intensity", q.length && now ? Math.pow(q.length, .85) * (night ? 3 : .8) : 0);
     });
     to(M.spot, "emissiveIntensity", night ? 4 : 2);
 
-    // lines
-    const k = S.lines ? Math.min(3, Math.ceil(S.lines / 4)) : 0;
+    // lines: each mesh is a 1 m bar stretched to its length; the lines across the room are turned 90°
+    const segs = lineL.d.map(l => [l.x, 0, l.len, 0]).concat(lineL.w.map(l => [0, l.z, l.len, 1]));
     lineMeshes.forEach((m, i) => {
-      const on = i < k && now; m.visible = on;
-      const x = -W / 2 + (i + 1) * W / (k + 1);
-      m.position.x = x; lineLights[i].position.x = x;
-      to(lineLights[i], "intensity", on ? (night ? 6 : 2) : 0);
+      const sg = segs[i]; m.visible = !!sg && now; if (!sg) return;
+      m.position.set(sg[0], H - .004, sg[1]); m.rotation.y = sg[3] ? Math.PI / 2 : 0; m.scale.z = sg[2];
     });
-    to(M.line, "emissiveIntensity", night ? 5 : 2.5);
+    // the same light output as one 4 cm strip per line, spread over the area the lines cover
+    [lineL.d, lineL.w].forEach((grp, gi) => {
+      const l = lineLights[gi], on = grp.length && now;
+      if (grp.length) {
+        const pos = grp.map(o => gi ? o.z : o.x), span = Math.max(...pos) - Math.min(...pos) + .04;
+        l.width = span; l.height = grp[0].len;
+        l.position.set(gi ? 0 : (Math.max(...pos) + Math.min(...pos)) / 2, H - .012, gi ? (Math.max(...pos) + Math.min(...pos)) / 2 : 0);
+      }
+      to(l, "intensity", on ? (night ? 6 : 2) * grp.length * .04 / l.width : 0);
+    });
+    to(M.line, "emissiveIntensity", night ? 4 : 2.5);
 
-    // floating contour: the glow along the walls should read by day too
+    // floating contour: the glow along the walls should read by day too, without a hard bright line
     washes.forEach(l => to(l, "intensity", S.float && now ? (night ? 2.5 : 1.3) : 0));
-    to(M.led, "emissiveIntensity", night ? 4 : 2.8);
+    to(M.led, "emissiveIntensity", night ? 2 : 1.3);
+    to(M.glow, "opacity", S.float && now ? (night ? .42 : .2) : 0);
 
-    // chandelier
-    chand.visible = S.chand && now;
-    to(chandLight, "intensity", S.chand && now ? (night ? 3 : .8) : 0);
-    to(M.shade, "emissiveIntensity", S.chand && now && night ? .35 : 0);
-    to(M.bulb, "emissiveIntensity", night ? 5 : 2.5);
+    // chandelier: light down into the room, a softly lit dome, a faint glow on the ceiling around it
+    const ch = S.chand && now;
+    chand.visible = ch;
+    to(chandLight, "intensity", ch ? (night ? 3.4 : .9) : 0);
+    to(chandGlow, "intensity", ch ? (night ? .12 : .03) : 0);
+    to(M.shade, "emissiveIntensity", ch && night ? .06 : 0);
+    to(M.shadeIn, "emissiveIntensity", ch ? (night ? 1.1 : .3) : 0);
+    to(M.chBulb, "emissiveIntensity", night ? 2.2 : 1.6);
+    to(M.bulb, "emissiveIntensity", night ? 3.2 : 2.5);
 
     corn.visible = S.cornice > 0 && now;
 
-    // starry sky: grey dots by day, glowing at night
+    // starry sky: small grey dots (the fibre ends) by day, points of light at night; only the brightest touch the bloom
     starGroup.visible = S.stars && now;
-    starMats.forEach(m => { toCol(m.color, night ? "#ffffff" : "#aeb5c2"); to(m, "opacity", night ? 1 : .85); });
+    pend.push({ c: starMat.color, a: starMat.color.clone(), b: night ? new THREE.Color(1.75, 1.7, 1.62) : new THREE.Color("#9aa1ad") });
 
     // "before": the old ceiling and a bare bulb, nothing new installed
     bare.visible = before;
@@ -2430,37 +2903,46 @@ function start() {
     lampLights.forEach(l => to(l, "intensity", kind === "bed" && night ? .9 : 0));
     to(M.lampShade, "emissiveIntensity", kind === "bed" && night ? .9 : 0);
 
-    // day / night: softer daylight, so matte, satin and gloss look different
-    to(hemi, "intensity", night ? .04 : bath ? .6 : .85);
-    toCol(hemi.color, night ? "#7d8fb8" : "#eef2f8");
-    toCol(hemi.groundColor, night ? "#2a2622" : "#e6dccd");
-    const lightsOn = before ? 4 : S.spots * 2 + (S.float ? 6 : 0) + k * 4 + (S.chand ? 5 : 0);
-    to(bounce, "intensity", night ? Math.min(.45, lightsOn * .012) : .35);
+    // day / night: softer daylight, so matte, satin and gloss look different.
+    // Evening: the fixtures light the room, a soft warm fill keeps walls, furniture and floor readable,
+    // and the exposure eases off when many fixtures are on, so a bright living room is not washed out
+    const lightsOn = before ? 4 : S.spots * 2 + (S.float ? 6 : 0) + k * 4 + (S.chand ? 5 : 0), fill = Math.min(1, lightsOn / 20);
+    to(hemi, "intensity", night ? .27 : bath ? .6 : .85);
+    toCol(hemi.color, night ? "#ffe6c9" : "#eef2f8");
+    toCol(hemi.groundColor, night ? "#5a4d40" : "#e6dccd");
+    to(bounce, "intensity", night ? .22 + .35 * fill : .35);
     to(sun, "intensity", night ? 0 : 2.6);
     to(skyLight, "intensity", night || bath ? 0 : 2.6);
     M.glass.map = night ? skyNight : skyDay;
-    envMats.forEach(([m, v]) => to(m, "envMapIntensity", v * (night ? .1 : 1)));
-    to(renderer, "toneMappingExposure", night ? .82 : .95);
-    to(bloom, "strength", night ? .5 : .16);
-    to(bloom, "threshold", night ? .85 : .98);
+    envMats.forEach(([m, v]) => to(m, "envMapIntensity", v * (night ? .2 : 1)));
+    to(renderer, "toneMappingExposure", night ? Math.max(.76, .96 - lightsOn * .0055) : 1.04);
+    // a tight, faint halo: lights glow a little, they do not smear over the ceiling
+    to(bloom, "strength", night ? .3 : .16);
+    to(bloom, "radius", night ? .3 : .4);
+    to(bloom, "threshold", night ? .9 : .98);
     commit();
   }
 
   /* ---------- render loop (on demand) ---------- */
-  let pending = false, shown = false;
+  let pending = false, shown = false, onScreen = true, missed = false, warm = false;
   function requestRender() {
+    if (!onScreen || !warm) { missed = true; return; } // nothing is drawn while the room is scrolled away or its shaders still compile
     if (pending || !alive) return; pending = true;
     requestAnimationFrame(() => {
       pending = false; if (!alive) return;
       controls.update(); composer.render();
       if (!shown) { // first real frame: fade the 3D in over the drawing, then drop the drawing
-        shown = true; canvas.classList.add("ready");
+        shown = true; canvas.classList.add("ready"); done3d();
         setTimeout(() => { if (alive) view.classList.add("is3d"); }, 520);
       }
     });
   }
   let alive = true;
   controls.addEventListener("change", requestRender);
+  new IntersectionObserver(es => {
+    onScreen = es[0].isIntersecting;
+    if (onScreen && missed) { missed = false; requestRender(); }
+  }).observe(view);
 
   // the canvas fills the view box: a short sticky strip on phones, 640:380 on desktop
   function resize() {
@@ -2480,6 +2962,15 @@ function start() {
   view.insertBefore(canvas, view.firstChild);
   resize();
   window.__ceil.onChange = apply;
+  // what the 3D shows right now (read-only; the site's automated checks compare it with the calculator)
+  window.__ceil.scene3d = () => ({
+    room: [W, D], kind: lastKind, before: bare.visible, spots: spotPts.length, lines: lineMeshes.filter(m => m.visible).length,
+    lineMetres: +lineMeshes.filter(m => m.visible).reduce((a, m) => a + m.scale.z, 0).toFixed(2), spotPts: spotPts.map(p => p.map(v => +v.toFixed(2))),
+    cam: camera.position.toArray().map(v => +v.toFixed(2)), limits: [controls.minPolarAngle, controls.maxPolarAngle, controls.maxAzimuthAngle].map(v => +v.toFixed(3)),
+    float: floatGroup.visible, chand: chand.visible, cornice: corn.visible, stars: starGroup.visible,
+    finish: mirror.visible ? "gl" : sheen.visible ? "sat" : "mat", reflectMask: mirror.camera ? mirror.camera.layers.mask : null, ceiling: "#" + M.ceiling.color.getHexString(), night: hemi.intensity < .3,
+    angle: (q => [+q.theta.toFixed(3), +q.phi.toFixed(3)])(new THREE.Spherical().setFromVector3(camera.position.clone().sub(controls.target)))
+  });
   apply();
 
   const hint = document.getElementById("hint3d");
@@ -2489,11 +2980,27 @@ function start() {
     canvas.setAttribute("aria-label", tr("canvasAria"));
   };
   setTexts(); window.__ceil.onLang = setTexts;
-  hint.hidden = false; nav.hidden = false;
   let hintGone = false;
   const hideHint = () => { if (hintGone) return; hintGone = true; hint.classList.add("gone"); setTimeout(() => hint.hidden = true, 500); };
-  canvas.addEventListener("pointerdown", hideHint, { once: true });
-  setTimeout(hideHint, 7000);
+  let touched = false; // the visitor has turned the room themselves
+  canvas.addEventListener("pointerdown", () => { touched = true; hideHint(); }, { once: true });
+
+  // Shaders compile in the background where the browser allows it (KHR_parallel_shader_compile):
+  // a first visit with a cold shader cache froze the page for seconds. The drawing stays until the room is ready.
+  // The room is drawn into the composer's buffer, not the screen: compile for that target, or three.js builds other shader variants.
+  let warmUp;
+  try {
+    const rt0 = renderer.getRenderTarget(); renderer.setRenderTarget(composer.readBuffer);
+    // without parallel compiling (some browsers) compileAsync only adds a console warning: compile directly then
+    const par = renderer.extensions && renderer.extensions.has && renderer.extensions.has("KHR_parallel_shader_compile");
+    try { warmUp = par && renderer.compileAsync ? renderer.compileAsync(scene, camera) : (renderer.compile(scene, camera), Promise.resolve()); } finally { renderer.setRenderTarget(rt0); }
+  } catch (e) { warmUp = Promise.resolve(); }
+  Promise.race([warmUp.catch(() => {}), new Promise(r => setTimeout(r, 8000))]).then(() => {
+    if (!alive || warm) return;
+    warm = true; missed = false; requestRender();
+    hint.hidden = false; nav.hidden = false; setTimeout(hideHint, 8000);
+    opening();
+  });
 
   // Buttons do what dragging does (WCAG 2.2: dragging needs a single-pointer alternative)
   const sph = new THREE.Spherical(), off = new THREE.Vector3();
@@ -2514,7 +3021,6 @@ function start() {
   }
   const STEP = { left: [.22, 0], right: [-.22, 0], up: [0, .12], down: [0, -.12] };
   // back to the first view: camera and look-at point glide home together
-  const HOME_POS = camera.position.clone(), HOME_TARGET = new THREE.Vector3(0, 2.1, -1.2);
   function goHome() {
     const p0 = camera.position.clone(), t0v = controls.target.clone(), t0 = performance.now(), dur = still ? 0 : 420;
     (function step(now) {
@@ -2526,9 +3032,21 @@ function start() {
   }
   nav.addEventListener("click", e => {
     const b = e.target.closest("button[data-rot]"); if (!b) return;
-    hideHint();
+    touched = true; hideHint();
     if (b.dataset.rot === "reset") goHome(); else nudge(...STEP[b.dataset.rot]);
   });
+
+  // On a phone a vertical swipe belongs to the page: before the browser takes it over for scrolling, the first
+  // millimetres reached the room and tilted it. A finger now turns the room sideways only; the arrow buttons tilt it.
+  const fingers = new Set();
+  let openingRun = false;
+  canvas.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "touch" || openingRun) return;
+    if (!fingers.size) { off.copy(camera.position).sub(controls.target); sph.setFromVector3(off); controls.minPolarAngle = controls.maxPolarAngle = sph.phi; }
+    fingers.add(e.pointerId);
+  });
+  const lift = e => { if (fingers.delete(e.pointerId) && !fingers.size) setTurnLimits(); };
+  canvas.addEventListener("pointerup", lift); canvas.addEventListener("pointercancel", lift);
 
   // If the GPU drops the context (weak phones, background tabs), fall back to the drawing
   canvas.addEventListener("webglcontextlost", e => {
@@ -2536,17 +3054,33 @@ function start() {
     window.__ceil.onChange = null;
     view.classList.remove("is3d"); canvas.remove();
     nav.hidden = true; hint.hidden = true;
+    window.__ceil.fail3d(false);
   });
 
   // one opening move: the camera tilts up from the wall to the ceiling
-  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const from = 1.35, to = 2.1, t0 = performance.now(), dur = 2400;
-    controls.target.y = from;
+  function opening() {
+    if (still) return;
+    const from = 1.35, t0 = performance.now(), dur = 2400;
+    controls.target.y = from; openingRun = true;
     (function tilt(now) {
       const t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
-      controls.target.y = from + (to - from) * e;
+      controls.target.y = from + (HOME_TARGET.y - from) * e;
       requestRender();
-      if (t < 1) requestAnimationFrame(tilt);
+      if (t < 1) requestAnimationFrame(tilt); else { openingRun = false; if (!touched) setTimeout(peek, 250); }
+    })(t0);
+  }
+  // a gentle look to the left and back, once; stops the moment the visitor takes over
+  function peek() {
+    if (touched || !onScreen) return;
+    off.copy(camera.position).sub(controls.target); sph.setFromVector3(off);
+    const th0 = sph.theta, t0 = performance.now(), dur = 2400;
+    (function step(now) {
+      if (touched) return;
+      const t = Math.min(1, (now - t0) / dur), e = t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      sph.theta = th0 + Math.sin(e * Math.PI * 2) * .17;
+      off.setFromSpherical(sph); camera.position.copy(controls.target).add(off); camera.lookAt(controls.target);
+      requestRender();
+      if (t < 1) requestAnimationFrame(step);
     })(t0);
   }
 }
