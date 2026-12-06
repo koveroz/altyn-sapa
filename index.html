@@ -1,10 +1,12 @@
 <!doctype html>
+<!-- Дизайн и код сайта: Koveroz, https://koveroz.github.io/ , https://github.com/koveroz (2026) -->
 <html lang="ru">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <!-- Remove "noindex" when the site moves to its own domain -->
 <meta name="robots" content="noindex, nofollow">
+<meta name="author" content="Koveroz">
 <title>Натяжные потолки в Шымкенте — Алтын Сапа</title>
 <meta name="description" content="Центр натяжных потолков «Алтын Сапа» в Шымкенте: свой цех и склад, 6 бригад, гарантия 10 лет, рассрочка Kaspi 0-0-24. Посчитайте потолок онлайн и отправьте расчёт в WhatsApp.">
 <meta name="theme-color" content="#f3f0ea">
@@ -170,6 +172,11 @@ button { touch-action: manipulation; }
   .brand .mark img { width: 40px; }
 }
 @media (max-width: 400px) { .brand span { display: none; } }
+/* Menu button: phones and tablets, where the section links do not fit the header */
+.menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: var(--edge); color: var(--ink); place-items: center; cursor: pointer; flex: none; transition: box-shadow .2s; }
+.menu-btn:hover { box-shadow: 0 0 0 1px var(--ink); }
+.menu-btn svg { width: 20px; height: 20px; }
+@media (max-width: 999px) { .menu-btn { display: grid; } }
 /* Narrow phones (320–379 px): a tighter header, so logo, language and WhatsApp stay on one line inside the page */
 @media (max-width: 379px) {
   .top .wrap { gap: 10px; }
@@ -179,7 +186,10 @@ button { touch-action: manipulation; }
   .brand .mark img { width: 36px; }
   .brand b { font-size: 16px; }
   .lang button { min-width: 40px; padding: 0 8px; }
+  .menu-btn { width: 42px; height: 42px; }
 }
+/* up to 419 px the header holds logo, language and menu; WhatsApp is in the menu and in the price bar at the bottom */
+@media (max-width: 419px) { #topWa { display: none; } }
 /* the narrowest phones: the switch shows only the other language (one tap changes it) */
 @media (max-width: 339px) { .lang button[aria-pressed="true"] { display: none; } }
 
@@ -389,15 +399,23 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .sticky .btn { padding: 12px 16px; font-size: 14px; flex: none; }
 @media (max-width: 379px) { .sticky { gap: 10px; } .sticky .s b { font-size: 17px; } .sticky .btn { padding: 11px 12px; font-size: 13px; } }
 @media (min-width: 900px) { .sticky { display: none; } }
+/* the bar steps aside where it would only repeat or cover: next to the price card, at the request form, while typing */
+.sticky { transition: transform .25s ease, visibility 0s; }
+.sticky.away { transform: translateY(calc(100% + 8px)); visibility: hidden; transition: transform .2s ease, visibility 0s linear .2s; }
 
 /* Sections */
 .section { padding-block: 72px; }
-@media (max-width: 599px) { .section { padding-block: 56px; } }
+@media (max-width: 599px) { .section { padding-block: 44px; } }
 .section + .section { border-top: 1px solid var(--line); }
 .sec-head { display: grid; gap: 14px; grid-template-columns: 1fr; margin-bottom: 32px; }
 @media (min-width: 900px) { .sec-head { grid-template-columns: 1fr 1fr; align-items: end; } }
 .sec-head h2 { font-weight: 150; font-size: clamp(28px, 3vw, 42px); line-height: 1.06; letter-spacing: -.025em; margin: 0; text-wrap: balance; }
 .sec-head p { margin: 0; color: var(--muted); font-size: 16px; max-width: 54ch; }
+/* phones: less air between blocks, the content comes sooner */
+@media (max-width: 599px) {
+  .hero { padding-bottom: 44px; }
+  .sec-head { margin-bottom: 22px; gap: 10px; }
+}
 
 /* Works */
 .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
@@ -409,6 +427,19 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .works { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (min-width: 1080px) { .works { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+/* Phones: the works are a row you swipe sideways (the next photo peeks in), filters too: no long two-column sheet */
+@media (max-width: 699px) {
+  .filters, .works {
+    margin-left: calc(-1 * max(18px, env(safe-area-inset-left, 0px))); margin-right: calc(-1 * max(18px, env(safe-area-inset-right, 0px)));
+    padding-left: max(18px, env(safe-area-inset-left, 0px)); padding-right: max(18px, env(safe-area-inset-right, 0px));
+    overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .filters::-webkit-scrollbar, .works::-webkit-scrollbar { display: none; }
+  .filters { flex-wrap: nowrap; padding-block: 2px; }
+  .filters button { flex: none; }
+  .works { display: flex; gap: 12px; scroll-snap-type: x mandatory; scroll-padding-inline: max(18px, env(safe-area-inset-left, 0px)); padding-bottom: 4px; }
+  .works > li { flex: 0 0 min(74%, 300px); scroll-snap-align: start; }
+  .work .cap { padding-right: 4px; }
+}
 .work { display: grid; gap: 9px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; }
 .work .ph { display: block; border-radius: var(--radius-m); overflow: hidden; background: #e8e3da; aspect-ratio: 3 / 4; }
 .work img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
@@ -488,9 +519,10 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .qa summary { list-style: none; cursor: pointer; padding: 18px 40px 18px 0; position: relative; font-weight: 500; font-size: 17px; }
 .qa summary::-webkit-details-marker { display: none; }
 .qa summary::after { content: ""; position: absolute; right: 6px; top: 50%; width: 14px; height: 14px; margin-top: -7px;
-  background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 14px no-repeat; transition: transform .2s; }
+  background: linear-gradient(var(--ink), var(--ink)) center / 14px 2px no-repeat, linear-gradient(var(--ink), var(--ink)) center / 2px 14px no-repeat; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
 .qa[open] summary::after { transform: rotate(45deg); }
-.qa p { margin: 0 0 18px; color: var(--muted); max-width: 60ch; }
+.qa.shut summary::after { transform: none; } /* closing: the cross turns back while the answer slides shut */
+.qa p { margin: 0; padding-bottom: 18px; overflow: hidden; color: var(--muted); max-width: 60ch; }
 
 /* Contact */
 .contact { display: grid; gap: 18px; grid-template-columns: 1fr; }
@@ -543,8 +575,11 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 
 .foot { padding-block: 30px 36px; color: var(--muted); font-size: 14px; border-top: 1px solid var(--line); }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-.foot .by { font-size: 13px; }
-.foot .by a { color: var(--muted); }
+.foot .by { font-size: 13px; display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
+.foot .by a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
+.foot .by a:hover { color: var(--ink); }
+.foot .by .gh { margin-left: 8px; }
+.foot .by .gh svg { width: 15px; height: 15px; flex: none; }
 
 /* Wide screens: the header stays with you (sections, phone, WhatsApp, language) */
 @media (min-width: 1000px) {
@@ -553,6 +588,33 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
   html { scroll-padding-top: 88px; }
   .stage { top: 86px; }
 }
+/* Phones: the header slides away while you read down and comes back when you scroll up (script below);
+   over the calculator it stays away, the 3D room holds the top of the screen there */
+@media (max-width: 899px) {
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(243,240,234,.94); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); transition: transform .25s ease, box-shadow .2s; }
+  .top.scrolled { box-shadow: 0 1px 0 var(--line), 0 8px 20px -16px rgba(36,38,43,.3); }
+  .top.tuck { transform: translateY(calc(-100% - 2px)); box-shadow: none; }
+}
+/* Menu sheet (phones and tablets) */
+.menu { border: 0; padding: 0; margin: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: var(--plaster); color: var(--ink); overscroll-behavior: contain; }
+.menu::backdrop { background: rgba(34,36,40,.35); }
+.menu[open] { display: flex; flex-direction: column; }
+.menu-top { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: calc(env(safe-area-inset-top, 0px) + 14px) max(18px, env(safe-area-inset-right, 0px)) 10px max(18px, env(safe-area-inset-left, 0px)); }
+.menu-top b { font-weight: 500; font-size: 18px; letter-spacing: -.01em; }
+.menu-close { width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: var(--edge); color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+.menu-close svg { width: 20px; height: 20px; }
+.menu-nav { display: grid; padding: 8px max(18px, env(safe-area-inset-right, 0px)) 0 max(18px, env(safe-area-inset-left, 0px)); }
+.menu-nav a { display: block; padding: 13px 0; border-bottom: 1px solid var(--line); color: var(--ink); text-decoration: none; font-weight: 150; font-size: clamp(30px, 8.6vw, 40px); line-height: 1.1; letter-spacing: -.025em; }
+.menu-nav a:first-child { border-top: 1px solid var(--line); }
+.menu-nav a:active { color: var(--gold-deep); }
+.menu-foot { margin-top: auto; display: grid; gap: 10px;
+  padding: 24px max(18px, env(safe-area-inset-right, 0px)) calc(env(safe-area-inset-bottom, 0px) + 20px) max(18px, env(safe-area-inset-left, 0px)); }
+.menu-foot .btn { width: 100%; padding-block: 15px; }
+.menu-foot .btn-line { font-variant-numeric: tabular-nums; }
+.menu-foot small { text-align: center; color: var(--muted); font-size: 13px; }
+@media (prefers-reduced-motion: no-preference) { .menu[open] { animation: menuIn .22s ease-out; } }
+@keyframes menuIn { from { opacity: 0; transform: translateY(-10px); } }
 /* Phones: the room sticks only inside the calculator, so section links must not leave a room-sized gap */
 @media (max-width: 899px) {
   main > section[id] { scroll-margin-top: calc(12px - clamp(210px, 38svh, 340px) - 16px); }
@@ -611,6 +673,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>
         <span class="t">WhatsApp</span>
       </a>
+      <button type="button" class="menu-btn" id="menuBtn" aria-label="Меню" data-i18n-aria="menuAria" aria-haspopup="dialog" aria-controls="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
     </div>
   </div>
 </header>
@@ -797,17 +862,17 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
         <button type="button" data-f="details" aria-pressed="false" data-i18n="fDetails">Детали крупно</button>
       </div>
       <ul class="works" id="worksList">
-        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w02-1600.webp"><span class="ph"><img src="img/works/w02-800.webp" srcset="img/works/w02-480.webp 480w, img/works/w02-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Спальня: световая линия, подсветка над шторами и люстра" data-i18n-alt="w02"></span><span class="cap" data-i18n="w02">Спальня: световая линия, подсветка над шторами и люстра</span></button></li>
-        <li data-cat="wet"><button type="button" class="work" data-full="img/works/w03-1600.webp"><span class="ph"><img src="img/works/w03-800.webp" srcset="img/works/w03-480.webp 480w, img/works/w03-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Кухня-столовая: точечные светильники и трековый свет" data-i18n-alt="w03"></span><span class="cap" data-i18n="w03">Кухня-столовая: точечные светильники и трековый свет</span></button></li>
-        <li data-cat="wet"><button type="button" class="work" data-full="img/works/w04-1600.webp"><span class="ph"><img src="img/works/w04-800.webp" srcset="img/works/w04-480.webp 480w, img/works/w04-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Санузел: серое полотно, световой контур по периметру и точечные светильники" data-i18n-alt="w04"></span><span class="cap" data-i18n="w04">Санузел: серое полотно, световой контур по периметру и точечные светильники</span></button></li>
-        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w05-1600.webp"><span class="ph"><img src="img/works/w05-800.webp" srcset="img/works/w05-480.webp 480w, img/works/w05-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световые линии лучами из центра и точечные светильники" data-i18n-alt="w05"></span><span class="cap" data-i18n="w05">Комната: световые линии лучами из центра и точечные светильники</span></button></li>
-        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w06-1600.webp"><span class="ph"><img src="img/works/w06-800.webp" srcset="img/works/w06-480.webp 480w, img/works/w06-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световые линии и точечные светильники" data-i18n-alt="w06"></span><span class="cap" data-i18n="w06">Комната: световые линии и точечные светильники</span></button></li>
-        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w07-1600.webp"><span class="ph"><img src="img/works/w07-800.webp" srcset="img/works/w07-480.webp 480w, img/works/w07-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световая линия и парящий контур" data-i18n-alt="w07"></span><span class="cap" data-i18n="w07">Комната: световая линия и парящий контур</span></button></li>
-        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w08-1600.webp"><span class="ph"><img src="img/works/w08-800.webp" srcset="img/works/w08-480.webp 480w, img/works/w08-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Коридор: световая линия и парящий контур" data-i18n-alt="w08"></span><span class="cap" data-i18n="w08">Коридор: световая линия и парящий контур</span></button></li>
-        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w09-1600.webp"><span class="ph"><img src="img/works/w09-800.webp" srcset="img/works/w09-480.webp 480w, img/works/w09-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Прихожая: световые линии и парящий контур" data-i18n-alt="w09"></span><span class="cap" data-i18n="w09">Прихожая: световые линии и парящий контур</span></button></li>
-        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w10-1600.webp"><span class="ph"><img src="img/works/w10-800.webp" srcset="img/works/w10-480.webp 480w, img/works/w10-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Прихожая: световые линии" data-i18n-alt="w10"></span><span class="cap" data-i18n="w10">Прихожая: световые линии</span></button></li>
-        <li data-cat="details"><button type="button" class="work" data-full="img/works/w11-1600.webp"><span class="ph"><img src="img/works/w11-800.webp" srcset="img/works/w11-480.webp 480w, img/works/w11-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Деталь: парящий контур в углу комнаты" data-i18n-alt="w11"></span><span class="cap" data-i18n="w11">Деталь: парящий контур в углу комнаты</span></button></li>
-        <li data-cat="details"><button type="button" class="work" data-full="img/works/w12-1600.webp"><span class="ph"><img src="img/works/w12-800.webp" srcset="img/works/w12-480.webp 480w, img/works/w12-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 48vw" width="600" height="800" loading="lazy" decoding="async" alt="Деталь: профиль парящего потолка с подсветкой" data-i18n-alt="w12"></span><span class="cap" data-i18n="w12">Деталь: профиль парящего потолка с подсветкой</span></button></li>
+        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w02-1600.webp"><span class="ph"><img src="img/works/w02-800.webp" srcset="img/works/w02-480.webp 480w, img/works/w02-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Спальня: световая линия, подсветка над шторами и люстра" data-i18n-alt="w02"></span><span class="cap" data-i18n="w02">Спальня: световая линия, подсветка над шторами и люстра</span></button></li>
+        <li data-cat="wet"><button type="button" class="work" data-full="img/works/w03-1600.webp"><span class="ph"><img src="img/works/w03-800.webp" srcset="img/works/w03-480.webp 480w, img/works/w03-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Кухня-столовая: точечные светильники и трековый свет" data-i18n-alt="w03"></span><span class="cap" data-i18n="w03">Кухня-столовая: точечные светильники и трековый свет</span></button></li>
+        <li data-cat="wet"><button type="button" class="work" data-full="img/works/w04-1600.webp"><span class="ph"><img src="img/works/w04-800.webp" srcset="img/works/w04-480.webp 480w, img/works/w04-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Санузел: серое полотно, световой контур по периметру и точечные светильники" data-i18n-alt="w04"></span><span class="cap" data-i18n="w04">Санузел: серое полотно, световой контур по периметру и точечные светильники</span></button></li>
+        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w05-1600.webp"><span class="ph"><img src="img/works/w05-800.webp" srcset="img/works/w05-480.webp 480w, img/works/w05-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световые линии лучами из центра и точечные светильники" data-i18n-alt="w05"></span><span class="cap" data-i18n="w05">Комната: световые линии лучами из центра и точечные светильники</span></button></li>
+        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w06-1600.webp"><span class="ph"><img src="img/works/w06-800.webp" srcset="img/works/w06-480.webp 480w, img/works/w06-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световые линии и точечные светильники" data-i18n-alt="w06"></span><span class="cap" data-i18n="w06">Комната: световые линии и точечные светильники</span></button></li>
+        <li data-cat="rooms"><button type="button" class="work" data-full="img/works/w07-1600.webp"><span class="ph"><img src="img/works/w07-800.webp" srcset="img/works/w07-480.webp 480w, img/works/w07-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Комната: световая линия и парящий контур" data-i18n-alt="w07"></span><span class="cap" data-i18n="w07">Комната: световая линия и парящий контур</span></button></li>
+        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w08-1600.webp"><span class="ph"><img src="img/works/w08-800.webp" srcset="img/works/w08-480.webp 480w, img/works/w08-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Коридор: световая линия и парящий контур" data-i18n-alt="w08"></span><span class="cap" data-i18n="w08">Коридор: световая линия и парящий контур</span></button></li>
+        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w09-1600.webp"><span class="ph"><img src="img/works/w09-800.webp" srcset="img/works/w09-480.webp 480w, img/works/w09-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Прихожая: световые линии и парящий контур" data-i18n-alt="w09"></span><span class="cap" data-i18n="w09">Прихожая: световые линии и парящий контур</span></button></li>
+        <li data-cat="halls"><button type="button" class="work" data-full="img/works/w10-1600.webp"><span class="ph"><img src="img/works/w10-800.webp" srcset="img/works/w10-480.webp 480w, img/works/w10-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Прихожая: световые линии" data-i18n-alt="w10"></span><span class="cap" data-i18n="w10">Прихожая: световые линии</span></button></li>
+        <li data-cat="details"><button type="button" class="work" data-full="img/works/w11-1600.webp"><span class="ph"><img src="img/works/w11-800.webp" srcset="img/works/w11-480.webp 480w, img/works/w11-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Деталь: парящий контур в углу комнаты" data-i18n-alt="w11"></span><span class="cap" data-i18n="w11">Деталь: парящий контур в углу комнаты</span></button></li>
+        <li data-cat="details"><button type="button" class="work" data-full="img/works/w12-1600.webp"><span class="ph"><img src="img/works/w12-800.webp" srcset="img/works/w12-480.webp 480w, img/works/w12-800.webp 800w" sizes="(min-width: 1240px) 296px, (min-width: 1080px) 24vw, (min-width: 700px) 32vw, 70vw" width="600" height="800" loading="lazy" decoding="async" alt="Деталь: профиль парящего потолка с подсветкой" data-i18n-alt="w12"></span><span class="cap" data-i18n="w12">Деталь: профиль парящего потолка с подсветкой</span></button></li>
       </ul>
       <div class="works-foot">
         <a class="btn btn-line" href="https://www.instagram.com/potolki_altyn_sapa/" target="_blank" rel="noopener" data-i18n="worksMore">Больше работ в Instagram</a>
@@ -1006,7 +1071,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 <footer class="foot gutter">
   <div class="wrap">
     <span data-i18n="footL">© Алтын Сапа, центр натяжных потолков, Шымкент</span>
-    <span class="by"><span data-i18n="footBy">Сайт</span> — <a href="https://koveroz.github.io/" target="_blank" rel="noopener">Koveroz</a></span>
+    <span class="by"><span data-i18n="footBy">Сайт сделал</span> <a href="https://koveroz.github.io/" target="_blank" rel="noopener">Koveroz</a><a class="gh" href="https://github.com/koveroz" target="_blank" rel="noopener" aria-label="GitHub Koveroz"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a></span>
   </div>
 </footer>
 
@@ -1023,6 +1088,25 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
   <div class="lb-cap" id="lbCap"></div>
   <button type="button" class="prev" id="lbPrev" aria-label="Предыдущее фото" data-i18n-aria="lbPrev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button type="button" class="next" id="lbNext" aria-label="Следующее фото" data-i18n-aria="lbNext"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
+
+<dialog class="menu" id="menu" aria-label="Меню" data-i18n-aria="menuAria">
+  <div class="menu-top">
+    <b>Алтын Сапа</b>
+    <button type="button" class="menu-close" id="menuClose" aria-label="Закрыть меню" data-i18n-aria="menuClose"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+  <nav class="menu-nav" aria-label="Разделы" data-i18n-aria="navAriaMain">
+    <a href="#calc" data-i18n="navCalc">Расчёт</a>
+    <a href="#works" data-i18n="navWorks">Работы</a>
+    <a href="#prices" data-i18n="navPrices">Цены</a>
+    <a href="#reviews" data-i18n="navReviews">Отзывы</a>
+    <a href="#contacts" data-i18n="navContacts">Контакты</a>
+  </nav>
+  <div class="menu-foot">
+    <a class="btn btn-gold" href="https://wa.me/77053383857" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 18.7z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z"/></svg>WhatsApp</a>
+    <a class="btn btn-line" href="tel:+77719648877"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 3.5h3l1.6 4.4-2.2 1.4a11.5 11.5 0 0 0 6.8 6.8l1.4-2.2 4.4 1.6v3a2 2 0 0 1-2.2 2A17 17 0 0 1 3.5 5.7a2 2 0 0 1 2-2.2z"/></svg>+7 771 964 88 77</a>
+    <small data-i18n="officeHours">офис, ежедневно 9:00–20:00</small>
+  </div>
 </dialog>
 
 <script>
@@ -1152,6 +1236,7 @@ const REVIEWS = [];
     brandSub: "Керме төбелер",
     navAriaMain: "Бөлімдер",
     navCalc: "Есептеу", navWorks: "Жұмыстар", navPrices: "Бағалар", navReviews: "Пікірлер", navContacts: "Байланыс",
+    menuAria: "Мәзір", menuClose: "Мәзірді жабу",
     officeHours: "кеңсе, күн сайын 9:00–20:00",
     langAria: "Сайт тілі",
     h1: "Шымкенттегі керме төбелер",
@@ -1267,7 +1352,7 @@ const REVIEWS = [];
     toCalc: "Калькуляторға",
     orCall: "Немесе қоңырау шалыңыз:",
     footL: "© Алтын Сапа, керме төбе орталығы, Шымкент",
-    footBy: "Сайт",
+    footBy: "Сайтты жасаған",
     stickyAria: "Есеп қорытындысы",
     stSend: "Есепті жіберу",
     lbAria: "Жұмыстардың фотосы", lbClose: "Жабу", lbPrev: "Алдыңғы фото", lbNext: "Келесі фото"
@@ -1810,6 +1895,7 @@ const REVIEWS = [];
     const f = btn.dataset.f;
     document.querySelectorAll("#filters button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
     workItems.forEach(li => li.hidden = !(f === "all" || li.dataset.cat === f));
+    $("worksList").scrollLeft = 0; // phones: the row starts from its first photo again
   }));
 
   const lb = $("lb"), lbImg = $("lbImg");
@@ -1948,9 +2034,58 @@ const REVIEWS = [];
   // a reload or "back" may refill the controls after this script ran: put the visitor's real state back into them
   addEventListener("pageshow", () => { syncUI(); markPreset(rooms[active].preset); });
 
-  const top = document.querySelector(".top");
-  const onScroll = () => top.classList.toggle("scrolled", scrollY > 4);
+  const top = document.querySelector(".top"), studio = document.querySelector(".studio");
+  const phone = matchMedia("(max-width: 899px)");
+  // phones: the header slides away while you read down and comes back when you scroll up;
+  // over the calculator it stays away (the 3D room holds the top), and after a jump to a section it waits for your own scroll
+  let lastY = scrollY, hold = false, holdT = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    top.classList.toggle("scrolled", y > 4);
+    if (!phone.matches) { top.classList.remove("tuck"); lastY = y; return; }
+    if (hold) { clearTimeout(holdT); holdT = setTimeout(() => { hold = false; lastY = scrollY; }, 250); }
+    const hh = top.offsetHeight, r = studio.getBoundingClientRect();
+    if (y <= hh) { top.classList.remove("tuck"); lastY = y; return; }
+    if (hold || (r.top < hh && r.bottom > hh)) { top.classList.add("tuck"); lastY = y; return; }
+    if (Math.abs(y - lastY) < 8) return;
+    top.classList.toggle("tuck", y > lastY);
+    lastY = y;
+  };
   addEventListener("scroll", onScroll, { passive: true }); onScroll();
+  phone.addEventListener("change", onScroll);
+  document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && phone.matches) { hold = true; top.classList.add("tuck"); } });
+  top.addEventListener("focusin", () => { if (!hold) top.classList.remove("tuck"); });
+
+  // menu (phones and tablets): a jump closes it, focus goes to the section's heading
+  const menu = $("menu"), menuBtn = $("menuBtn");
+  menuBtn.addEventListener("click", () => { menu.showModal(); menuBtn.setAttribute("aria-expanded", "true"); });
+  menu.addEventListener("close", () => menuBtn.setAttribute("aria-expanded", "false"));
+  $("menuClose").addEventListener("click", () => menu.close());
+  menu.addEventListener("click", e => { if (e.target === menu) menu.close(); });
+  menu.querySelectorAll(".menu-nav a").forEach(a => a.addEventListener("click", e => {
+    const t = document.getElementById(a.getAttribute("href").slice(1));
+    if (!t) return;
+    e.preventDefault(); hold = true; top.classList.add("tuck");
+    menu.close();
+    requestAnimationFrame(() => {
+      t.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      const h = t.querySelector("h2") || t;
+      if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+      h.focus({ preventScroll: true });
+    });
+  }));
+
+  // the price bar steps aside where it would only repeat or cover: next to the price card, at the request form, while typing
+  const bar = document.querySelector(".sticky"), near = new Set();
+  let typing = false;
+  const barSync = () => bar.classList.toggle("away", typing || near.size > 0);
+  if ("IntersectionObserver" in window) {
+    const bio = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? near.add(e.target) : near.delete(e.target)); barSync(); }, { rootMargin: "0px 0px -40px 0px" });
+    [$("totalBox"), document.querySelector(".cta-card")].forEach(el => el && bio.observe(el));
+  }
+  const typed = el => el.matches && el.matches("input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea");
+  document.addEventListener("focusin", e => { if (typed(e.target)) { typing = true; barSync(); } });
+  document.addEventListener("focusout", e => { if (typed(e.target)) { typing = false; setTimeout(barSync, 0); } });
   if ("IntersectionObserver" in window) {
     const links = Array.from(document.querySelectorAll(".nav a"));
     const io = new IntersectionObserver(es => es.forEach(e => {
@@ -1960,6 +2095,30 @@ const REVIEWS = [];
     }), { rootMargin: "-45% 0px -50% 0px" });
     document.querySelectorAll("main > section").forEach(sec => io.observe(sec));
   }
+
+  // FAQ: the answer slides open and shut, a second tap mid-way turns it back; with reduced motion the native toggle stays
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  document.querySelectorAll(".qa").forEach(d => {
+    const ans = d.querySelector("summary + p");
+    let anim = null;
+    d.querySelector("summary").addEventListener("click", e => {
+      if (calm.matches || !ans || !ans.animate) return;
+      e.preventDefault();
+      const from = d.open ? ans.getBoundingClientRect().height : 0;
+      const opening = !d.open || d.classList.contains("shut");
+      if (anim) { anim.cancel(); anim = null; }
+      if (opening) {
+        d.classList.remove("shut"); d.open = true;
+        anim = ans.animate([{ height: from + "px", opacity: from ? 1 : 0 }, { height: ans.offsetHeight + "px", opacity: 1 }],
+          { duration: 300, easing: "cubic-bezier(.2, .7, .2, 1)" });
+      } else {
+        d.classList.add("shut");
+        anim = ans.animate([{ height: from + "px", opacity: 1 }, { height: "0px", opacity: 0 }], { duration: 220, easing: "cubic-bezier(.4, 0, 1, 1)", fill: "forwards" });
+      }
+      const a = anim;
+      a.onfinish = () => { if (anim !== a) return; anim = null; if (d.classList.contains("shut")) { d.open = false; d.classList.remove("shut"); } a.cancel(); };
+    });
+  });
 
   // for checks from the console: the exact WhatsApp texts, nothing is sent
   window.__altyn = { calcMessage, formMessage, rooms, PRICES };
