@@ -117,6 +117,7 @@ a { color: var(--ink); text-underline-offset: 3px; }
 img, svg { max-width: 100%; }
 button, input, select { font: inherit; color: inherit; }
 b, strong { font-weight: 500; }
+html { -webkit-tap-highlight-color: transparent; touch-action: manipulation; } /* no blue flash on tap and no double-tap zoom; pinch zoom stays */
 button { touch-action: manipulation; }
 :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
 [hidden] { display: none !important; }
@@ -140,7 +141,7 @@ button { touch-action: manipulation; }
 .brand span { display: block; font-size: 13px; color: var(--gold-deep); font-weight: 400; }
 .nav { display: none; gap: 4px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 400; font-size: 15px; padding: 8px 12px; border-radius: 999px; transition: background-color .2s; }
-.nav a:hover { background: var(--paper); }
+@media (hover: hover) { .nav a:hover { background: var(--paper); } }
 .nav a[aria-current] { background: var(--paper); box-shadow: var(--edge); }
 @media (min-width: 1000px) { .nav { display: flex; } }
 .top-actions { display: flex; align-items: center; gap: 12px; }
@@ -153,15 +154,15 @@ button { touch-action: manipulation; }
 .btn:active { transform: scale(.98); }
 .btn svg { width: 20px; height: 20px; flex: none; }
 .btn-gold { background: var(--gold); color: var(--gold-ink); }
-.btn-gold:hover { background: var(--gold-hover); }
+@media (hover: hover) { .btn-gold:hover { background: var(--gold-hover); } }
 .btn-line { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
-.btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) { .btn-line:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } }
 .btn-sm { padding: 10px 16px; min-height: 40px; font-size: 14px; }
 
 /* Language switch */
 .lang { display: inline-flex; gap: 2px; background: var(--paper); border-radius: 999px; padding: 3px; box-shadow: var(--edge); flex: none; }
 .lang button { border: 0; background: transparent; min-width: 44px; min-height: 36px; padding: 0 10px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
-.lang button:hover { color: var(--ink); }
+@media (hover: hover) { .lang button:hover { color: var(--ink); } }
 .lang button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (max-width: 480px) {
   .top-actions { gap: 8px; }
@@ -174,7 +175,7 @@ button { touch-action: manipulation; }
 @media (max-width: 400px) { .brand span { display: none; } }
 /* Menu button: phones and tablets, where the section links do not fit the header */
 .menu-btn { display: none; width: 44px; height: 44px; border: 0; border-radius: 999px; background: var(--paper); box-shadow: var(--edge); color: var(--ink); place-items: center; cursor: pointer; flex: none; transition: box-shadow .2s; }
-.menu-btn:hover { box-shadow: 0 0 0 1px var(--ink); }
+@media (hover: hover) { .menu-btn:hover { box-shadow: 0 0 0 1px var(--ink); } }
 .menu-btn svg { width: 20px; height: 20px; }
 @media (max-width: 999px) { .menu-btn { display: grid; } }
 /* Narrow phones (320–379 px): a tighter header, so logo, language and WhatsApp stay on one line inside the page */
@@ -203,7 +204,7 @@ button { touch-action: manipulation; }
 @media (min-width: 900px) { .trust { justify-content: flex-end; max-width: 430px; } }
 @media (min-width: 1160px) { .trust { flex-wrap: nowrap; max-width: none; } .trust > a, .trust > span { white-space: nowrap; } }
 .trust > a, .trust > span { display: inline-flex; align-items: center; gap: 8px; background: var(--paper); box-shadow: var(--edge); border-radius: 999px; padding: 8px 14px; min-height: 38px; font-size: 14px; font-weight: 400; text-decoration: none; color: var(--ink); }
-.trust > a:hover { box-shadow: 0 0 0 1px var(--ink); }
+@media (hover: hover) { .trust > a:hover { box-shadow: 0 0 0 1px var(--ink); } }
 .trust .star { color: #ad7f22; } /* gold deep enough for 3:1 on the light chips */
 .trust svg { width: 17px; height: 17px; color: var(--gold-deep); flex: none; }
 .trust .call { font-variant-numeric: tabular-nums; }
@@ -251,7 +252,7 @@ button { touch-action: manipulation; }
 .caption { background: rgba(255,255,255,.9); backdrop-filter: blur(6px); border-radius: 999px; padding: 7px 13px; font-size: 13px; font-weight: 400; }
 .view-nav { position: absolute; top: 12px; right: 12px; display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: rgba(255,255,255,.92); box-shadow: 0 1px 3px rgba(36,38,43,.18); }
 .view-nav button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; transition: background-color .2s, transform .12s; }
-.view-nav button:hover { background: var(--plaster); }
+@media (hover: hover) { .view-nav button:hover { background: var(--plaster); } }
 .view-nav .sep { width: 1px; margin: 7px 3px; background: var(--line); }
 .view-nav button:active { transform: scale(.92); }
 .view-nav svg { width: 18px; height: 18px; }
@@ -272,12 +273,12 @@ button { touch-action: manipulation; }
 .dn { display: inline-flex; gap: 2px; background: rgba(34,36,40,.84); backdrop-filter: blur(6px); border-radius: 999px; padding: 3px; flex: none; }
 .dn button { display: inline-flex; align-items: center; gap: 6px; border: 0; background: transparent; color: #e9e5de; min-height: 34px; padding: 0 12px 0 9px; border-radius: 999px; font-size: 13px; font-weight: 400; cursor: pointer; transition: background-color .2s, color .2s; }
 .dn button svg { width: 16px; height: 16px; flex: none; }
-.dn button:hover { color: #fff; }
+@media (hover: hover) { .dn button:hover { color: #fff; } }
 .dn button[aria-pressed="true"] { background: var(--gold); color: var(--gold-ink); font-weight: 500; }
 .ba { position: absolute; top: 12px; left: 12px; display: inline-flex; gap: 2px; background: rgba(255,255,255,.92); border-radius: 999px; padding: 3px; box-shadow: 0 1px 3px rgba(36,38,43,.18); }
 .ba button { min-width: 58px; }
 .ba button { border: 0; background: transparent; min-height: 36px; padding: 0 13px; border-radius: 999px; font-size: 13px; font-weight: 500; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
-.ba button:hover { color: var(--ink); }
+@media (hover: hover) { .ba button:hover { color: var(--ink); } }
 .ba button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 @media (max-width: 899px) { .ba { top: 10px; left: 10px; } .ba button { padding: 0 10px; min-width: 0; min-height: 34px; } }
 @media (max-width: 419px) {
@@ -314,7 +315,7 @@ button { touch-action: manipulation; }
 .group > .lbl output { font-variant-numeric: tabular-nums; color: var(--gold-deep); font-weight: 500; }
 .lbl small { color: var(--muted); font-weight: 400; font-size: 13px; }
 .restart { align-self: center; border: 0; background: transparent; color: var(--ink); font: inherit; font-size: 13px; font-weight: 500; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; margin: -9px -10px -9px 0; padding: 0 10px; border-radius: 999px; cursor: pointer; transition: background-color .2s; }
-.restart:hover { background: var(--plaster); }
+@media (hover: hover) { .restart:hover { background: var(--plaster); } }
 .restart svg { width: 15px; height: 15px; color: var(--gold-deep); }
 
 /* Rooms */
@@ -329,12 +330,12 @@ button { touch-action: manipulation; }
 .room-tab .pick b { font-size: 14px; font-weight: 500; }
 .room-tab .pick small { font-size: 13px; color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
 .room-tab .del { border: 0; background: transparent; width: 36px; min-height: 44px; border-radius: 999px; cursor: pointer; color: var(--muted); display: grid; place-items: center; }
-.room-tab .del:hover { color: var(--ink); background: rgba(36,38,43,.06); }
+@media (hover: hover) { .room-tab .del:hover { color: var(--ink); background: rgba(36,38,43,.06); } }
 .room-tab .del svg { width: 14px; height: 14px; }
 .room-tab:only-child .del, .room-tab.solo .del { display: none; }
 .room-tab.solo .pick { padding-right: 14px; }
 .add-room { border: 0; border-radius: 999px; min-height: 44px; padding: 0 16px; background: transparent; box-shadow: inset 0 0 0 1.5px var(--line); font-weight: 500; font-size: 14px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: box-shadow .2s; }
-.add-room:hover { box-shadow: inset 0 0 0 1.5px var(--ink); }
+@media (hover: hover) { .add-room:hover { box-shadow: inset 0 0 0 1.5px var(--ink); } }
 .add-room svg { width: 16px; height: 16px; }
 .add-room:disabled { opacity: .45; cursor: default; }
 
@@ -343,7 +344,7 @@ button { touch-action: manipulation; }
 .presets .preset { grid-column: span 2; }
 .presets .preset:nth-child(n+4) { grid-column: span 3; }
 .preset { text-align: left; border: 0; background: var(--plaster); border-radius: var(--radius-m); padding: 10px 12px; cursor: pointer; display: grid; gap: 2px; align-content: start; min-height: 58px; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, transform .12s; }
-.preset:hover { box-shadow: inset 0 0 0 1.5px var(--line); }
+@media (hover: hover) { .preset:hover { box-shadow: inset 0 0 0 1.5px var(--line); } }
 .preset:active { transform: scale(.98); }
 .preset[aria-pressed="true"] { background: var(--paper); box-shadow: inset 0 0 0 2px var(--ink); }
 .preset b { font-size: 14px; font-weight: 500; }
@@ -366,7 +367,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .area-num { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; color: var(--gold-deep); }
 .area-num input { width: 68px; min-height: 38px; padding: 4px 10px; text-align: right; font-size: 16px; font-weight: 500; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--paper); border: 1px solid #8f877b; border-radius: var(--radius-s); -moz-appearance: textfield; appearance: textfield; }
 .area-num input::-webkit-inner-spin-button, .area-num input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
-.area-num input:hover { border-color: var(--muted); }
+@media (hover: hover) { .area-num input:hover { border-color: var(--muted); } }
 .area-num input[aria-invalid="true"] { border-color: #b4412e; }
 .scale { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); margin-top: -4px; }
 
@@ -375,6 +376,9 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .opt:first-child { border-top: 0; }
 .opt .t { font-size: 15px; font-weight: 400; cursor: default; }
 .opt label.t { cursor: pointer; }
+/* a switch row is one target: the label reaches over the row's padding and the gap up to the switch */
+.opt > label.t { flex: 1; align-self: stretch; display: flex; flex-direction: column; justify-content: center; margin: -9px -12px -9px 0; padding: 9px 12px 9px 0; }
+.panel label, .panel .t, .stepper, .room-tab, .preset, .view-nav, .dn, .ba, .filters, .lang { -webkit-user-select: none; user-select: none; }
 .opt .t small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); }
 .stepper { display: inline-flex; align-items: center; gap: 4px; background: var(--plaster); border-radius: 999px; padding: 3px; flex: none; }
 .stepper button { width: 40px; height: 40px; border-radius: 50%; border: 0; background: var(--paper); font-size: 18px; font-weight: 400; cursor: pointer; line-height: 1; transition: background-color .2s, transform .12s; }
@@ -382,11 +386,15 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .stepper button:disabled { opacity: .35; cursor: default; }
 .stepper output { min-width: 42px; text-align: center; font-weight: 500; font-variant-numeric: tabular-nums; font-size: 15px; }
 .switch { position: relative; width: 48px; height: 28px; flex: none; }
-.switch input { position: absolute; inset: 0; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
+.switch input { position: absolute; inset: -8px -6px; opacity: 0; margin: 0; cursor: pointer; z-index: 1; }
 .switch i { position: absolute; inset: 0; border-radius: 99px; background: #bdb5a8; transition: background .2s; }
-.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .2s; }
+.switch i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 99px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.2); transition: transform .22s cubic-bezier(.3, .7, .3, 1), width .15s; }
 .switch input:checked + i { background: var(--gold); }
 .switch input:checked + i::after { transform: translateX(20px); }
+/* pressed (on the switch or anywhere in its row): the knob stretches toward the other side */
+.opt:active .switch i::after { width: 27px; }
+.opt:active .switch input:checked + i::after { transform: translateX(15px); }
+@media (prefers-reduced-motion: reduce) { .switch i, .switch i::after { transition: none; } }
 .switch input:focus-visible + i { outline: 2px solid var(--ink); outline-offset: 2px; }
 
 /* Sticky price bar (phones) */
@@ -422,7 +430,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .filters button { border: 0; border-radius: 999px; min-height: 40px; padding: 0 16px; background: var(--paper); box-shadow: var(--edge); font-weight: 400; font-size: 14px; color: var(--muted); cursor: pointer; transition: background-color .2s, color .2s; }
 .filters button::after { content: attr(data-count); margin-left: 7px; font-variant-numeric: tabular-nums; color: var(--gold-deep); font-weight: 500; }
 .filters button[aria-pressed="true"]::after { color: var(--gold-light); }
-.filters button:hover { color: var(--ink); }
+@media (hover: hover) { .filters button:hover { color: var(--ink); } }
 .filters button[aria-pressed="true"] { background: var(--ink); color: #fff; }
 .works { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px 14px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 700px) { .works { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
@@ -443,7 +451,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .work { display: grid; gap: 9px; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: zoom-in; color: inherit; }
 .work .ph { display: block; border-radius: var(--radius-m); overflow: hidden; background: #e8e3da; aspect-ratio: 3 / 4; }
 .work img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
-.work:hover img { transform: scale(1.03); }
+@media (hover: hover) { .work:hover img { transform: scale(1.03); } }
 .work .cap { font-size: 14px; color: var(--muted); line-height: 1.4; }
 .work .cap b { display: block; color: var(--ink); font-weight: 500; font-size: 15px; margin-bottom: 1px; }
 .works-foot { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px 18px; align-items: center; color: var(--muted); font-size: 15px; }
@@ -459,7 +467,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .lb-cap { padding: 12px 18px calc(env(safe-area-inset-bottom, 0px) + 18px); text-align: center; font-size: 15px; color: #e6e1d8; min-height: 56px; }
 .lb-cap b { color: #fff; font-weight: 500; }
 .lb button { border: 0; cursor: pointer; color: #fff; background: rgba(255,255,255,.1); border-radius: 50%; width: 48px; height: 48px; display: grid; place-items: center; transition: background-color .2s; }
-.lb button:hover { background: rgba(255,255,255,.2); }
+@media (hover: hover) { .lb button:hover { background: rgba(255,255,255,.2); } }
 .lb button svg { width: 22px; height: 22px; }
 .lb .prev, .lb .next { position: absolute; top: 50%; transform: translateY(-50%); }
 .lb .prev { left: 10px; } .lb .next { right: 10px; }
@@ -550,7 +558,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .cta-card h3 { margin: 0; font-weight: 150; font-size: 32px; line-height: 1.08; letter-spacing: -.025em; }
 .cta-card > p { margin: 0; color: var(--on-night); }
 .cta-card .btn-line { color: #fff; box-shadow: inset 0 0 0 1.5px #4a4d54; }
-.cta-card .btn-line:hover { box-shadow: inset 0 0 0 1.5px #fff; }
+@media (hover: hover) { .cta-card .btn-line:hover { box-shadow: inset 0 0 0 1.5px #fff; } }
 .cta-foot { margin-top: auto; padding-top: 16px; border-top: 1px solid var(--night-line); display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; color: var(--on-night); font-size: 14px; }
 .cta-foot a { color: #fff; font-weight: 500; text-decoration: none; font-variant-numeric: tabular-nums; }
 /* phone numbers are tapped with a finger: a larger invisible tap area, the layout does not move (the two numbers in the list stay apart) */
@@ -577,7 +585,7 @@ input[type=range] { width: 100%; accent-color: var(--gold-deep); height: 30px; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
 .foot .by { font-size: 13px; display: inline-flex; flex-wrap: wrap; align-items: center; column-gap: 6px; }
 .foot .by a { color: var(--muted); display: inline-flex; align-items: center; gap: 6px; min-height: 32px; }
-.foot .by a:hover { color: var(--ink); }
+@media (hover: hover) { .foot .by a:hover { color: var(--ink); } }
 .foot .by .gh { margin-left: 8px; }
 .foot .by .gh svg { width: 15px; height: 15px; flex: none; }
 
@@ -1554,7 +1562,8 @@ const REVIEWS = [];
     KEYS.forEach(k => s[k] = rooms[i][k]);
     s.kind = rooms[i].kind;
     setBefore(false);
-    if (s.stars) setNight(true);
+    if (s.stars && !s.night) setNight(true, true);
+    else if (!s.stars && autoNight) setNight(false);
     syncUI(); markPreset(rooms[i].preset);
   }
   function selectRoom(i) { if (i === active) return; loadRoom(i); update(); }
@@ -1815,7 +1824,9 @@ const REVIEWS = [];
     $("baBefore").setAttribute("aria-pressed", String(v));
     $("baAfter").setAttribute("aria-pressed", String(!v));
   }
-  function setNight(v) { s.night = v; $("night").setAttribute("aria-pressed", String(v)); $("day").setAttribute("aria-pressed", String(!v)); }
+  // autoNight: the evening was switched on by the stars, not by hand, so it may switch off with them
+  let autoNight = false;
+  function setNight(v, auto) { s.night = v; autoNight = !!(v && auto); $("night").setAttribute("aria-pressed", String(v)); $("day").setAttribute("aria-pressed", String(!v)); }
   function syncUI() {
     $("area").value = s.area;
     document.querySelector('input[name="tex"][value="' + s.tex + '"]').checked = true;
@@ -1850,7 +1861,8 @@ const REVIEWS = [];
   $("chand").addEventListener("change", e => { set("chand", e.target.checked); changed(); });
   $("stars").addEventListener("change", e => {
     set("stars", e.target.checked);
-    if (s.stars && !s.night) setNight(true); // stars are what you see with the lights off
+    if (s.stars && !s.night) setNight(true, true); // stars are what you see with the lights off
+    else if (!s.stars && autoNight) setNight(false); // and the day comes back when they go, unless the evening was chosen by hand
     changed();
   });
   document.querySelectorAll(".stepper").forEach(st => {
@@ -1866,13 +1878,24 @@ const REVIEWS = [];
   $("baBefore").addEventListener("click", () => { if (!s.before) { setBefore(true); update(); } });
   $("baAfter").addEventListener("click", () => { if (s.before) { setBefore(false); update(); } });
   $("calc").addEventListener("submit", e => e.preventDefault());
+  // A tap on a switch or option label must not move the page. By default the browser scrolls the hidden box into view,
+  // and with the room on top and the price bar below a tap near the bottom jumped the page by a quarter screen.
+  $("calc").addEventListener("click", e => {
+    const l = e.target.closest("label[for]"), c = l && document.getElementById(l.htmlFor);
+    if (!c || (c.type !== "checkbox" && c.type !== "radio")) return;
+    e.preventDefault();
+    // no focus on the box (that drew the keyboard ring after a mouse click); a field being typed in lets go, so the phone keyboard closes
+    const a = document.activeElement; if (a && a !== c && a !== document.body && a.blur) a.blur();
+    c.click();
+  });
+  document.addEventListener("touchstart", () => {}, { passive: true }); // lets iOS Safari show the pressed (:active) looks
 
   document.querySelectorAll(".preset").forEach(b => b.addEventListener("click", () => {
     const key = b.dataset.preset;
     Object.assign(rooms[active], PRESETS[key], { kind: key, preset: key });
     KEYS.forEach(k => s[k] = rooms[active][k]);
     s.kind = key;
-    setBefore(false); setNight(!!s.stars);
+    setBefore(false); setNight(!!s.stars, true);
     syncUI(); markPreset(key); update();
   }));
 
@@ -2519,7 +2542,9 @@ function start() {
   const kitchenRoom = new THREE.Group(); scene.add(kitchenRoom);
   function buildKitchen() {
     clearGroup(kitchenRoom);
-    const runL = -W / 2, runR = W / 2 - .62, runW = runR - runL, runX = (runL + runR) / 2;
+    // wall to wall up to 7.6 m; in a bigger kitchen-living room a 6.4 m kitchen stands in the middle of the back wall
+    const KW = W > 7.6 ? 6.4 : W;
+    const runL = -KW / 2, runR = KW / 2 - .62, runW = runR - runL, runX = (runL + runR) / 2;
     add(new THREE.BoxGeometry(runW, .1, .54), M.slot, [runX, .05, zb + .27], null, kitchenRoom);
     add(new THREE.BoxGeometry(runW, .72, .58), M.front, [runX, .46, zb + .29], null, kitchenRoom);
     for (let x = runL + .6; x < runR - .05; x += .6) flat(add(new THREE.BoxGeometry(.006, .7, .004), M.slot, [x, .46, zb + .582], null, kitchenRoom));
@@ -2530,18 +2555,18 @@ function start() {
     add(new THREE.CylinderGeometry(.016, .02, .26, 16), M.chrome, [0, .99, zb + .07], null, kitchenRoom);
     add(new THREE.TorusGeometry(.09, .012, 10, 24, Math.PI), M.chrome, [0, 1.12, zb + .16], [0, Math.PI / 2, 0], kitchenRoom);
     flat(add(new THREE.BoxGeometry(.58, .006, .5), M.hob, [runL + 1.05, .863, zb + .31], null, kitchenRoom));
-    [[-W / 2, -wx - .2], [wx + .2, runR]].forEach(([a, b]) => {
+    [[-KW / 2, -wx - .2], [wx + .2, runR]].forEach(([a, b]) => {
       const w = b - a, x = (a + b) / 2;
       if (w < .45) return; // no room for a wall cabinet on this side
       add(new THREE.BoxGeometry(w, .72, .34), M.frontLight, [x, 1.86, zb + .17], null, kitchenRoom);
       for (let s = a + .6; s < b - .1; s += .6) flat(add(new THREE.BoxGeometry(.005, .7, .004), M.seam, [s, 1.86, zb + .342], null, kitchenRoom));
       flat(add(new THREE.BoxGeometry(w - .06, .008, .03), M.led, [x, 1.495, zb + .3], null, kitchenRoom));
     });
-    add(new THREE.BoxGeometry(.6, 2.05, .62), M.frontLight, [W / 2 - .31, 1.025, zb + .31], null, kitchenRoom);
-    flat(add(new THREE.BoxGeometry(.58, .006, .004), M.seam, [W / 2 - .31, 1.32, zb + .622], null, kitchenRoom));
-    [[.9, .5], [1.75, .6]].forEach(([y, hh]) => add(new THREE.BoxGeometry(.016, hh, .03), M.black, [W / 2 - .56, y, zb + .64], null, kitchenRoom));
+    add(new THREE.BoxGeometry(.6, 2.05, .62), M.frontLight, [KW / 2 - .31, 1.025, zb + .31], null, kitchenRoom);
+    flat(add(new THREE.BoxGeometry(.58, .006, .004), M.seam, [KW / 2 - .31, 1.32, zb + .622], null, kitchenRoom));
+    [[.9, .5], [1.75, .6]].forEach(([y, hh]) => add(new THREE.BoxGeometry(.016, hh, .03), M.black, [KW / 2 - .56, y, zb + .64], null, kitchenRoom));
     add(new THREE.CylinderGeometry(.075, .085, .2, 24), M.black, [runR - .68, .96, zb + .28], null, kitchenRoom);
-    blob(runW + .3, .9, runX, zb + .3, kitchenRoom); blob(.9, .9, W / 2 - .31, zb + .31, kitchenRoom);
+    blob(runW + .3, .9, runX, zb + .3, kitchenRoom); blob(.9, .9, KW / 2 - .31, zb + .31, kitchenRoom);
   }
 
   // bathroom: tub along the back wall, wall-hung vanity with a lit mirror, towel; tiles and no window
@@ -2835,10 +2860,10 @@ function start() {
   markReflected();
   anchors.push([plant, plant.position.x, plant.position.z, -1]);
   lampLights.forEach(l => anchors.push([l, l.position.x, l.position.z, 0]));
-  // a room of the chosen area in the usual 1.13 : 1 proportion; very small and very large areas are
-  // limited so the furniture still fits and the whole ceiling stays in view
+  // a room of the chosen area in the usual 1.13 : 1 proportion, up to 120 m2 (11.6 x 10.3 m);
+  // very small areas are limited so the furniture still fits
   const roomSize = a => {
-    const w = THREE.MathUtils.clamp(Math.sqrt(a * 1.13), 3.6, 7), d = THREE.MathUtils.clamp(a / w, 3.2, 6);
+    const w = THREE.MathUtils.clamp(Math.sqrt(a * 1.13), 3.6, 11.7), d = THREE.MathUtils.clamp(a / w, 3.2, 10.4);
     return [+w.toFixed(2), +d.toFixed(2)];
   };
   function fitRoom(w, d) {
@@ -2850,11 +2875,15 @@ function start() {
     cornSlot.scale.x = (W - .02) / (W0 - .02);
     placeStars();
     bounce.width = W - .4; bounce.height = D - .4;
+    // the sun's shadow covers the whole floor of a big room too
+    const sr = Math.max(5, Math.max(W, D) / 2 + 1.5);
+    Object.assign(sun.shadow.camera, { left: -sr, right: sr, top: sr, bottom: -sr }); sun.shadow.camera.updateProjectionMatrix();
     skyLight.position.z = zb + .01; skyLight.lookAt(0, WIN.y - .4, zb + 3.3);
     lastSpotKey = ""; lastKind = "";
     // the camera keeps its place by the front wall and its aim at the far wall
-    // and a lower aim in small rooms, so the view tilts up by the same ~16° and the furniture stays in frame
-    const hp = D / 2 - .2, ht = zb + 1.1, hy = 2.1 - THREE.MathUtils.clamp((D0 - D) * .25, 0, .4);
+    // and a lower aim in small rooms, so the view tilts up by the same ~16° and the furniture stays in frame;
+    // in a long room the aim stays 3.3 m ahead, so the ceiling fills the view and turning feels the same
+    const hp = D / 2 - .2, ht = Math.max(zb + 1.1, hp - 3.3), hy = 2.1 - THREE.MathUtils.clamp((D0 - D) * .25, 0, .4);
     camera.position.z += hp - HOME_POS.z; controls.target.z += ht - HOME_TARGET.z; controls.target.y += hy - HOME_TARGET.y;
     HOME_POS.z = hp; HOME_TARGET.z = ht; HOME_TARGET.y = hy;
     camera.lookAt(controls.target);
